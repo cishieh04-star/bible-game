@@ -55,6 +55,9 @@ button{cursor:pointer}
 .card.b{background:linear-gradient(160deg,#8b5a2b,#6d4420)}
 .card.c{background:linear-gradient(160deg,#14284a,#2c5a8a 60%,#9a7a2e)}
 .card.y{background:linear-gradient(160deg,#4a4a4a,#2a2a2a)}
+.card.d{background:linear-gradient(160deg,#3d5a80,#2c4463 60%,#b9832a)}
+.mainCards{margin-top:1rem}.mainCards .card{padding:1rem 1rem}.mainCards .card .t{font-size:1.2rem}
+#dBadge{display:block;margin-top:.3rem;font-weight:900;color:#ffe6a3}
 .card.r{background:linear-gradient(160deg,#6b5a2a,#8a6d2e)}
 
 /* 全螢幕頁 */
@@ -151,14 +154,15 @@ button{cursor:pointer}
 /* ===== 大螢幕（Mac、電腦、iPad 橫放）：首頁分左右兩欄，不用往下捲 ===== */
 .hubGrid{width:100%}
 @media (min-width:820px){
-  #menu .wrap{max-width:62rem}
+  #dayHub .wrap{max-width:62rem}
+  .mainCards{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:60rem}.mainCards .card{width:18.5rem}
   .hubGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:start}
   .colR>.btn.wide:first-child{margin-top:1rem}
   .colR .more{margin-top:1rem}
   .page .wrap{max-width:40rem}
 }
 @media (min-width:820px) and (max-height:900px){
-  #menu.scr{padding-top:.6rem;padding-bottom:.8rem}
+  #dayHub .scr{padding-top:.6rem;padding-bottom:.8rem}
   .ttl{font-size:1.7rem}
   .today{padding:.75rem .9rem;margin-top:.7rem}
   .startBtn{padding:.6rem .5rem;font-size:1.35rem;margin-top:.5rem}
@@ -173,10 +177,24 @@ button{cursor:pointer}
 </style></head><body>
 
 <!-- ===== 首頁 ===== -->
-<div id="menu" class="scr"><div class="wrap">
+<div id="menu" class="scr"><div class="wrap" style="display:flex;flex-direction:column;align-items:center">
   <div class="ttl kai">新生命</div>
   <div class="ref">哥林多後書 5:17</div>
-  <div id="inLine" class="lineTip">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
+  <div class="note" style="margin-top:.2rem">請點選一個版本開始（點一下會開啟聲音）</div>
+  <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
+  <div class="cards mainCards">
+    <button class="card d" id="btnD"><div class="em">📅</div><div class="t">新生命(每日背經版)</div><div class="d">每天念兩遍、只用聽的、打卡和背經紀錄，都在這裡。<span id="dBadge"></span></div></button>
+    <button class="card a" id="btnA"><div class="em">🦋</div><div class="t">新生命(活潑版)</div><div class="d">一句一句拼經文，邊聽語音邊學習。</div></button>
+    <button class="card b" id="btnB"><div class="em">📖</div><div class="t">新生命(靜態版)</div><div class="d">簡潔清楚的畫面，點掉下來的字，把整節填好。</div></button>
+  </div>
+</div></div>
+
+<div id="dayHub" class="page">
+  <div class="topbar"><div class="tb1"><button class="barBtn" id="hHome">🏠 回首頁</button><div class="sp">新生命(每日背經版)</div></div></div>
+  <div class="scr"><div class="wrap">
+  <div class="ref" style="margin-bottom:.2rem">哥林多後書 5:17</div>
+
+  <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="hubGrid"><div class="colL">
   <div id="todayBox"></div>
   <div class="panel">
@@ -193,13 +211,12 @@ button{cursor:pointer}
   <div class="cards">
     <a class="card y" href="https://www.youtube.com/shorts/4BZVgYe4Vuw" target="_blank" rel="noopener">
       <div class="em">🎥</div><div class="t">複習短影音</div><div class="d">看一段短影音，複習這節經文。</div></a>
-    <button class="card a" id="btnA"><div class="em">🦋</div><div class="t">新生命(活潑版)</div><div class="d">一句一句拼經文，邊聽語音邊學習。</div></button>
-    <button class="card b" id="btnB"><div class="em">📖</div><div class="t">新生命(靜態版)</div><div class="d">簡潔清楚的畫面，點掉下來的字，把整節填好。</div></button>
     <button class="card c" id="btnC"><div class="em">🌅</div><div class="t">中英遊樂場版</div><div class="d">九個小遊戲，中文、英文（TEV）一起學，每句都能聽朗讀。（適合大人，沒有注音）</div></button>
   </div>
   <button class="btn ghost wide" id="btnSnd">🔊 聲音測試／沒有聲音怎麼辦</button>
   </div></div>
 </div></div>
+</div>
 
 <!-- ===== 每日一分鐘 ===== -->
 <div id="daily" class="page">
@@ -401,11 +418,16 @@ function refreshMenu(){
   document.getElementById('lis').onclick=startListen;
   document.getElementById('go').onclick=startDaily;
   document.getElementById('mProg').innerHTML=progHTML();
+  const bd=document.getElementById('dBadge');if(bd)bd.textContent=doneToday()?'✅ 今天已經背好了':'⭐ 今天還沒背';
   const bb=document.getElementById('btnBoard'),gl=document.getElementById('grpLb');
   if(API&&LOG.group){bb.style.display='block';bb.href=boardURL();gl.textContent='我的小組：'+LOG.group+(LOG.name?'　我的名字：'+LOG.name:'')}else{bb.style.display='none';gl.textContent=''}
 }
+const DH=document.getElementById('dayHub');
+function openDayHub(){unlockAudio();DH.classList.add('on');refreshMenu()}
+document.getElementById('btnD').onclick=openDayHub;
+document.getElementById('hHome').onclick=()=>{hush();DH.classList.remove('on');refreshMenu()};
 document.getElementById('btnInvite').onclick=()=>sendLine(inviteText());
-if(IS_LINE)document.getElementById('inLine').style.display='block';
+if(IS_LINE)document.querySelectorAll('.inLine').forEach(e=>e.style.display='block');
 
 /* 名字（小組打卡用，只要填一次） */
 function askNameThen(fn){
@@ -766,6 +788,7 @@ if(LOG.v[REF]&&LOG.v[REF].url!==myURL()){LOG.v[REF].url=myURL();saveLog()}
 /* 從「我背過的經文」跳過來：點一下就開始（手機要點一下才會有聲音） */
 (function(){let go='';try{go=new URLSearchParams(location.search).get('go')||''}catch(e){}
   if(go!=='review'&&go!=='listen')return;
+  DH.classList.add('on');
   const ov=document.createElement('div');ov.className='ov';
   ov.innerHTML='<div class="md" style="text-align:center"><h3>'+(go==='listen'?'🎧 用聽的複習':'✏️ 再背一次')+'</h3><div class="p2">'+REF+'</div><button class="btn gold wide" id="goNow" style="font-size:1.4rem">▶ 點一下開始</button><button class="btn ghost wide" id="goX">回首頁</button></div>';
   document.body.appendChild(ov);
