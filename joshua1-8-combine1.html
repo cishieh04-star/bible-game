@@ -366,11 +366,14 @@ function runQ(){
     }catch(e){setTimeout(done,500)}};
   const w=(IS_SAMSUNG?250:90)-(Date.now()-lastCancel);if(w>0)setTimeout(go,w);else go();
 }
-function hush(){qid++;Q=[];busy=false;lastCancel=Date.now();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+/* 只有真的在念的時候才取消：安卓、三星在「剛取消」之後馬上念會沒有聲音，而且第一句一定要在按下按鈕的當下念出來 */
+function hush(){qid++;Q=[];busy=false;try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending)){ss.cancel();lastCancel=Date.now()}}catch(e){}}
 let AC=null;
 function unlockAudio(){
   try{const X=window.AudioContext||window.webkitAudioContext;if(X){if(!AC)AC=new X();if(AC.state==='suspended')AC.resume();const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}}catch(e){}
-  try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.lang='zh-TW';u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+  /* 空白的無聲語音只給 iPhone／iPad 用；三星等安卓手機的語音引擎遇到它可能會卡住，後面就都沒有聲音 */
+  try{if(IS_IOS&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.lang='zh-TW';u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+  try{if(window.speechSynthesis&&speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
 }
 function tone(f,d,v){if(!SET.snd||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.12,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
 function sOk(){tone(784,.18);setTimeout(()=>tone(1047,.25),110)}
@@ -720,13 +723,20 @@ function soundHelp(auto){
   const ov=document.createElement('div');ov.className='ov';
   ov.innerHTML='<div class="md"><h3>🔊 聲音測試</h3>'+(auto?'<b>這支手機好像沒有中文語音，所以可能沒有聲音。</b><br>':'')+
     '先按「播放測試」，聽聽看有沒有聲音。<div class="row"><button class="btn" id="tPlay">▶ 播放測試</button></div>'+
+    '<div class="note" id="diag" style="text-align:left;font-size:.85rem;background:#f3f5f8;border-radius:.6rem;padding:.5rem"></div>'+
         '<h3 style="margin-top:1rem">沒有聲音，或念得怪怪的？</h3><ol>'+
     '<li>不要在 LINE 裡面開。請點右上角「⋮」→「用預設瀏覽器開啟」，或用 Chrome 開啟。</li>'+
     '<li>把手機音量調大，並關掉靜音／震動。</li>'+
     (IS_SAMSUNG||!IS_IOS?'<li><b>三星手機：</b>打開「設定」→「一般管理」→「語言與輸入」（或直接搜尋「文字轉換語音」）→「偏好的引擎」選 <b>Google 語音服務</b>。</li><li>在 Google 語音服務的設定裡，點「安裝語音資料」，下載 <b>中文（台灣）</b>。</li><li>如果念得太快，請在遊戲上方按「🐢 慢一點」。</li>':'<li>iPhone：打開「設定」→「輔助使用」→「朗讀內容」→「聲音」，確認有「中文（台灣）」。</li>')+
     '</ol><div class="row"><button class="btn ghost" id="tX">關閉</button></div></div>';
   document.body.appendChild(ov);
-  ov.querySelector('#tPlay').onclick=()=>{unlockAudio();hush();speak('聲音正常，可以開始背經了。')};
+  ov.querySelector('#tPlay').onclick=()=>{unlockAudio();hush();speak('聲音正常，可以開始背經了。',()=>{const d=document.getElementById('diag');if(d)d.innerHTML+='<br>✅ 語音念完了'})};
+  /* 診斷資訊：沒有聲音時，請截圖這一段 */
+  const paintDiag=()=>{const d=document.getElementById('diag');if(!d)return;let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+    const zh=vs.filter(v=>/^(zh|cmn)/i.test(v.lang)),v=zhVoice();
+    const br=IS_LINE?'LINE 內建瀏覽器':/SamsungBrowser/i.test(UA)?'三星網路瀏覽器':/Chrome/i.test(UA)?'Chrome':/Safari/i.test(UA)?'Safari':'其他';
+    d.innerHTML='診斷資訊（沒有聲音時請截圖給組長）<br>瀏覽器：'+br+(IS_SAMSUNG?'（三星手機）':'')+'<br>語音功能：'+('speechSynthesis' in window?'有':'沒有')+'　全部語音：'+vs.length+' 個　中文語音：'+zh.length+' 個<br>使用的語音：'+(v?v.name+'（'+v.lang+'）':'沒有找到中文語音')};
+  paintDiag();setTimeout(paintDiag,1200);
   ov.querySelector('#tX').onclick=()=>{hush();ov.remove()};
 }
 document.getElementById('btnSnd').onclick=()=>soundHelp(false);
