@@ -269,7 +269,7 @@ const VERSE=CL.map(c=>c.w.join('')+c.p).join('');
 const BLESS='願你天天用愛心說誠實話，言語帶著恩慈。願你凡事長進，緊緊連於元首基督。';
 const YT='https://www.youtube.com/shorts/sIXQIqNXbr8';
 const SAYFIX=[["長進", "漲進"]]; /* 念錯的字：[畫面上的字, 念的時候用的字] */
-const REC_AUDIO='ephesians4-15.m4a', REC_DAILY=[[0, 13.3], [0, 13.3]]; const REC_LISTEN=false; /* true＝「只用聽的」也播錄音；false＝「只用聽的」用手機語音的兩遍念法 */ /* 自己錄的聲音檔（和遊戲檔放在同一個資料夾）；REC_DAILY＝今天的背經要播的段落（秒） */
+const REC_AUDIO='ephesians4-15.m4a', REC_DAILY=[[0, 13.3], [0, 13.3]]; const REC_LISTEN=true; /* true＝「只用聽的」也播錄音；false＝「只用聽的」用手機語音的兩遍念法 */ /* 自己錄的聲音檔（和遊戲檔放在同一個資料夾）；REC_DAILY＝今天的背經要播的段落（秒） */
 
 /* ================= 背經紀錄（同一個網站的所有經文共用） ================= */
 const LOGKEY='bibleMemoLog',SETKEY='bibleMemoSet';
@@ -680,7 +680,7 @@ function recListen(){
   LIN.innerHTML='<div class="reps repTop" id="lReps"></div><div class="lisNow"><div class="lb" id="lLb"></div><div class="cl kai" id="lCl"></div></div>'+
     '<div class="note" id="lTime" style="font-size:1.1rem;font-weight:800"></div><div class="note" id="lCnt" style="font-size:1.05rem;font-weight:800"></div>'+
     '<button class="bigCtl" id="lPause">⏸ 暫停</button>'+
-    '<div class="note">播放時可以鎖住螢幕，或切到導航 App，錄音會繼續播。<br>聽完前兩遍，今天的背經就算完成。</div>';
+    '<div class="note">播放你錄的經文，每一輪播兩遍。<br>播放時可以鎖住螢幕，或切到導航 App，錄音會繼續播。聽完第一輪，今天的背經就算完成。</div>';
   paintReps();
   const a=rxEl(),endMark=REC_DAILY.length?REC_DAILY[REC_DAILY.length-1][1]:30;
   const tick=()=>{if(r!==lisRun){a.removeEventListener('timeupdate',tick);return}
@@ -688,10 +688,16 @@ function recListen(){
     if(!lisDone&&a.currentTime>=endMark){lisDone=true;const first=!doneToday();addPlay('listen');if(first)upload(today(),()=>{});lisCount()}};
   a.addEventListener('timeupdate',tick);
   const btn=document.getElementById('lPause');
-  function one(){if(r!==lisRun)return;lisShow('第 '+(lisCycle+1)+' 輪　🎙️ 錄音',FULL_HTML);lisCount();
-    rxPlay(0,0,()=>{if(r!==lisRun)return;lisCycle++;lisCount();
+  /* 一輪＝把錄音的段落照順序播完（例如同一段播兩遍），段落之間停一下 */
+  const SEGS=REC_DAILY.length?REC_DAILY:[[0,0]];
+  function one(){if(r!==lisRun)return;let k=0;lisCount();
+    (function seg(){if(r!==lisRun)return;
+      if(k>=SEGS.length){afterRound();return}
+      lisShow('第 '+(lisCycle+1)+' 輪　🎙️ 錄音第 '+(k+1)+' 遍',FULL_HTML);const sg=SEGS[k++];
+      rxPlay(sg[0],sg[1],()=>{if(r===lisRun)setTimeout(()=>{if(!lisPaused||k>=SEGS.length)seg()},1500)})})()}
+  function afterRound(){{if(r!==lisRun)return;lisCycle++;lisCount();
       if(SET.rep&&lisCycle>=SET.rep){lisShow('✅ 聽完了',FULL_HTML);letSleep();btn.textContent='▶ 再聽一次';lisPaused=true;lisCycle=0;return}
-      setTimeout(one,1500)})}
+      setTimeout(one,1500)}}
   btn.onclick=()=>{if(lisPaused&&btn.textContent.indexOf('再聽')>=0){lisPaused=false;btn.textContent='⏸ 暫停';keepAwake();one();return}
     if(a.paused){a.play().catch(()=>{});btn.textContent='⏸ 暫停';btn.classList.remove('go')}else{a.pause();btn.textContent='▶ 繼續';btn.classList.add('go')}};
   one();
