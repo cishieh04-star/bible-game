@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>小組背經打卡表</title>
+<style>
+:root{color-scheme:light only;--ink:#2b3445;--soft:#5d6878;--blue:#3d5a80;--blue2:#2c4463;--gold:#d9a441;--gold2:#b9832a;--cream:#fbf6ea;--line:#e6dcc6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:calc(.9rem + env(safe-area-inset-top)) .7rem 2.5rem}
+.wrap{max-width:32rem;margin:0 auto}
+h1{font-size:1.7rem;text-align:center;color:var(--blue2);margin:.2rem 0}
+.grp{text-align:center;font-size:1.2rem;font-weight:900;color:var(--gold2)}
+.wk{display:flex;align-items:center;justify-content:space-between;margin:.8rem 0 .4rem}
+.wk b{font-size:1.15rem;color:var(--blue2)}
+button,input,textarea{font-family:inherit;color:inherit}
+.nav{height:2.8rem;min-width:3rem;border:3px solid #b8c6d8;background:#fff;border-radius:.9rem;font-size:1.1rem;font-weight:900;color:var(--blue2)}
+.sum{background:#fff7df;border:3px solid #ecd59a;border-radius:1rem;padding:.7rem;font-size:1.15rem;font-weight:800;line-height:1.6;text-align:center;color:#5a4410}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:3px solid var(--line);border-radius:1rem;overflow:hidden;margin-top:.8rem}
+.tbl th,.tbl td{text-align:center;padding:.5rem .1rem;font-size:1.05rem;border-bottom:2px solid #f1ead9}
+.tbl th{background:#eef3fa;color:var(--blue2);font-weight:900}
+.tbl th.td{background:var(--blue);color:#fff}
+.tbl td.nm{text-align:left;padding-left:.5rem;font-weight:900;white-space:nowrap;max-width:6rem;overflow:hidden;text-overflow:ellipsis}
+.tbl td.c{font-size:1.2rem}
+.ok{display:inline-flex;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--gold);color:#2c2410;align-items:center;justify-content:center;font-weight:900;font-size:1rem}
+.no{color:#cbbf9f}
+.tbl td.n{font-weight:900;color:var(--blue2)}
+.btn{display:block;width:100%;border:0;border-radius:1rem;padding:.85rem;font-size:1.2rem;font-weight:900;color:#fff;background:var(--blue);box-shadow:0 .3rem 0 var(--blue2);margin-top:.8rem}
+.btn.green{background:#1f9d55;box-shadow:0 .3rem 0 #146b39}
+.btn.ghost{background:#fff;color:var(--blue2);border:3px solid #b8c6d8;box-shadow:0 .25rem 0 #d3dce8}
+.btn:active{transform:translateY(.2rem)}
+.box{background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.8rem;margin-top:1rem}
+.box label{display:block;font-weight:900;color:var(--blue2);margin-bottom:.4rem;font-size:1.08rem}
+.box input,.box textarea{width:100%;font-size:1.15rem;padding:.55rem .7rem;border:3px solid #9fb2c9;border-radius:.8rem}
+.box textarea{min-height:6.5rem}
+.note{font-size:.98rem;color:var(--soft);line-height:1.6;margin-top:.5rem}
+.msg{text-align:center;font-size:1.1rem;font-weight:800;color:var(--soft);padding:1rem}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:#2c4463;color:#fff;font-weight:800;padding:.7rem 1rem;border-radius:1rem;display:none;max-width:90vw;text-align:center}
+</style></head><body>
+<div class="wrap">
+  <h1>📋 小組背經打卡表</h1>
+  <div class="grp" id="grp"></div>
+  <div id="setup"></div>
+  <div id="main">
+    <div class="wk"><button class="nav" id="pv">◀ 上週</button><b id="wkLb"></b><button class="nav" id="nx">下週 ▶</button></div>
+    <div class="sum" id="sum">讀取中…</div>
+    <div id="tblBox"></div>
+    <button class="btn green" id="share">💬 把這週的打卡傳到 LINE 群組</button>
+    <button class="btn ghost" id="reload">🔄 重新整理</button>
+    <div class="box">
+      <label>組員名單（組長用，一行一個名字）</label>
+      <textarea id="mem" placeholder="王小明&#10;李美華&#10;陳大衛"></textarea>
+      <div class="note">填了名單，還沒打卡的人也會出現在表上。名單只存在這支手機裡，名字要和組員自己填的一樣。</div>
+      <button class="btn" id="memOk">✅ 存好名單</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="bible-config.js"></script>
+<script>
+const API=(window.BIBLE_CFG&&window.BIBLE_CFG.api)||'';
+const WK='一二三四五六日';
+function pad(n){return (n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function md(d){return (d.getMonth()+1)+'/'+d.getDate()}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let G='';try{G=(new URLSearchParams(location.search).get('g')||'').trim()}catch(e){}
+if(!G){try{G=(JSON.parse(localStorage.getItem('bibleMemoLog')||'{}').group)||''}catch(e){}}
+const MKEY='bibleBoardMembers';
+let members={};try{members=JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){}
+function monday(off){const d=new Date();d.setHours(0,0,0,0);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w+off*7);return d}
+let off=0,rows=[];
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+function jsonp(url,cb){const n='cb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');let ok=false;
+  window[n]=d=>{ok=true;cb(d);s.remove()};s.onerror=()=>{if(!ok)cb(null)};setTimeout(()=>{if(!ok){ok=true;cb(null)}},12000);
+  s.src=url+(url.indexOf('?')>=0?'&':'?')+'callback='+n;document.head.appendChild(s)}
+
+if(!API){document.getElementById('main').style.display='none';
+  document.getElementById('setup').innerHTML='<div class="box"><label>還沒有設定打卡總表</label><div class="note">請先照說明建立 Google 試算表，再把網址貼到 bible-config.js 裡。</div></div>'}
+else if(!G){document.getElementById('main').style.display='none';
+  document.getElementById('setup').innerHTML='<div class="box"><label>請輸入小組名稱</label><input id="gIn" placeholder="例如：恩典小組"><button class="btn" id="gOk">確定</button></div>';
+  document.getElementById('gOk').onclick=()=>{const v=document.getElementById('gIn').value.trim();if(v)location.search='?g='+encodeURIComponent(v)}}
+else{document.getElementById('grp').textContent=G;document.getElementById('mem').value=(members[G]||[]).join('\n');load()}
+
+function load(){
+  const a=monday(off),b=new Date(a);b.setDate(a.getDate()+6);
+  document.getElementById('wkLb').textContent=md(a)+' – '+md(b)+(off===0?'（本週）':'');
+  document.getElementById('sum').textContent='讀取中…';document.getElementById('tblBox').innerHTML='';
+  jsonp(API+'?action=list&g='+encodeURIComponent(G)+'&from='+ymd(a)+'&to='+ymd(b),d=>{
+    if(!d||!d.ok){document.getElementById('sum').textContent='⚠️ 讀不到資料，請檢查網路後按「重新整理」';return}
+    rows=d.rows||[];paint()})
+}
+function grid(){
+  const a=monday(off),days=[];for(let k=0;k<7;k++){const d=new Date(a);d.setDate(a.getDate()+k);days.push(ymd(d))}
+  const map={};(members[G]||[]).forEach(n=>map[n]={});
+  rows.forEach(r=>{(map[r.n]=map[r.n]||{})[r.d]=(map[r.n][r.d]||[]);if(map[r.n][r.d].indexOf(r.r)<0)map[r.n][r.d].push(r.r)});
+  const list=Object.keys(map).map(n=>({n:n,c:days.filter(d=>map[n][d]).length,m:map[n]})).sort((x,y)=>y.c-x.c||x.n.localeCompare(y.n,'zh-Hant'));
+  return {days:days,list:list}
+}
+function paint(){
+  const {days,list}=grid(),t=ymd(new Date());
+  const who=list.filter(x=>x.c>0).length,total=list.reduce((s,x)=>s+x.c,0),todayN=list.filter(x=>x.m[t]).length;
+  const verses=[...new Set(rows.map(r=>r.r))];
+  document.getElementById('sum').innerHTML=(list.length?'這週有 <b>'+who+'</b> 人打卡，共 <b>'+total+'</b> 天'+(off===0?'<br>今天已經有 <b>'+todayN+'</b> 人背好了':''):'這週還沒有人打卡')+(verses.length?'<br>📖 '+verses.map(esc).join('、'):'');
+  if(!list.length)return;
+  let h='<table class="tbl"><tr><th>名字</th>'+[...WK].map((w,k)=>'<th class="'+(days[k]===t?'td':'')+'">'+w+'</th>').join('')+'<th>天數</th></tr>';
+  list.forEach(x=>{h+='<tr><td class="nm">'+esc(x.n)+'</td>'+days.map(d=>'<td class="c">'+(x.m[d]?'<span class="ok">✓</span>':'<span class="no">○</span>')+'</td>').join('')+'<td class="n">'+x.c+'</td></tr>'});
+  document.getElementById('tblBox').innerHTML=h+'</table>';
+}
+document.getElementById('pv').onclick=()=>{off--;load()};
+document.getElementById('nx').onclick=()=>{if(off<0){off++;load()}};
+document.getElementById('reload').onclick=load;
+document.getElementById('memOk').onclick=()=>{members[G]=document.getElementById('mem').value.split(/\n+/).map(s=>s.trim()).filter(Boolean);try{localStorage.setItem(MKEY,JSON.stringify(members))}catch(e){}toast('名單存好了');paint()};
+document.getElementById('share').onclick=()=>{
+  const {days,list}=grid(),a=monday(off),b=new Date(a);b.setDate(a.getDate()+6);
+  let s='📋 '+G+' 背經打卡（'+md(a)+'–'+md(b)+'）\n';
+  list.forEach(x=>{s+=x.n+'　'+days.map(d=>x.m[d]?'✅':'⬜').join('')+'　'+x.c+'天\n'});
+  s+='\n謝謝大家一起背神的話！🙏';
+  const enc=encodeURIComponent(s),UA=navigator.userAgent;
+  try{const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}catch(e){}
+  if(/\bLine\//i.test(UA))location.href='https://line.me/R/share?text='+enc;
+  else if(/Android/i.test(UA))location.href='intent://msg/text/'+enc+'#Intent;scheme=line;package=jp.naver.line.android;end';
+  else if(/iPhone|iPad|iPod/i.test(UA))location.href='line://msg/text/'+enc;
+  else{toast('✅ 已複製。請打開電腦版 LINE，點小組群組，按 '+(/Mac/i.test(navigator.platform)?'⌘':'Ctrl')+' + V 貼上送出');setTimeout(()=>{location.href='line://'},800)}
+};
+</script>
+</body></html>
