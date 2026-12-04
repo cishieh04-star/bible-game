@@ -54,6 +54,7 @@ button{cursor:pointer}
 .card.a{background:linear-gradient(160deg,#5e5e9e,#8a7a3a)}
 .card.b{background:linear-gradient(160deg,#8b5a2b,#6d4420)}
 .card.c{background:linear-gradient(160deg,#14284a,#2c5a8a 60%,#9a7a2e)}
+.ytTop{margin-top:1rem}
 .card.y{background:linear-gradient(160deg,#4a4a4a,#2a2a2a)}
 .card.d{background:linear-gradient(160deg,#3d5a80,#2c4463 60%,#b9832a)}
 .mainCards{margin-top:1rem}.mainCards .card{padding:1rem 1rem}.mainCards .card .t{font-size:1.2rem}
@@ -197,6 +198,8 @@ button{cursor:pointer}
   <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="hubGrid"><div class="colL">
   <div id="todayBox"></div>
+  <a class="card y ytTop" href="https://www.youtube.com/shorts/4BZVgYe4Vuw" target="_blank" rel="noopener">
+      <div class="em">🎥</div><div class="t">看複習短影音（YouTube）</div><div class="d">看一段短影音，複習這節經文。</div></a>
   <div class="panel">
     <h3>我的進度（隔天、隔2天、隔3天各背一次，記得最牢）</h3>
     <div class="prog" id="mProg"></div>
@@ -209,8 +212,6 @@ button{cursor:pointer}
 
   <div class="more">更多玩法</div>
   <div class="cards">
-    <a class="card y" href="https://www.youtube.com/shorts/4BZVgYe4Vuw" target="_blank" rel="noopener">
-      <div class="em">🎥</div><div class="t">複習短影音</div><div class="d">看一段短影音，複習這節經文。</div></a>
     <button class="card c" id="btnC"><div class="em">🌅</div><div class="t">中英遊樂場版</div><div class="d">九個小遊戲，中文、英文（TEV）一起學，每句都能聽朗讀。（適合大人，沒有注音）</div></button>
   </div>
   <button class="btn ghost wide" id="btnSnd">🔊 聲音測試／沒有聲音怎麼辦</button>
@@ -271,7 +272,7 @@ const VERSE=CL.map(c=>c.w.join('')+c.p).join('');
 const BLESS='願你相信，若有人在基督裡，他就是新造的人。願舊事已過，願你天天活出更新的生命，滿有盼望。';
 const YT='https://www.youtube.com/shorts/4BZVgYe4Vuw';
 const SAYFIX=[]; /* 念錯的字：[畫面上的字, 念的時候用的字] */
-const REC_AUDIO=''; /* 真人錄音：和遊戲檔放在同一個資料夾 */
+const REC_AUDIO='', REC_DAILY=[]; const REC_LISTEN=false; /* true＝「只用聽的」也播錄音；false＝「只用聽的」用手機語音的兩遍念法 */ /* 自己錄的聲音檔（和遊戲檔放在同一個資料夾）；REC_DAILY＝今天的背經要播的段落（秒） */
 
 /* ================= 背經紀錄（同一個網站的所有經文共用） ================= */
 const LOGKEY='bibleMemoLog',SETKEY='bibleMemoSet';
@@ -382,7 +383,7 @@ function runQ(){
   const w=(IS_SAMSUNG?250:90)-(Date.now()-lastCancel);if(w>0)setTimeout(go,w);else go();
 }
 /* 只有真的在念的時候才取消：安卓、三星在「剛取消」之後馬上念會沒有聲音，而且第一句一定要在按下按鈕的當下念出來 */
-function hush(){qid++;Q=[];busy=false;try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending)){ss.cancel();lastCancel=Date.now()}}catch(e){}}
+function hush(){if(typeof rxStopAll==='function')rxStopAll();qid++;Q=[];busy=false;try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending)){ss.cancel();lastCancel=Date.now()}}catch(e){}}
 let AC=null;
 function unlockAudio(){
   try{const X=window.AudioContext||window.webkitAudioContext;if(X){if(!AC)AC=new X();if(AC.state==='suspended')AC.resume();const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}}catch(e){}
@@ -397,7 +398,7 @@ function sBad(){tone(260,.25,.09)}
 /* 語速調整（每日背經和其他版本都適用） */
 function paintSpd(){document.querySelectorAll('[data-spd]').forEach(b=>{
   b.innerHTML='<button data-d="-1">🐢 慢一點</button><span>語速：'+SPDLB[SET.spd]+'</span><button data-d="1">快一點 🐇</button>';
-  b.querySelectorAll('button').forEach(x=>x.onclick=()=>{SET.spd=Math.max(0,Math.min(4,SET.spd+(+x.dataset.d)));saveSet();paintSpd();
+  b.querySelectorAll('button').forEach(x=>x.onclick=()=>{SET.spd=Math.max(0,Math.min(4,SET.spd+(+x.dataset.d)));saveSet();paintSpd();if(RX)RX.playbackRate=rxRate();if(RX&&!RX.paused)return;
     if(document.getElementById('stage').classList.contains('on')||document.getElementById('lisP').classList.contains('on'))return;hush();speak('現在的語速是'+SPDLB[SET.spd])})})}
 
 /* ================= 首頁 ================= */
@@ -474,7 +475,7 @@ function stepsHTML(k){return '<div class="steps">'+STEPS[MODE].map((t,j)=>'<span
 function verseHTML(){return '<div class="vbox">'+CL.map(c=>'<div class="vline kai">'+c.w.join('')+c.p+'</div>').join('')+'<div class="vref">'+REF+'</div></div>'}
 /* 今天第一次：聽 → 拼 → 排 → 念（三種方式重複）；複習：聽 → 跟著念 → 自己念（不用拼字） */
 function startDaily(opt){unlockAudio();hush();run++;MODE=(opt==='review'||doneToday())?'review':'full';stage=stageNow();D.classList.add('on');updSnd();paintSpd();readDaily()}
-function readDaily(tip){
+function readDaily(tip){if(REC_AUDIO&&!recFail){recDaily();return}
   const r=++run;let cur=-1;
   DIN.innerHTML='<div id="rdSteps"></div><div class="say" id="rdLb"></div><div class="lisNow"><div class="lb" id="rdSub"></div><div class="cl kai" id="rdCl"></div></div>'+
     '<div class="note">不用點、不用回答，聽著跟著念就好。第二遍每念完一段會停一下，請在心裡跟著默念。</div>'+
@@ -581,6 +582,7 @@ function finish(){
   document.getElementById('fa').onclick=()=>{MODE='review';run++;hush();readDaily(false)};
   document.getElementById('fh').onclick=closeDaily;
   document.getElementById('fr2').onclick=()=>{closeDaily();openRec()};
+  if(REC_AUDIO&&!recFail){blessOnce();return}
   if(first&&blessOnce()){speak('太好了！今天你背好了'+REF_SAY+'。');speak(BLESS)}else speak('複習完成。');
 }
 function paintUp(){
@@ -604,7 +606,7 @@ const REPS=[[1,'🔂 聽一次'],[2,'🔁 聽兩次'],[0,'♾️ 一直重複']]
 async function keepAwake(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'){wake=await navigator.wakeLock.request('screen')}}catch(e){}}
 function letSleep(){try{wake&&wake.release()}catch(e){}wake=null}
 document.addEventListener('visibilitychange',()=>{if(LP.classList.contains('on')&&!lisPaused&&document.visibilityState==='visible')keepAwake()});
-function startListen(){
+function startListen(){if(REC_AUDIO&&REC_LISTEN&&!recFail){recListen();return}
   unlockAudio();hush();lisRun++;lisPaused=false;lisCycle=0;lisDone=false;
   if(SET.rep===undefined)SET.rep=0;
   LP.classList.add('on');paintSpd();keepAwake();
@@ -648,8 +650,61 @@ function togglePause(){
   if(lisPaused){hush();b.textContent='▶ 繼續';b.classList.add('go');lisShow('⏸ 已暫停','')}
   else{b.textContent='⏸ 暫停';b.classList.remove('go');lisRun++;keepAwake();lisCycleStart(lisRun)}
 }
-function stopListen(){lisRun++;hush();letSleep();LP.classList.remove('on');refreshMenu()}
+function stopListen(){lisRun++;hush();rxStopAll();letSleep();LP.classList.remove('on');refreshMenu()}
 document.getElementById('lHome').onclick=stopListen;
+
+/* ================= 自己錄的聲音（有設定 REC_AUDIO 時，每日背經版改用錄音） ================= */
+let RX=null,rxStop=null,recFail=false;
+function rxEl(){if(!RX){RX=new Audio(REC_AUDIO);RX.preload='auto';
+  RX.addEventListener('error',()=>{if(recFail)return;recFail=true;toast('讀不到錄音檔，改用手機語音念',4500)})}return RX}
+function rxRate(){return [0.8,0.9,1,1.1,1.2][SET.spd]||1}
+function rxStopAll(){if(rxStop)rxStop();else if(RX)try{RX.pause()}catch(e){}}
+function rxPlay(s,e,done){const a=rxEl();rxStopAll();a.playbackRate=rxRate();
+  const tu=()=>{if(e&&a.currentTime>=e){a.pause();cleanup();done&&done()}};
+  const en=()=>{cleanup();done&&done()};
+  function cleanup(){a.removeEventListener('timeupdate',tu);a.removeEventListener('ended',en);rxStop=null}
+  a.addEventListener('timeupdate',tu);a.addEventListener('ended',en);rxStop=()=>{cleanup();try{a.pause()}catch(x){}};
+  const seek=()=>{try{if(Math.abs(a.currentTime-s)>0.3)a.currentTime=s}catch(x){}};
+  if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true});
+  a.play().catch(()=>{toast('請再按一次播放',2500)});
+  try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:REF,artist:'背經錄音'})}catch(x){}}
+function fmtT(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+pad(x%60)}
+/* 今天的背經：用錄音念兩遍 */
+function recDaily(){const r=++run;let i=0;
+  DIN.innerHTML='<div id="rdSteps"></div><div class="say" id="rdLb"></div><div class="lisNow"><div class="lb">🎙️ 聽錄音，跟著念</div><div class="cl kai">'+FULL_HTML+'</div></div><div class="note">不用點，聽著跟著念就好。</div>';
+  (function nx(){if(r!==run)return;if(i>=REC_DAILY.length){finish();return}
+    const k=Math.min(i,STEPS[MODE].length-1);document.getElementById('rdSteps').innerHTML=stepsHTML(k);document.getElementById('rdLb').textContent=STEPS[MODE][k];
+    const sg=REC_DAILY[i++];rxPlay(sg[0],sg[1],()=>{if(r===run)setTimeout(nx,1200)})})();
+}
+/* 只用聽的：播整段錄音，可選聽一次、兩次、一直重複；鎖住螢幕也會繼續播 */
+function recListen(){
+  hush();lisRun++;const r=lisRun;lisPaused=false;lisCycle=0;lisDone=false;if(SET.rep===undefined)SET.rep=0;
+  LP.classList.add('on');paintSpd();keepAwake();
+  LIN.innerHTML='<div class="reps repTop" id="lReps"></div><div class="lisNow"><div class="lb" id="lLb"></div><div class="cl kai" id="lCl"></div></div>'+
+    '<div class="note" id="lTime" style="font-size:1.1rem;font-weight:800"></div><div class="note" id="lCnt" style="font-size:1.05rem;font-weight:800"></div>'+
+    '<button class="bigCtl" id="lPause">⏸ 暫停</button>'+
+    '<div class="note">播放你錄的經文，每一輪播兩遍。<br>播放時可以鎖住螢幕，或切到導航 App，錄音會繼續播。聽完第一輪，今天的背經就算完成。</div>';
+  paintReps();
+  const a=rxEl(),endMark=REC_DAILY.length?REC_DAILY[REC_DAILY.length-1][1]:30;
+  const tick=()=>{if(r!==lisRun){a.removeEventListener('timeupdate',tick);return}
+    const e=document.getElementById('lTime');if(e)e.textContent='🎙️ '+fmtT(a.currentTime)+' / '+fmtT(a.duration);
+    if(!lisDone&&a.currentTime>=endMark){lisDone=true;const first=!doneToday();addPlay('listen');if(first)upload(today(),()=>{});lisCount()}};
+  a.addEventListener('timeupdate',tick);
+  const btn=document.getElementById('lPause');
+  /* 一輪＝把錄音的段落照順序播完（例如同一段播兩遍），段落之間停一下 */
+  const SEGS=REC_DAILY.length?REC_DAILY:[[0,0]];
+  function one(){if(r!==lisRun)return;let k=0;lisCount();
+    (function seg(){if(r!==lisRun)return;
+      if(k>=SEGS.length){afterRound();return}
+      lisShow('第 '+(lisCycle+1)+' 輪　🎙️ 錄音第 '+(k+1)+' 遍',FULL_HTML);const sg=SEGS[k++];
+      rxPlay(sg[0],sg[1],()=>{if(r===lisRun)setTimeout(()=>{if(!lisPaused||k>=SEGS.length)seg()},1500)})})()}
+  function afterRound(){{if(r!==lisRun)return;lisCycle++;lisCount();
+      if(SET.rep&&lisCycle>=SET.rep){lisShow('✅ 聽完了',FULL_HTML);letSleep();btn.textContent='▶ 再聽一次';lisPaused=true;lisCycle=0;return}
+      setTimeout(one,1500)}}
+  btn.onclick=()=>{if(lisPaused&&btn.textContent.indexOf('再聽')>=0){lisPaused=false;btn.textContent='⏸ 暫停';keepAwake();one();return}
+    if(a.paused){a.play().catch(()=>{});btn.textContent='⏸ 暫停';btn.classList.remove('go')}else{a.pause();btn.textContent='▶ 繼續';btn.classList.add('go')}};
+  one();
+}
 
 /* ================= 真人錄音（音檔，不靠手機語音） ================= */
 let RA=null;
@@ -750,7 +805,7 @@ function soundHelp(auto){
     (IS_SAMSUNG||!IS_IOS?'<li><b>三星手機：</b>打開「設定」→「一般管理」→「語言與輸入」（或直接搜尋「文字轉換語音」）→「偏好的引擎」選 <b>Google 語音服務</b>。</li><li>在 Google 語音服務的設定裡，點「安裝語音資料」，下載 <b>中文（台灣）</b>。</li><li>如果念得太快，請在遊戲上方按「🐢 慢一點」。</li>':'<li>iPhone：打開「設定」→「輔助使用」→「朗讀內容」→「聲音」，確認有「中文（台灣）」。</li>')+
     '</ol><div class="row"><button class="btn ghost" id="tX">關閉</button></div></div>';
   document.body.appendChild(ov);
-  ov.querySelector('#tPlay').onclick=()=>{unlockAudio();hush();speak('聲音正常，可以開始背經了。',()=>{const d=document.getElementById('diag');if(d)d.innerHTML+='<br>✅ 語音念完了'})};
+  ov.querySelector('#tPlay').onclick=()=>{if(REC_AUDIO&&!recFail){hush();rxPlay(REC_DAILY[0][0],REC_DAILY[0][1],()=>{});return}unlockAudio();hush();speak('聲音正常，可以開始背經了。',()=>{const d=document.getElementById('diag');if(d)d.innerHTML+='<br>✅ 語音念完了'})};
   /* 診斷資訊：沒有聲音時，請截圖這一段 */
   const paintDiag=()=>{const d=document.getElementById('diag');if(!d)return;let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
     const zh=vs.filter(v=>/^(zh|cmn)/i.test(v.lang)),v=zhVoice();

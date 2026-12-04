@@ -54,6 +54,7 @@ button{cursor:pointer}
 .card.a{background:linear-gradient(160deg,#5e5e9e,#8a7a3a)}
 .card.b{background:linear-gradient(160deg,#8b5a2b,#6d4420)}
 .card.c{background:linear-gradient(160deg,#14284a,#2c5a8a 60%,#9a7a2e)}
+.ytTop{margin-top:1rem}
 .card.y{background:linear-gradient(160deg,#4a4a4a,#2a2a2a)}
 .card.d{background:linear-gradient(160deg,#3d5a80,#2c4463 60%,#b9832a)}
 .mainCards{margin-top:1rem}.mainCards .card{padding:1rem 1rem}.mainCards .card .t{font-size:1.2rem}
@@ -197,6 +198,8 @@ button{cursor:pointer}
   <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="hubGrid"><div class="colL">
   <div id="todayBox"></div>
+  <a class="card y ytTop" href="https://www.youtube.com/shorts/sIXQIqNXbr8" target="_blank" rel="noopener">
+      <div class="em">🎥</div><div class="t">看複習短影音（YouTube）</div><div class="d">看一段短影音，複習這節經文。</div></a>
   <div class="panel">
     <h3>我的進度（隔天、隔2天、隔3天各背一次，記得最牢）</h3>
     <div class="prog" id="mProg"></div>
@@ -209,8 +212,6 @@ button{cursor:pointer}
 
   <div class="more">更多玩法</div>
   <div class="cards">
-    <a class="card y" href="https://www.youtube.com/shorts/sIXQIqNXbr8" target="_blank" rel="noopener">
-      <div class="em">🎥</div><div class="t">複習短影音</div><div class="d">看一段短影音，複習這節經文。</div></a>
   </div>
   <button class="btn ghost wide" id="btnSnd">🔊 聲音測試／沒有聲音怎麼辦</button>
   </div></div>
@@ -269,7 +270,7 @@ const VERSE=CL.map(c=>c.w.join('')+c.p).join('');
 const BLESS='願你天天用愛心說誠實話，言語帶著恩慈。願你凡事長進，緊緊連於元首基督。';
 const YT='https://www.youtube.com/shorts/sIXQIqNXbr8';
 const SAYFIX=[["長進", "漲進"]]; /* 念錯的字：[畫面上的字, 念的時候用的字] */
-const REC_AUDIO='ephesians4-15.m4a', REC_DAILY=[[0, 13.3], [0, 13.3]]; const REC_LISTEN=true; /* true＝「只用聽的」也播錄音；false＝「只用聽的」用手機語音的兩遍念法 */ /* 自己錄的聲音檔（和遊戲檔放在同一個資料夾）；REC_DAILY＝今天的背經要播的段落（秒） */
+const REC_AUDIO='', REC_DAILY=[]; const REC_LISTEN=false; /* true＝「只用聽的」也播錄音；false＝「只用聽的」用手機語音的兩遍念法 */ /* 自己錄的聲音檔（和遊戲檔放在同一個資料夾）；REC_DAILY＝今天的背經要播的段落（秒） */
 
 /* ================= 背經紀錄（同一個網站的所有經文共用） ================= */
 const LOGKEY='bibleMemoLog',SETKEY='bibleMemoSet';
