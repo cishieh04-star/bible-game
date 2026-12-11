@@ -416,7 +416,7 @@ const GV={dir:'../audio-chinese/audio/bible-2cor5-17/',man:null,bad:{},el:null,c
 function gvHook(w){try{const ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=true;
   const sp=ss.speak.bind(ss),cc=ss.cancel.bind(ss),pr=Object.getPrototypeOf(ss);
   const og=n=>{try{const d=Object.getOwnPropertyDescriptor(pr,n);return d&&d.get?d.get.call(ss):false}catch(e){return false}};
-  ss.speak=function(u){const k=GV.find(u);if(!k)return sp(u);GV.play(k,u,x=>{try{sp(x)}catch(e){GV.fire(x,'end')}})};
+  ss.speak=function(u){try{if(u&&u.volume!==0&&String(u.text||'').trim()&&!/[\u4e00-\u9fffA-Za-z0-9]/.test(String(u.text))){setTimeout(()=>{GV.fire(u,'start');GV.fire(u,'end')},30);return}}catch(e){}const k=GV.find(u);if(!k)return sp(u);GV.play(k,u,x=>{try{sp(x)}catch(e){GV.fire(x,'end')}})};
   ss.cancel=function(){GV.stop();return cc()};
   try{Object.defineProperty(ss,'speaking',{configurable:true,get(){return !!GV.cur||og('speaking')}})}catch(e){}
   try{Object.defineProperty(ss,'pending',{configurable:true,get(){return og('pending')}})}catch(e){}

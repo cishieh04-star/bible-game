@@ -1,106 +1,891 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <title>顯明大愛(羅5:8)</title>
 <style>
-:root{--ink:#333}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;height:100dvh;overflow:hidden}
-body{display:flex;flex-direction:column;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fdf6e3;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#menu{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;padding:6vh 5vw;text-align:center;overflow-y:auto}
-#menu .ttl{font-size:min(2.2rem,7vw);font-weight:900;color:#c1341a}
-#menu .sub{font-size:min(1.2rem,4.2vw);color:#77716a;margin-top:-.6rem;line-height:1.6}
-.cards{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:center;max-width:56rem}
-.card{width:min(22rem,88vw);border:none;border-radius:1.6rem;padding:1.6rem 1.4rem;cursor:pointer;color:#fff;text-align:left;box-shadow:0 .5rem 0 rgba(0,0,0,.18);transition:transform .08s;font-family:inherit}
-.card:active{transform:translateY(.3rem)}
-.card.a{background:linear-gradient(160deg,#f08878,#c1341a)}
-.card.b{background:linear-gradient(160deg,#a0522d,#8b4513)}
-.card .em{font-size:2.6rem}
-.card .t{font-size:1.5rem;font-weight:900;margin-top:.3rem}
-.card .d{font-size:1.05rem;margin-top:.4rem;opacity:.95;line-height:1.5}
-#stage{position:fixed;inset:0;display:none;flex-direction:column}
-#stage.on{display:flex}
-#bar{flex:none;display:flex;align-items:center;padding:.3rem .6rem;padding-top:calc(.3rem + env(safe-area-inset-top));background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:5}
-#back{min-width:2.8rem;height:2.6rem;border:.18rem solid #a9b8cc;background:#fff;border-radius:.9rem;font-size:1rem;font-weight:800;color:var(--ink);cursor:pointer;padding:0 .7rem;box-shadow:0 .2rem 0 #d0d0d0;font-family:inherit}
-#barTitle{flex:1;text-align:center;font-weight:800;font-size:1rem;color:#555;padding-right:2.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root{color-scheme:light only;--ink:#2b3445;--soft:#5d6878;--blue:#3d5a80;--blue2:#2c4463;--gold:#d9a441;--gold2:#b9832a;--cream:#fbf6ea;--line:#e6dcc6;--green:#1f9d55;--green2:#146b39}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:var(--cream)}
+body{display:flex;flex-direction:column;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+.kai{font-family:"KaiTi","STKaiti","BiauKai","DFKai-SB","Noto Serif TC",serif}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(.9rem + env(safe-area-inset-top)) 1rem 2.2rem;display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:28rem}
+.ttl{font-size:2.1rem;font-weight:900;color:var(--blue2);letter-spacing:.15em;text-align:center}
+.ref{font-size:1.15rem;color:var(--soft);font-weight:700;text-align:center}
+.btn{border:0;border-radius:1rem;padding:.75rem 1.1rem;font-size:1.15rem;font-weight:900;color:#fff;background:var(--blue);box-shadow:0 .3rem 0 var(--blue2)}
+.btn:active{transform:translateY(.2rem)}
+.btn.gold{background:var(--gold);color:#2c2410;box-shadow:0 .3rem 0 var(--gold2)}
+.btn.ghost{background:#fff;color:var(--blue2);border:3px solid #b8c6d8;box-shadow:0 .25rem 0 #d3dce8}
+.btn.green{background:var(--green);box-shadow:0 .3rem 0 var(--green2)}
+.btn.wide{display:block;width:100%;font-size:1.25rem;padding:.9rem;margin-top:.75rem;text-align:center}
+.btn small{display:block;font-size:.9rem;font-weight:700;opacity:.92;margin-top:.15rem}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:.9rem}
+.note{font-size:.95rem;color:var(--soft);line-height:1.55;text-align:center;margin-top:.5rem}
+.panel{background:#fff;border:3px solid var(--line);border-radius:1.2rem;padding:.85rem .8rem;margin-top:1rem}
+.panel h3{margin:0 0 .4rem;font-size:1.15rem;color:var(--blue2)}
+
+/* 今日卡片 */
+.today{margin-top:1rem;border-radius:1.4rem;padding:1rem;color:#fff;text-align:center;background:linear-gradient(160deg,#3d5a80,#2c4463 75%);box-shadow:0 .45rem 0 #1d2f47}
+.today.done{background:linear-gradient(160deg,#fff6dc,#f6e2ad);color:#4a3608;box-shadow:0 .45rem 0 #d8b86a}
+.today .h{font-size:1.25rem;font-weight:900}
+.today .s{font-size:1rem;margin-top:.2rem;opacity:.95}
+.startBtn{display:block;width:100%;margin-top:.7rem;border:0;border-radius:1.1rem;padding:.9rem .5rem;font-size:1.55rem;font-weight:900;background:var(--gold);color:#2c2410;box-shadow:0 .35rem 0 var(--gold2)}
+.startBtn small{display:block;font-size:.95rem;font-weight:700;margin-top:.15rem}
+.startBtn:active{transform:translateY(.2rem)}
+/* 進度（不是按鈕） */
+.prog{display:flex;justify-content:space-around;margin-top:.2rem}
+.prog div{text-align:center;font-size:.9rem;font-weight:800;color:var(--soft);width:3.8rem}
+.prog i{display:flex;width:2.3rem;height:2.3rem;margin:0 auto .2rem;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:1.1rem;border:3px solid #d9cfb8;color:#b0a385}
+.prog i.ok{background:var(--gold);border-color:var(--gold);color:#2c2410}
+.prog b{display:block;font-size:.85rem;color:var(--blue2)}
+
+/* 更多玩法 */
+.more{width:100%;margin-top:1.3rem;font-size:1.15rem;font-weight:900;color:var(--blue2)}
+.cards{display:flex;flex-direction:column;gap:.6rem;margin-top:.5rem;width:100%}
+.card{width:100%;display:grid;grid-template-columns:2.6rem 1fr;column-gap:.6rem;align-items:center;border:0;border-radius:1.1rem;padding:.75rem .9rem;color:#fff;text-align:left;box-shadow:0 .35rem 0 rgba(0,0,0,.18);text-decoration:none}
+.card:active{transform:translateY(.25rem)}
+.card .em{font-size:2rem;grid-row:span 2;text-align:center}
+.card .t{font-size:1.12rem;font-weight:900}
+.card .d{font-size:.92rem;margin-top:.1rem;opacity:.96;line-height:1.4}
+.card.a{background:linear-gradient(160deg,#5e5e9e,#8a7a3a)}
+.card.b{background:linear-gradient(160deg,#8b5a2b,#6d4420)}
+.card.c{background:linear-gradient(160deg,#14284a,#2c5a8a 60%,#9a7a2e)}
+.ytTop{margin-top:1rem}
+.card.y{background:linear-gradient(160deg,#4a4a4a,#2a2a2a)}
+.card.d{background:linear-gradient(160deg,#3d5a80,#2c4463 60%,#b9832a)}
+.mainCards{margin-top:1rem}.mainCards .card{padding:1rem 1rem}.mainCards .card .t{font-size:1.2rem}
+#dBadge{display:block;margin-top:.3rem;font-weight:900;color:#ffe6a3}
+.card.r{background:linear-gradient(160deg,#6b5a2a,#8a6d2e)}
+
+/* 全螢幕頁 */
+.page{position:fixed;inset:0;display:none;flex-direction:column;background:var(--cream);z-index:15}
+.page.on{display:flex}
+.topbar{flex:none;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);padding:.4rem .6rem;padding-top:calc(.4rem + env(safe-area-inset-top))}
+.tb1{display:flex;align-items:center;gap:.4rem}
+.tb1 .sp{flex:1;text-align:center;font-weight:800;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barBtn{height:2.9rem;border:3px solid var(--blue);background:#fff;border-radius:1rem;font-size:1.05rem;font-weight:900;color:var(--blue2);padding:0 .75rem;white-space:nowrap}
+.spd{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.35rem}
+.spd button{height:2.6rem;border:3px solid #b8c6d8;background:#fff;border-radius:.9rem;font-size:1rem;font-weight:900;color:var(--blue2);padding:0 .6rem}
+.spd span{min-width:5.2rem;text-align:center;font-weight:900;font-size:1.05rem;color:var(--blue2)}
+#stage{background:#fff;z-index:20}
+#toHub{border-color:#6a93c4;background:#eaf3fc}
 #stage iframe{flex:1;width:100%;min-height:0;border:0;display:block}
-@media (max-width:420px){#menu .ttl{font-size:1.5rem}.card{padding:1.2rem 1.1rem}.card .em{font-size:2.1rem}.card .t{font-size:1.25rem}.card .d{font-size:.95rem}}
+
+/* 每日一分鐘 */
+.steps{display:flex;justify-content:center;gap:.4rem;margin:.1rem 0 .6rem}
+.steps span{font-size:.95rem;font-weight:800;padding:.25rem .7rem;border-radius:1rem;background:#ece4d2;color:#7b7262}
+.steps span.c{background:var(--blue);color:#fff}
+.steps span.d{background:#f1dfb5;color:#6b4e12}
+.say{font-size:1.25rem;font-weight:900;text-align:center;line-height:1.5;margin:.3rem 0 .6rem}
+.vbox{background:#fff;border:3px solid var(--line);border-radius:1.2rem;padding:.9rem .8rem;text-align:center}
+.vline{font-size:1.6rem;line-height:1.75;letter-spacing:.06em;font-weight:700}
+.vref{font-size:1rem;color:var(--soft);margin-top:.4rem;font-weight:700}
+.cnt{text-align:center;font-size:1.05rem;font-weight:800;color:var(--soft);margin-bottom:.4rem}
+.clause{font-size:1.85rem;line-height:2.1;font-weight:700;letter-spacing:.04em}
+.clause .nw{white-space:nowrap}
+.bk{display:inline-block;min-height:2.3rem;line-height:2rem;vertical-align:middle;margin:0 .12rem;padding:0 .15rem;border:3px dashed #b9aa8c;border-radius:.5rem;background:#fffdf6;color:transparent}
+.bk.nx{border-style:solid;border-color:var(--blue);background:#eef3fa}
+.bk.fl{color:var(--ink);border-style:solid;border-color:var(--gold);background:#fff}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1rem}
+.op{min-width:4.6rem;border:0;border-radius:1rem;padding:.65rem .9rem;font-size:1.55rem;font-weight:900;color:#fff;background:var(--blue);box-shadow:0 .3rem 0 var(--blue2)}
+.op:active{transform:translateY(.2rem);box-shadow:0 .1rem 0 var(--blue2)}
+.op.gone{visibility:hidden}
+.op.hint{outline:4px solid var(--gold);outline-offset:3px}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.done{text-align:center}
+.sun{width:4.6rem;height:4.6rem;margin:.2rem auto .4rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#f3c75a 60%,#d9a441);display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:#5a3d06;font-weight:900;box-shadow:0 0 2rem .6rem rgba(243,199,90,.45)}
+.done h2{margin:.2rem 0;font-size:1.6rem;color:var(--blue2)}
+.p2{font-size:1.1rem;color:var(--soft);font-weight:700}
+.bless{margin-top:1rem;background:#fff7df;border:3px solid #ecd59a;border-radius:1.1rem;padding:.8rem;font-size:1.2rem;line-height:1.7;font-weight:700;color:#5a4410}
+.nameBox{margin-top:.9rem;background:#eef3fa;border:3px solid #b8c6d8;border-radius:1rem;padding:.7rem}
+.nameBox label{display:block;font-weight:900;font-size:1.05rem;margin-bottom:.4rem;color:var(--blue2)}
+.nameBox input{width:100%;font-size:1.3rem;padding:.55rem .7rem;border:3px solid #9fb2c9;border-radius:.8rem;background:#fff;user-select:text;-webkit-user-select:text}
+
+/* 紀錄頁 */
+.vi{padding:.6rem 0;border-bottom:2px dashed var(--line)}.vi:last-child{border-bottom:0}
+.vt{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;font-size:1.1rem}
+.vt span{color:var(--soft);font-weight:700;font-size:1rem}.vt em{font-style:normal;color:#9a6a10;font-weight:900}
+.vb{display:flex;gap:.5rem;margin-top:.45rem}.vb .btn{flex:1;padding:.55rem .4rem;font-size:1.05rem}
+.priv{background:#eaf6ee;border:3px solid #a8d8b9;border-radius:1rem;padding:.7rem .8rem;font-size:1.08rem;font-weight:800;line-height:1.55;color:#1d5a37;margin-top:.2rem}
+.cal{max-width:24rem;margin:0 auto}
+.setBox{margin-top:1rem;background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.6rem .8rem}
+.setBox summary{font-size:1.05rem;font-weight:900;color:var(--soft);cursor:pointer;padding:.3rem 0}
+@media (min-width:820px){#rec .wrap{max-width:60rem}.recGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem;align-items:start}}
+.stats{display:flex;gap:.5rem;margin-top:.8rem}
+.stats div{flex:1;background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.6rem .2rem;text-align:center}
+.stats b{display:block;font-size:1.9rem;color:var(--blue2);line-height:1.1}
+.stats span{font-size:.92rem;font-weight:800;color:var(--soft)}
+.calHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.calHead button{height:2.5rem;width:2.8rem;border:3px solid #b8c6d8;background:#fff;border-radius:.8rem;font-size:1.1rem;font-weight:900;color:var(--blue2)}
+.calHead b{font-size:1.2rem;color:var(--blue2)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;text-align:center}
+.cal .w{font-size:.9rem;font-weight:900;color:var(--soft)}
+.cal .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.05rem;font-weight:800;color:#8a8170}
+.cal .d.on{background:var(--gold);color:#2c2410}
+.cal .d.td{outline:3px solid var(--blue);outline-offset:-3px}
+.vlist div{display:flex;justify-content:space-between;gap:.5rem;padding:.55rem .2rem;border-bottom:2px dashed var(--line);font-size:1.05rem;font-weight:800}
+.vlist div:last-child{border-bottom:0}
+.vlist span{color:var(--soft);font-weight:700;white-space:nowrap}
+
+.gap2{text-decoration:none;color:transparent;border-bottom:4px solid var(--gold);margin:0 .1em}
+/* 只用聽的 */
+.lisNow{background:#fff;border:3px solid var(--line);border-radius:1.3rem;padding:1.2rem .8rem;text-align:center;min-height:10rem;display:flex;flex-direction:column;justify-content:center}
+.lisNow .lb{font-size:1.15rem;font-weight:900;color:var(--gold2)}
+.lisNow .cl{font-size:2.2rem;font-weight:700;line-height:1.5;margin-top:.4rem}
+.reps{display:flex;gap:.5rem;justify-content:center;margin-top:.5rem;flex-wrap:wrap}
+.reps button{border:3px solid #b8c6d8;background:#fff;border-radius:1rem;padding:.5rem .9rem;font-size:1.1rem;font-weight:900;color:var(--blue2)}
+.repTop{margin:0 0 .8rem}.repTop button{font-size:1.2rem;padding:.65rem 1rem;min-width:7rem}
+.reps button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.bigCtl{display:block;width:100%;margin-top:1rem;border:0;border-radius:1.3rem;padding:1.3rem;font-size:1.9rem;font-weight:900;color:#fff;background:var(--blue);box-shadow:0 .4rem 0 var(--blue2)}
+.bigCtl.go{background:var(--gold);color:#2c2410;box-shadow:0 .4rem 0 var(--gold2)}
+/* 彈窗、提示 */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(30,40,60,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:1rem}
+.md{background:#fff;border-radius:1.3rem;padding:1rem;max-width:26rem;width:100%;margin:auto;font-size:1.08rem;line-height:1.65}
+.md h3{margin:.1rem 0 .5rem;color:var(--blue2);font-size:1.3rem}
+.md ol{padding-left:1.4rem;margin:.3rem 0}
+.md li{margin:.35rem 0}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:#2c4463;color:#fff;font-weight:800;font-size:1.05rem;padding:.7rem 1rem;border-radius:1rem;max-width:90vw;text-align:center;display:none}
+.lineTip{margin-top:.8rem;background:#fff7df;border:3px solid #ecd59a;border-radius:1rem;padding:.7rem;font-size:1.05rem;font-weight:700;line-height:1.55;color:#5a4410;display:none}
+@media (max-width:380px){.clause{font-size:1.6rem}.op{font-size:1.35rem}.vline{font-size:1.4rem}.barBtn{font-size:.95rem;padding:0 .5rem}.spd button{font-size:.9rem;padding:0 .45rem}}
+/* ===== 大螢幕（Mac、電腦、iPad 橫放）：首頁分左右兩欄，不用往下捲 ===== */
+.hubGrid{width:100%}
+@media (min-width:820px){
+  #dayHub .wrap{max-width:62rem}
+  .mainCards{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:60rem}.mainCards .card{width:18.5rem}
+  .hubGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+  .colR>.btn.wide:first-child{margin-top:1rem}
+  .colR .more{margin-top:1rem}
+  .page .wrap{max-width:40rem}
+}
+@media (min-width:820px) and (max-height:900px){
+  #dayHub .scr{padding-top:.6rem;padding-bottom:.8rem}
+  .ttl{font-size:1.7rem}
+  .today{padding:.75rem .9rem;margin-top:.7rem}
+  .startBtn{padding:.6rem .5rem;font-size:1.35rem;margin-top:.5rem}
+  .btn.wide{padding:.6rem;margin-top:.55rem;font-size:1.12rem}
+  .panel{padding:.6rem .7rem;margin-top:.7rem}
+  .panel h3{font-size:1.02rem}
+  .prog i{width:2rem;height:2rem}
+  .cards{gap:.45rem}
+  .card{padding:.5rem .8rem}
+  .card .em{font-size:1.7rem}
+}
+.guide{width:100%;max-width:30rem;box-sizing:border-box;background:#fff;border:3px solid var(--line);border-radius:1.1rem;padding:.75rem 1rem;margin-top:.8rem;text-align:left}
+.guide .gt{font-size:1.15rem;font-weight:900;color:var(--blue2);margin-bottom:.3rem}
+.guide ol{margin:0;padding-left:1.5rem}
+.guide li{font-size:1.05rem;line-height:1.6;color:var(--ink)}
+.guide b{color:var(--gold2)}
 </style></head><body>
-<div id="menu">
-  <div class="ttl">顯明大愛</div>
-  <div class="sub">羅馬書 5:8・聖經拼圖<br>請點選一個版本開始（點一下會開啟聲音）</div>
-  <div class="cards">
-    <button class="card a" id="btnA">
-      <div class="em">❤️</div>
-      <div class="t">顯明大愛(活潑版)(羅5:8)</div>
-      <div class="d">愛心與光點的動態畫面，一句一句拼經文，邊聽語音邊學習。</div>
-    </button>
-    <button class="card b" id="btnB">
-      <div class="em">📖</div>
-      <div class="t">顯明大愛(靜態版)(羅5:8)</div>
-      <div class="d">簡潔清楚的畫面，點擊掉下來的字，把整節經文填進空格。</div>
-    </button>
+
+<!-- ===== 首頁 ===== -->
+<div id="menu" class="scr"><div class="wrap" style="display:flex;flex-direction:column;align-items:center">
+  <div class="ttl kai">顯明大愛</div>
+  <div class="ref">羅馬書 5:8</div>
+  <div class="note" style="margin-top:.2rem">請點選一個版本開始（點一下會開啟聲音）</div>
+  <div class="guide"><div class="gt">📌 如何使用？</div><ol>
+    <li>如果<b>聽不到聲音</b>，請關掉靜音，再把音量調大一點。</li>
+    <li>每天背經：點<b>「每日背經版」</b>，按「開始今天的背經」，聽著跟著念就好。</li>
+    <li>想玩拼字遊戲：點<b>「活潑版」</b>或<b>「靜態版」</b>。</li>
+    <li>念太快，按<b>「🐢 慢一點」</b>；背好了，按<b>「傳到 LINE」</b>打卡。</li>
+  </ol></div>
+  <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
+  <div class="cards mainCards">
+    <button class="card d" id="btnD"><div class="em">📅</div><div class="t">顯明大愛(每日背經版)</div><div class="d">每天念兩遍、只用聽的、打卡和背經紀錄，都在這裡。<span id="dBadge"></span></div></button>
+    <button class="card a" id="btnA"><div class="em">❤️</div><div class="t">顯明大愛(活潑版)</div><div class="d">一句一句拼經文，邊聽語音邊學習。</div></button>
+    <button class="card b" id="btnB"><div class="em">📖</div><div class="t">顯明大愛(靜態版)</div><div class="d">簡潔清楚的畫面，點掉下來的字，把整節填好。</div></button>
   </div>
+</div></div>
+
+<div id="dayHub" class="page">
+  <div class="topbar"><div class="tb1"><button class="barBtn" id="hHome">🏠 回首頁</button><div class="sp">顯明大愛(每日背經版)</div></div></div>
+  <div class="scr"><div class="wrap">
+  <div class="ref" style="margin-bottom:.2rem">羅馬書 5:8</div>
+
+  <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
+  <div class="hubGrid"><div class="colL">
+  <div id="todayBox"></div>
+  <a class="card y ytTop" href="https://www.youtube.com/shorts/jCS_N9saRL4" target="_blank" rel="noopener">
+      <div class="em">🎥</div><div class="t">看複習短影音（YouTube）</div><div class="d">看一段短影音，複習這節經文。</div></a>
+  <div class="panel">
+    <h3>我的進度（隔天、隔2天、隔3天各背一次，記得最牢）</h3>
+    <div class="prog" id="mProg"></div>
+    <button class="btn ghost wide" id="btnRec">📒 我的背經紀錄</button>
+    <a class="btn gold wide" id="btnBoard" style="display:none;text-decoration:none" href="#">📋 本週小組打卡表</a>
+    <div class="note" id="grpLb"></div>
+  </div>
+  </div><div class="colR">
+  <button class="btn green wide" id="btnInvite">💬 傳到 LINE，邀弟兄姊妹一起背</button>
+
+  <div class="more">更多玩法</div>
+  <div class="cards">
+  </div>
+  <button class="btn ghost wide" id="btnSnd">🔊 聲音測試／沒有聲音怎麼辦</button>
+  </div></div>
+</div></div>
 </div>
-<div id="stage">
-  <div id="bar"><button id="back">🏠 換版本</button><div id="barTitle"></div></div>
+
+<!-- ===== 每日一分鐘 ===== -->
+<div id="daily" class="page">
+  <div class="topbar"><div class="tb1"><button class="barBtn" id="dHome">🏠 回首頁</button><div class="sp"></div><button class="barBtn" id="dSnd">🔊</button></div><div class="spd" data-spd></div></div>
+  <div class="scr" style="padding-top:.8rem"><div class="wrap" id="dIn"></div></div>
+</div>
+
+<!-- ===== 只用聽的 ===== -->
+<div id="lisP" class="page">
+  <div class="topbar"><div class="tb1"><button class="barBtn" id="lHome">⏹ 停止，回首頁</button><div class="sp">🎧 只用聽的</div></div><div class="spd" data-spd></div></div>
+  <div class="scr" style="padding-top:.8rem"><div class="wrap" id="lIn"></div></div>
+</div>
+
+<!-- ===== 我的背經紀錄 ===== -->
+<div id="rec" class="page">
+  <div class="topbar"><div class="tb1"><button class="barBtn" id="rHome">🏠 回首頁</button><div class="sp">📒 我的背經紀錄</div></div></div>
+  <div class="scr" style="padding-top:.8rem"><div class="wrap" id="rIn"></div></div>
+</div>
+
+<!-- ===== 原有版本 ===== -->
+<div id="stage" class="page">
+  <div class="topbar"><div class="tb1"><button class="barBtn" id="toHub" hidden>🎡 回遊樂園</button><button class="barBtn" id="back">🏠 回首頁</button><div class="sp" id="barTitle"></div></div><div class="spd" data-spd></div></div>
   <iframe id="fr" title="遊戲畫面" allow="autoplay"></iframe>
 </div>
+<div id="toast"></div>
+
+<script src="bible-config.js"></script>
 <script>
-function b64ToUtf8(b64){
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-  return new TextDecoder('utf-8').decode(bytes);
-}
+function b64ToUtf8(b64){const bin=atob(b64);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(bytes);}
 const A_HTML = b64ToUtf8("PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InpoLUhhbnQiPgo8aGVhZD4KPG1ldGEgY2hhcnNldD0iVVRGLTgiPgo8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEuMCwgbWF4aW11bS1zY2FsZT0xLjAsIHVzZXItc2NhbGFibGU9bm8iPgo8dGl0bGU+6aGv5piO5aSn5oSbPC90aXRsZT4KPHNjcmlwdCBzcmM9Imh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9ucG0vY2FudmFzLWNvbmZldHRpQDEuNi4wL2Rpc3QvY29uZmV0dGkuYnJvd3Nlci5taW4uanMiPjwvc2NyaXB0Pgo8c3R5bGU+CgogIDpyb290ewogICAgLS1za3ktdG9wOiNmZmYyZjA7CiAgICAtLXNreS1taWQ6I2ZmZDRjYzsKICAgIC0tc2t5LWJvdHRvbTojZjBhODljOwogICAgLS1nb2xkOiNlMDU4NDA7CiAgICAtLWluazojN2EyNDE4OwogICAgLS1pbmstc29mdDpyZ2JhKDEyMiwzNiwyNCwwLjc4KTsKICAgIC0tYWNjZW50OiNhODNjMmE7CiAgICAtLXNlYWwtZ29sZDojZDk0ODNhOwogICAgLS1nbGFzcy1iZzpyZ2JhKDI1NSwyMzUsMjM4LDAuNik7CiAgICAtLWNoYXItc2l6ZToyNHB4OwogICAgLS1jYXB0aW9uLXNpemU6MTZweDsKICB9CiAgOnJvb3QuZm9udC1seyAtLWNoYXItc2l6ZToyOHB4OyAtLWNhcHRpb24tc2l6ZToxOHB4OyB9CiAgOnJvb3QuZm9udC14bHsgLS1jaGFyLXNpemU6MzJweDsgLS1jYXB0aW9uLXNpemU6MjBweDsgfQoKICAqeyBib3gtc2l6aW5nOmJvcmRlci1ib3g7IHRvdWNoLWFjdGlvbjptYW5pcHVsYXRpb247IC13ZWJraXQtdGFwLWhpZ2hsaWdodC1jb2xvcjp0cmFuc3BhcmVudDsgfQogIGJvZHl7CiAgICBtYXJnaW46MDsgbWluLWhlaWdodDoxMDB2aDsgb3ZlcmZsb3cteDpoaWRkZW47CiAgICBmb250LWZhbWlseTonTWljcm9zb2Z0IEpoZW5nSGVpJywnUGluZ0ZhbmcgVEMnLHNhbnMtc2VyaWY7CiAgICBiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCh0byBib3R0b20sIHZhcigtLXNreS10b3ApIDAlLCB2YXIoLS1za3ktbWlkKSA1NSUsIHZhcigtLXNreS1ib3R0b20pIDEwMCUpOwogICAgY29sb3I6dmFyKC0taW5rKTsKICAgIGRpc3BsYXk6ZmxleDsgZmxleC1kaXJlY3Rpb246Y29sdW1uOyBhbGlnbi1pdGVtczpjZW50ZXI7CiAgICBwYWRkaW5nOjEwcHggMTJweCAzMHB4OwogICAgdHJhbnNpdGlvbjpiYWNrZ3JvdW5kIDEuMnMgZWFzZTsKICB9CiAgYm9keS5kYXduewogICAgYmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQodG8gYm90dG9tLCAjZmZmOGY1IDAlLCAjZmZkY2QwIDQ1JSwgI2ZmYjBhMCAxMDAlKTsKICB9CiAgYm9keS5kYXduIC5zaWwtYmFja3sgb3BhY2l0eTouNTsgfQogIGJvZHkuZGF3biAuc2lsLWZyb250eyBvcGFjaXR5Oi42NTsgfQoKICAuc2NlbmUtYmd7IHBvc2l0aW9uOmZpeGVkOyBpbnNldDowOyBvdmVyZmxvdzpoaWRkZW47IHotaW5kZXg6MDsgcG9pbnRlci1ldmVudHM6bm9uZTsgfQogIC5zY2VuZS1iZzo6YmVmb3JleyBjb250ZW50OicnOyBwb3NpdGlvbjphYnNvbHV0ZTsgdG9wOi0xNSU7IGxlZnQ6NTAlOyB3aWR0aDo4MCU7IHBhZGRpbmctdG9wOjgwJTsKICAgIHRyYW5zZm9ybTp0cmFuc2xhdGVYKC01MCUpOyBib3JkZXItcmFkaXVzOjUwJTsKICAgIGJhY2tncm91bmQ6cmFkaWFsLWdyYWRpZW50KGNpcmNsZSwgcmdiYSgyNTUsMjU1LDI1NSwwLjU1KSwgdHJhbnNwYXJlbnQgNjglKTsgfQogIC5hbWJpZW50LXdyYXB7IHBvc2l0aW9uOmFic29sdXRlOyBpbnNldDowOyB9CiAgLmFtYmllbnQtZHJvcHsKICAgIHBvc2l0aW9uOmFic29sdXRlOyBib3R0b206LTUlOyB3aWR0aDo0cHg7IGhlaWdodDo0cHg7IGJvcmRlci1yYWRpdXM6NTAlOwogICAgYmFja2dyb3VuZDpyYWRpYWwtZ3JhZGllbnQoY2lyY2xlLCAjZmZmZmZmLCAjZmZjYWJjIDcwJSk7CiAgICBib3gtc2hhZG93OjAgMCA1cHggcmdiYSgyNTAsMTkwLDE3MCwwLjkpOwogICAgYW5pbWF0aW9uLW5hbWU6bW90ZXNSaXNlOyBhbmltYXRpb24tdGltaW5nLWZ1bmN0aW9uOmVhc2UtaW4tb3V0OyBhbmltYXRpb24taXRlcmF0aW9uLWNvdW50OmluZmluaXRlOwogIH0KICBAa2V5ZnJhbWVzIG1vdGVzUmlzZXsKICAgIDAleyBib3R0b206LTUlOyBvcGFjaXR5OjA7IHRyYW5zZm9ybTp0cmFuc2xhdGVYKDApOyB9CiAgICAxNSV7IG9wYWNpdHk6Ljk1OyB9CiAgICA4NSV7IG9wYWNpdHk6LjU1OyB9CiAgICAxMDAleyBib3R0b206MTAwJTsgb3BhY2l0eTowOyB0cmFuc2Zvcm06dHJhbnNsYXRlWCh2YXIoLS1kcmlmdCwyMHB4KSk7IH0KICB9CiAgLnNpbHsgcG9zaXRpb246YWJzb2x1dGU7IGJvdHRvbTowOyBsZWZ0OjA7IHdpZHRoOjEwMCU7IHRyYW5zaXRpb246YmFja2dyb3VuZCAxLjJzIGVhc2UsIG9wYWNpdHkgMS4ycyBlYXNlOyB9CiAgLnNpbC1iYWNreyBoZWlnaHQ6MTA2cHg7IGJhY2tncm91bmQ6I2M0NzA2MDsgb3BhY2l0eTouNTsKICAgIGNsaXAtcGF0aDpwb2x5Z29uKDAgMTAwJSwwIDc2JSwxMCUgNjAlLDIwJSA3NCUsMzAlIDU0JSw0MCUgNzIlLDUwJSA1MiUsNjAlIDcyJSw3MCUgNTQlLDgwJSA3NCUsOTAlIDU4JSwxMDAlIDcyJSwxMDAlIDEwMCUpOyB9CiAgLnNpbC1mcm9udHsgaGVpZ2h0OjYycHg7IGJhY2tncm91bmQ6I2EwNGMzODsKICAgIGNsaXAtcGF0aDpwb2x5Z29uKDAgMTAwJSwwIDgyJSwxMiUgNjglLDI0JSA4NCUsMzYlIDY0JSw0OCUgODQlLDYwJSA2NCUsNzIlIDg0JSw4NCUgNjYlLDk2JSA4NCUsMTAwJSA3NiUsMTAwJSAxMDAlKTsgfQoKICAucGFnZXsgcG9zaXRpb246cmVsYXRpdmU7IHotaW5kZXg6Mjsgd2lkdGg6MTAwJTsgbWF4LXdpZHRoOjQ4MHB4OyB9CgogICN0aW1lcnsgcG9zaXRpb246Zml4ZWQ7IHRvcDoxMHB4OyBsZWZ0OjEycHg7IGZvbnQtc2l6ZToxM3B4OyBjb2xvcjp2YXIoLS1pbmspOwogICAgYmFja2dyb3VuZDpyZ2JhKDI1NSwyNTUsMjU1LDAuNSk7IHBhZGRpbmc6NHB4IDEwcHg7IGJvcmRlci1yYWRpdXM6MTBweDsgYm9yZGVyOjFweCBzb2xpZCByZ2JhKDEyMiwzNiwyNCwwLjMpOyB6LWluZGV4OjEwMDA7IH0KICAuZm9udC1jb250cm9sc3sgcG9zaXRpb246Zml4ZWQ7IHRvcDoxMHB4OyByaWdodDoxMnB4OyB6LWluZGV4OjEwMDA7IGRpc3BsYXk6ZmxleDsgZ2FwOjZweDsgfQogIC5mb250LWNvbnRyb2xzIGJ1dHRvbnsgd2lkdGg6NDhweDsgaGVpZ2h0OjQ4cHg7IGJvcmRlci1yYWRpdXM6MTNweDsgYm9yZGVyOjJweCBzb2xpZCByZ2JhKDEyMiwzNiwyNCwwLjc1KTsKICAgIGJhY2tncm91bmQ6cmdiYSgyNTUsMjU1LDI1NSwwLjk1KTsgY29sb3I6dmFyKC0taW5rKTsgZm9udC1zaXplOjE5cHg7IGZvbnQtd2VpZ2h0OmJvbGQ7IGN1cnNvcjpwb2ludGVyOwogICAgYm94LXNoYWRvdzowIDJweCA2cHggcmdiYSgwLDAsMCwwLjIpOyB9CgogICNob21leyB0ZXh0LWFsaWduOmNlbnRlcjsgcGFkZGluZy10b3A6N3ZoOyBtaW4taGVpZ2h0Ojg4dmg7IGRpc3BsYXk6ZmxleDsgZmxleC1kaXJlY3Rpb246Y29sdW1uOyBhbGlnbi1pdGVtczpjZW50ZXI7IH0KICAuZXllYnJvd3sgZm9udC1zaXplOjEzcHg7IGxldHRlci1zcGFjaW5nOjJweDsgY29sb3I6dmFyKC0taW5rLXNvZnQpOyBtYXJnaW46MCAwIDZweDsgfQogIC5wb2VtLXRpdGxleyBmb250LXNpemU6MjVweDsgbWFyZ2luOjA7IGxldHRlci1zcGFjaW5nOjNweDsgY29sb3I6I2MxMzQxYTsKICAgIGZvbnQtZmFtaWx5OiJLYWlUaSIsIlNUS2FpdGkiLCJCaWF1S2FpIixzZXJpZjsgdGV4dC1zaGFkb3c6MCAwIDE4cHggcmdiYSgyMjQsODgsNjQsMC40NSk7IH0KICAucG9ldC1saW5leyBtYXJnaW46NnB4IDAgMjJweDsgZm9udC1zaXplOjE0cHg7IGNvbG9yOnZhcigtLWluay1zb2Z0KTsgfQogIC5wcmV2aWV3LWxpbmV7IGZvbnQtZmFtaWx5OiJLYWlUaSIsIlNUS2FpdGkiLCJCaWF1S2FpIixzZXJpZjsgZm9udC1zaXplOjIycHg7IGxldHRlci1zcGFjaW5nOjJweDsKICAgIGNvbG9yOnZhcigtLWluayk7IG1pbi1oZWlnaHQ6MzRweDsgbWFyZ2luLWJvdHRvbToyNnB4OyBsaW5lLWhlaWdodDoxLjc7IHBhZGRpbmc6MCAxNHB4OyB9CiAgLnByZXZpZXctbGluZSBzcGFueyBvcGFjaXR5OjA7IGRpc3BsYXk6aW5saW5lLWJsb2NrOyBhbmltYXRpb246Y2hhckZhZGVJbiAuNnMgZm9yd2FyZHM7IH0KICBAa2V5ZnJhbWVzIGNoYXJGYWRlSW57IHRveyBvcGFjaXR5OjE7IH0gfQoKICAuY2FuZGxlLWJ0bnsgZm9udC1zaXplOjE3cHg7IGZvbnQtd2VpZ2h0OmJvbGQ7IHBhZGRpbmc6MTRweCAyOHB4OyBib3JkZXI6bm9uZTsgYm9yZGVyLXJhZGl1czozMHB4OwogICAgYmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTgwZGVnLCNmZmI4YTgsI2UwNTg0MCk7IGNvbG9yOiMzYTEwMDY7IGN1cnNvcjpwb2ludGVyOwogICAgYm94LXNoYWRvdzowIDAgMjJweCByZ2JhKDIyNCw4OCw2NCwwLjUpOyBtYXJnaW4tYm90dG9tOjE0cHg7IH0KICAuZ2hvc3QtYnRueyBiYWNrZ3JvdW5kOnJnYmEoMjU1LDI1NSwyNTUsMC44NSk7IGJvcmRlcjoycHggc29saWQgcmdiYSgxMjIsMzYsMjQsMC43NSk7IGNvbG9yOnZhcigtLWluayk7CiAgICBwYWRkaW5nOjE0cHggMjZweDsgYm9yZGVyLXJhZGl1czoyNHB4OyBmb250LXNpemU6MTlweDsgZm9udC13ZWlnaHQ6Ym9sZDsgY3Vyc29yOnBvaW50ZXI7CiAgICBib3gtc2hhZG93OjAgMnB4IDZweCByZ2JhKDAsMCwwLDAuMTUpOyB9CiAgLmZ1bGwtcGFuZWx7IG1hcmdpbi10b3A6MTZweDsgd2lkdGg6OTIlOyBtYXgtd2lkdGg6NDIwcHg7IGJhY2tncm91bmQ6cmdiYSgyNTUsMjU1LDI1NSwwLjQyKTsKICAgIGJvcmRlcjoxcHggc29saWQgcmdiYSgxMjIsMzYsMjQsMC4zKTsgYm9yZGVyLXJhZGl1czoxMnB4OyBwYWRkaW5nOjE0cHggMTZweDsgdGV4dC1hbGlnbjpsZWZ0OyB9CiAgLmZ1bGwtdGV4dHsgZm9udC1mYW1pbHk6IkthaVRpIiwiU1RLYWl0aSIsIkJpYXVLYWkiLHNlcmlmOyBmb250LXNpemU6MTdweDsgbGluZS1oZWlnaHQ6MS45OyBjb2xvcjp2YXIoLS1pbmspOyB9CiAgLmZ1bGwtdHJhbnN7IG1hcmdpbi10b3A6MTBweDsgZm9udC1zaXplOjEzcHg7IGxpbmUtaGVpZ2h0OjEuNzsgY29sb3I6dmFyKC0taW5rLXNvZnQpOyB9CgogICNnYW1leyBkaXNwbGF5OmZsZXg7IGZsZXgtZGlyZWN0aW9uOmNvbHVtbjsgYWxpZ24taXRlbXM6Y2VudGVyOyBwYWRkaW5nLXRvcDoydmg7IH0KICAucHJvZ3Jlc3MtZG90c3sgZGlzcGxheTpmbGV4OyBnYXA6NnB4OyBtYXJnaW4tYm90dG9tOjEwcHg7IGZsZXgtd3JhcDp3cmFwOyBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOyBtYXgtd2lkdGg6MjgwcHg7IH0KICAucHJvZ3Jlc3MtZG90cyBzcGFueyB3aWR0aDo5cHg7IGhlaWdodDo5cHg7IGJvcmRlci1yYWRpdXM6NTAlOyBiYWNrZ3JvdW5kOnJnYmEoMTIyLDM2LDI0LDAuMik7CiAgICBib3JkZXI6MXB4IHNvbGlkIHJnYmEoMTIyLDM2LDI0LDAuNCk7IHRyYW5zaXRpb246YmFja2dyb3VuZCAuNHM7IH0KICAucHJvZ3Jlc3MtZG90cyBzcGFuLmRvbmV7IGJhY2tncm91bmQ6I2Q5NDgzYTsgYm94LXNoYWRvdzowIDAgOHB4IHJnYmEoMjE3LDcyLDU4LDAuNyk7IH0KCiAgLndpbmRvdy1zY2VuZXsgcG9zaXRpb246cmVsYXRpdmU7IGRpc3BsYXk6ZmxleDsgYWxpZ24taXRlbXM6Y2VudGVyOyBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOyBnYXA6NnB4OyB3aWR0aDoxMDAlOyB9CiAgLndpbmRvdy1zY2VuZTo6YmVmb3JleyBjb250ZW50OicnOyBwb3NpdGlvbjphYnNvbHV0ZTsgdG9wOjEwJTsgbGVmdDo1MCU7IHdpZHRoOjI0MHB4OyBoZWlnaHQ6MjQwcHg7CiAgICB0cmFuc2Zvcm06dHJhbnNsYXRlKC01MCUsLTMwJSk7IGJvcmRlci1yYWRpdXM6NTAlOyBwb2ludGVyLWV2ZW50czpub25lOwogICAgYmFja2dyb3VuZDpyYWRpYWwtZ3JhZGllbnQoY2lyY2xlLCByZ2JhKDIyNCw4OCw2NCwwLjM1KSwgdHJhbnNwYXJlbnQgNzAlKTsgei1pbmRleDotMTsgfQogIAogIC5saWdodC1ob2xkZXJ7IHBvc2l0aW9uOnJlbGF0aXZlOyB3aWR0aDo0MHB4OyBoZWlnaHQ6NjBweDsgbWFyZ2luLXRvcDoxNnB4OyBmbGV4LXNocmluazowOwogICAgZmlsdGVyOmRyb3Atc2hhZG93KDAgMCB2YXIoLS1nbG93LDhweCkgI2ZmOWM4OCk7IHRyYW5zaXRpb246ZmlsdGVyIC42czsgZGlzcGxheTpmbGV4OyBhbGlnbi1pdGVtczpjZW50ZXI7IGp1c3RpZnktY29udGVudDpjZW50ZXI7IH0KICAubGlnaHQtaG9sZGVyIC5oZWFydHsgd2lkdGg6MjhweDsgaGVpZ2h0OjI2cHg7IHBvc2l0aW9uOnJlbGF0aXZlOwogICAgYmFja2dyb3VuZDpyYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDM1JSAzMCUsICNmZmYyZTgsICNmZmEwODggNTUlLCAjZTA1ODQwIDkyJSk7CiAgICB0cmFuc2Zvcm06cm90YXRlKC00NWRlZyk7IGFuaW1hdGlvbjpiZWF0IDEuN3MgZWFzZS1pbi1vdXQgaW5maW5pdGU7IH0KICAubGlnaHQtaG9sZGVyIC5oZWFydDo6YmVmb3JlLCAubGlnaHQtaG9sZGVyIC5oZWFydDo6YWZ0ZXJ7IGNvbnRlbnQ6Jyc7IHBvc2l0aW9uOmFic29sdXRlOyB3aWR0aDoyOHB4OyBoZWlnaHQ6MjhweDsKICAgIGJvcmRlci1yYWRpdXM6NTAlOyBiYWNrZ3JvdW5kOmluaGVyaXQ7IH0KICAubGlnaHQtaG9sZGVyIC5oZWFydDo6YmVmb3JleyB0b3A6LTE0cHg7IGxlZnQ6MDsgfQogIC5saWdodC1ob2xkZXIgLmhlYXJ0OjphZnRlcnsgdG9wOjA7IGxlZnQ6MTRweDsgfQogIEBrZXlmcmFtZXMgYmVhdHsgMCUsMTAwJXsgdHJhbnNmb3JtOnJvdGF0ZSgtNDVkZWcpIHNjYWxlKDEpOyB9IDUwJXsgdHJhbnNmb3JtOnJvdGF0ZSgtNDVkZWcpIHNjYWxlKDEuMTgpOyB9IH0KCgogIC53aW5kb3ctZnJhbWV7IHBvc2l0aW9uOnJlbGF0aXZlOyBiYWNrZ3JvdW5kOiNmN2RjZTA7IGJvcmRlcjozcHggc29saWQgIzVjMjQzMDsKICAgIGJvcmRlci1yYWRpdXM6MTBweDsgcGFkZGluZzo4cHg7IHdpZHRoOjEwMCU7IG1heC13aWR0aDozOTBweDsgYm94LXNoYWRvdzowIDZweCAxOHB4IHJnYmEoMCwwLDAsMC4yMik7IH0KICAuZ2xhc3N7IHBvc2l0aW9uOnJlbGF0aXZlOyBiYWNrZ3JvdW5kOnZhcigtLWdsYXNzLWJnKTsgYm9yZGVyLXJhZGl1czo2cHg7IHBhZGRpbmc6MTRweCA4cHg7CiAgICBtaW4taGVpZ2h0OjcwcHg7IGRpc3BsYXk6ZmxleDsgYWxpZ24taXRlbXM6Y2VudGVyOyBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOyBvdmVyZmxvdzpoaWRkZW47CiAgICBib3gtc2hhZG93Omluc2V0IDAgMCAyNHB4IHJnYmEoMTIyLDM2LDI0LDAuMTgpOyB9CiAgICAuZ2xhc3MucmlwcGxlOjphZnRlcnsgY29udGVudDpub25lOyBwb3NpdGlvbjphYnNvbHV0ZTsgaW5zZXQ6MDsgYm9yZGVyLXJhZGl1czo2cHg7CiAgICBiYWNrZ3JvdW5kOnJhZGlhbC1ncmFkaWVudChjaXJjbGUsIHJnYmEoMjU1LDI1MiwyNDAsMC42KSwgdHJhbnNwYXJlbnQgNjUlKTsKICAgIGFuaW1hdGlvbjpyaXBwbGVBbmltIC41NXMgZWFzZS1vdXQ7IH0KICBAa2V5ZnJhbWVzIHJpcHBsZUFuaW17IDAleyBvcGFjaXR5OjA7IHRyYW5zZm9ybTpzY2FsZSguNik7fSA0MCV7IG9wYWNpdHk6LjU7fSAxMDAleyBvcGFjaXR5OjA7IHRyYW5zZm9ybTpzY2FsZSgxLjMpO30gfQoKICAuaGludC1iYW5uZXJ7IHBvc2l0aW9uOmFic29sdXRlOyBpbnNldDo2cHg7IGJvcmRlci1yYWRpdXM6NnB4OyBiYWNrZ3JvdW5kOnJnYmEoMjU1LDI0OCwyMzAsMC45OCk7CiAgICBkaXNwbGF5OmZsZXg7IGFsaWduLWl0ZW1zOmNlbnRlcjsganVzdGlmeS1jb250ZW50OmNlbnRlcjsgcGFkZGluZzoxMHB4IDE0cHg7IHotaW5kZXg6NjsKICAgIGJveC1zaGFkb3c6MCA0cHggMTZweCByZ2JhKDAsMCwwLDAuMjgpOyBib3JkZXI6Mi41cHggc29saWQgI2YwYTQwMDsgfQogIC5oaW50LWJhbm5lciBweyBmb250LWZhbWlseToiS2FpVGkiLCJTVEthaXRpIiwiQmlhdUthaSIsc2VyaWY7IGZvbnQtc2l6ZTpjYWxjKHZhcigtLWNoYXItc2l6ZSkgLSA2cHgpOwogICAgbGluZS1oZWlnaHQ6MS43OyBjb2xvcjojNGExNjIwOyB0ZXh0LWFsaWduOmNlbnRlcjsgbWFyZ2luOjA7IH0KICAuaGludC1iYW5uZXIuc2hvd3sgYW5pbWF0aW9uOmhpbnRCYW5uZXJJbiAuMjVzIGVhc2Utb3V0OyB9CiAgQGtleWZyYW1lcyBoaW50QmFubmVySW57IDAleyBvcGFjaXR5OjA7IHRyYW5zZm9ybTpzY2FsZSguOTIpO30gMTAwJXsgb3BhY2l0eToxOyB0cmFuc2Zvcm06c2NhbGUoMSk7fSB9CgogIC5zbG90cy1yb3d7IGRpc3BsYXk6ZmxleDsgZmxleC13cmFwOndyYXA7IGdhcDo1cHg7IGp1c3RpZnktY29udGVudDpjZW50ZXI7IGFsaWduLWl0ZW1zOmNlbnRlcjsgfQogIC5zbG90eyB3aWR0aDpjYWxjKHZhcigtLWNoYXItc2l6ZSkgKyAxNnB4KTsgaGVpZ2h0OmNhbGModmFyKC0tY2hhci1zaXplKSArIDE2cHgpOwogICAgYm9yZGVyOjIuNXB4IGRhc2hlZCByZ2JhKDEyMiwzNiwyNCwwLjg1KTsgYm9yZGVyLXJhZGl1czo4cHg7IGRpc3BsYXk6ZmxleDsgYWxpZ24taXRlbXM6Y2VudGVyOwogICAganVzdGlmeS1jb250ZW50OmNlbnRlcjsgZm9udC1zaXplOnZhcigtLWNoYXItc2l6ZSk7IGZvbnQtd2VpZ2h0OmJvbGQ7IGNvbG9yOnZhcigtLWluayk7CiAgICBmb250LWZhbWlseToiS2FpVGkiLCJTVEthaXRpIiwiQmlhdUthaSIsc2VyaWY7IGJhY2tncm91bmQ6cmdiYSgyNTUsMjU1LDI1NSwwLjgyKTsgfQogIC5zbG90LmZpbGxlZHsgYm9yZGVyLXN0eWxlOnNvbGlkOyBib3JkZXItd2lkdGg6Mi41cHg7IGJvcmRlci1jb2xvcjojZDk0ODNhOyBjb2xvcjp2YXIoLS1pbmspOwogICAgdGV4dC1zaGFkb3c6bm9uZTsgYmFja2dyb3VuZDpyZ2JhKDI1NSwyNTUsMjU1LDAuOTIpOyBib3gtc2hhZG93OjAgMCAwIDFweCByZ2JhKDIxNyw3Miw1OCwwLjM1KSBpbnNldDsgfQogIC5zbG90LmhpbnQtdGFyZ2V0eyBhbmltYXRpb246c2xvdEhpbnRQdWxzZSAwLjlzIGVhc2UtaW4tb3V0IGluZmluaXRlOwogICAgYm9yZGVyLWNvbG9yOiNmMGE0MDAgIWltcG9ydGFudDsgYm9yZGVyLXN0eWxlOnNvbGlkICFpbXBvcnRhbnQ7IGJhY2tncm91bmQ6cmdiYSgyNTUsMjIwLDEyMCwwLjU1KSAhaW1wb3J0YW50OyB9CiAgQGtleWZyYW1lcyBzbG90SGludFB1bHNleyAwJSwxMDAleyBib3gtc2hhZG93OjAgMCA0cHggMnB4IHJnYmEoMjQwLDE2NCwwLDAuNTUpO30gNTAleyBib3gtc2hhZG93OjAgMCAyMHB4IDZweCByZ2JhKDI0MCwxNjQsMCwwLjk1KTt9IH0KICAuc2xvdHsgdHJhbnNpdGlvbjp3aWR0aCAuMjVzIGVhc2UsIGhlaWdodCAuMjVzIGVhc2UsIGZvbnQtc2l6ZSAuMjVzIGVhc2UsIG9wYWNpdHkgLjI1cyBlYXNlOyB9CiAgLnNsb3QubG9ja2VkeyB3aWR0aDpjYWxjKHZhcigtLWNhcHRpb24tc2l6ZSkgKyA2cHgpOyBoZWlnaHQ6Y2FsYyh2YXIoLS1jYXB0aW9uLXNpemUpICsgNnB4KTsKICAgIGZvbnQtc2l6ZTpjYWxjKHZhcigtLWNhcHRpb24tc2l6ZSkgLSAycHgpOyBib3JkZXItd2lkdGg6MS4ycHg7IGNvbG9yOnZhcigtLWluayk7IHRleHQtc2hhZG93Om5vbmU7IH0KICAucHVuY3QubG9ja2VkeyBmb250LXNpemU6Y2FsYyh2YXIoLS1jYXB0aW9uLXNpemUpIC0gNHB4KTsgY29sb3I6dmFyKC0taW5rLXNvZnQpOyB0cmFuc2l0aW9uOmZvbnQtc2l6ZSAuMjVzIGVhc2U7IH0KICAucHVuY3R7IGZvbnQtc2l6ZTpjYWxjKHZhcigtLWNoYXItc2l6ZSkgLSA0cHgpOyBjb2xvcjp2YXIoLS1pbmstc29mdCk7IG1hcmdpbjowIDFweDsgYWxpZ24tc2VsZjpmbGV4LWVuZDsgfQoKICAuZHJvcC16b25leyB3aWR0aDoxMDAlOyBtYXgtd2lkdGg6MzkwcHg7IGhlaWdodDoxMjBweDsgcG9zaXRpb246cmVsYXRpdmU7IG1hcmdpbi10b3A6NnB4OwogICAgYm9yZGVyLXJhZGl1czoxMHB4OyBvdmVyZmxvdzpoaWRkZW47IGJhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE4MGRlZywgcmdiYSgyNTUsMjU1LDI1NSwwLjE4KSwgdHJhbnNwYXJlbnQpOwogICAgdHJhbnNpdGlvbjpoZWlnaHQgLjNzIGVhc2U7IH0KICAuY2hhci1jbHVzdGVyeyBwb3NpdGlvbjphYnNvbHV0ZTsgbGVmdDo1MCU7IHRvcDotNzBweDsgdHJhbnNmb3JtOnRyYW5zbGF0ZVgoLTUwJSk7IGRpc3BsYXk6ZmxleDsgZ2FwOjhweDsKICAgIGZsZXgtd3JhcDp3cmFwOyBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOyB3aWR0aDo5NCU7IHRyYW5zaXRpb246dG9wIC4wNXMgbGluZWFyOyB9CiAgLmNoYXItZHJvcHsgd2lkdGg6Y2FsYyh2YXIoLS1jaGFyLXNpemUpICsgMjZweCk7IGhlaWdodDpjYWxjKHZhcigtLWNoYXItc2l6ZSkgKyAyNnB4KTsgYm9yZGVyLXJhZGl1czo1MCU7CiAgICBiYWNrZ3JvdW5kOiNmM2Q5ZGI7IGNvbG9yOiM0YTE2MjA7CiAgICBkaXNwbGF5OmZsZXg7IGFsaWduLWl0ZW1zOmNlbnRlcjsganVzdGlmeS1jb250ZW50OmNlbnRlcjsgZm9udC1zaXplOnZhcigtLWNoYXItc2l6ZSk7IGZvbnQtd2VpZ2h0OmJvbGQ7CiAgICBjdXJzb3I6cG9pbnRlcjsgdXNlci1zZWxlY3Q6bm9uZTsgYm94LXNoYWRvdzowIDJweCA1cHggcmdiYSgwLDAsMCwwLjE4KTsKICAgIGZvbnQtZmFtaWx5OiJLYWlUaSIsIlNUS2FpdGkiLCJCaWF1S2FpIixzZXJpZjsgZmxleC1zaHJpbms6MDsgdGV4dC1zaGFkb3c6bm9uZTsKICAgIGJvcmRlcjoyLjVweCBzb2xpZCAjNWMyNDMwOwogICAgYW5pbWF0aW9uOmJvYiAyLjRzIGVhc2UtaW4tb3V0IGluZmluaXRlOyB0cmFuc2l0aW9uOnRyYW5zZm9ybSAuMThzIGVhc2U7IH0KICAuY2hhci1kcm9wOmFjdGl2ZXsgdHJhbnNmb3JtOnNjYWxlKDAuOSk7IH0KICAuY2hhci1kcm9weyB3aWR0aDpjYWxjKHZhcigtLWNoYXItc2l6ZSkgKyAzNHB4KTsgaGVpZ2h0OmNhbGModmFyKC0tY2hhci1zaXplKSArIDM0cHgpOyBmb250LXNpemU6Y2FsYyh2YXIoLS1jaGFyLXNpemUpICsgNnB4KTsgfQogIEBrZXlmcmFtZXMgYm9ieyAwJSwxMDAleyB0cmFuc2Zvcm06dHJhbnNsYXRlWSgwKSByb3RhdGUoLTJkZWcpOyB9IDUwJXsgdHJhbnNmb3JtOnRyYW5zbGF0ZVkoLTVweCkgcm90YXRlKDJkZWcpOyB9IH0KICAuY2hhci1kcm9wLmhpbnQtZ2xvd3sgYW5pbWF0aW9uOmRyb3BIaW50UHVsc2UgMC41cyBlYXNlLWluLW91dCAzOyBib3JkZXItY29sb3I6I2YwYTQwMCAhaW1wb3J0YW50OyB9CiAgQGtleWZyYW1lcyBkcm9wSGludFB1bHNleyAwJSwxMDAleyBib3gtc2hhZG93OjAgMCA2cHggMnB4IHJnYmEoMjQwLDE2NCwwLDAuNik7IHRyYW5zZm9ybTpzY2FsZSgxKTt9IDUwJXsgYm94LXNoYWRvdzowIDAgMjZweCA4cHggcmdiYSgyNDAsMTY0LDAsMC45NSk7IHRyYW5zZm9ybTpzY2FsZSgxLjE1KTt9IH0KICAuY2hhci1kcm9wLndyb25nLXNoYWtleyBhbmltYXRpb246c2hha2UgLjM1czsgfQogIEBrZXlmcmFtZXMgc2hha2V7IDIwJSw2MCV7IHRyYW5zZm9ybTp0cmFuc2xhdGVYKC00cHgpO30gNDAlLDgwJXsgdHJhbnNmb3JtOnRyYW5zbGF0ZVgoNHB4KTt9IH0KICAuY2hhci1kcm9wLnBvcHsgYW5pbWF0aW9uOnBvcEF3YXkgLjI4cyBlYXNlIGZvcndhcmRzICFpbXBvcnRhbnQ7IH0KICBAa2V5ZnJhbWVzIHBvcEF3YXl7IDAleyB0cmFuc2Zvcm06c2NhbGUoMSk7IG9wYWNpdHk6MTsgfSA2MCV7IHRyYW5zZm9ybTpzY2FsZSgxLjM1KTsgb3BhY2l0eToxOyB9IDEwMCV7IHRyYW5zZm9ybTpzY2FsZSgwLjIpOyBvcGFjaXR5OjA7IH0gfQoKICAuY29udHJvbHMtcm93eyBkaXNwbGF5OmZsZXg7IGdhcDoxMnB4OyBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOyBtYXJnaW4tdG9wOjE2cHg7IGZsZXgtd3JhcDp3cmFwOyB9CiAgLmN0cmwtYnRueyBwYWRkaW5nOjE3cHggMjRweDsgYm9yZGVyOjJweCBzb2xpZCByZ2JhKDEyMiwzNiwyNCwwLjc1KTsgYm9yZGVyLXJhZGl1czoyNHB4OwogICAgYmFja2dyb3VuZDpyZ2JhKDI1NSwyNTUsMjU1LDAuOTIpOyBjb2xvcjp2YXIoLS1pbmspOyBmb250LXNpemU6MjBweDsgZm9udC13ZWlnaHQ6Ym9sZDsgY3Vyc29yOnBvaW50ZXI7CiAgICBib3gtc2hhZG93OjAgMnB4IDhweCByZ2JhKDAsMCwwLDAuMik7IH0KICAuY3RybC1idG4uaG9tZS1idG57IGJhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE4MGRlZywjZDZlNmYwLCM4ZmI0Y2MpOyBib3JkZXItY29sb3I6cmdiYSgxNiw0MCw1NiwwLjU1KTsgY29sb3I6IzE0MzAzYzsgfQogIC5jb250cm9scy1yb3d7IGdhcDo5cHg7IH0KICAuY3RybC1idG57IHBhZGRpbmc6MTJweCAxN3B4OyBib3JkZXItcmFkaXVzOjE4cHg7IGZvbnQtc2l6ZToxNnB4OyB9CgogICNmaW5pc2h7IHRleHQtYWxpZ246Y2VudGVyOyBwYWRkaW5nLXRvcDo2dmg7IGRpc3BsYXk6ZmxleDsgZmxleC1kaXJlY3Rpb246Y29sdW1uOyBhbGlnbi1pdGVtczpjZW50ZXI7IH0KICAuc2VhbHsgd2lkdGg6NzJweDsgaGVpZ2h0OjcycHg7IGJvcmRlci1yYWRpdXM6NTAlOyBiYWNrZ3JvdW5kOnJhZGlhbC1ncmFkaWVudChjaXJjbGUgYXQgMzUlIDMwJSwgI2ZmZDhjYywgdmFyKC0tc2VhbC1nb2xkKSA3NSUpOwogICAgY29sb3I6IzNhMTAwNjsgZGlzcGxheTpmbGV4OyBhbGlnbi1pdGVtczpjZW50ZXI7IGp1c3RpZnktY29udGVudDpjZW50ZXI7IGZvbnQtc2l6ZToxOHB4OyBmb250LXdlaWdodDpib2xkOwogICAgZm9udC1mYW1pbHk6IkthaVRpIiwiU1RLYWl0aSIsIkJpYXVLYWkiLHNlcmlmOyBsZXR0ZXItc3BhY2luZzoxcHg7CiAgICBib3gtc2hhZG93OjAgMCAwIDJweCByZ2JhKDI1NSwyNTUsMjU1LDAuNCksIDAgNHB4IDE0cHggcmdiYSgyMTcsNzIsNTgsMC40KTsgdHJhbnNmb3JtOnNjYWxlKDApOwogICAgYW5pbWF0aW9uOnN0YW1wSW4gLjVzIGN1YmljLWJlemllciguMzQsMS41NiwuNjQsMSkgZm9yd2FyZHM7IG1hcmdpbi1ib3R0b206MTBweDsgfQogIEBrZXlmcmFtZXMgc3RhbXBJbnsgdG97IHRyYW5zZm9ybTpzY2FsZSgxKTsgfSB9CiAgI2ZpbmlzaCBoMnsgbWFyZ2luOjJweCAwIDEycHg7IGZvbnQtc2l6ZToxOHB4OyBjb2xvcjojYzEzNDFhOyB9CiAgLmZpbmFsLXBvZW17IGZvbnQtZmFtaWx5OiJLYWlUaSIsIlNUS2FpdGkiLCJCaWF1S2FpIixzZXJpZjsgZm9udC1zaXplOjE4cHg7IGxpbmUtaGVpZ2h0OjEuOTsgbGV0dGVyLXNwYWNpbmc6MXB4OwogICAgY29sb3I6dmFyKC0taW5rKTsgdGV4dC1zaGFkb3c6bm9uZTsgbWFyZ2luLWJvdHRvbTo4cHg7IHBhZGRpbmc6MCA2cHg7IH0KICAuZmluYWwtdGltZXsgZm9udC1zaXplOjEzcHg7IGNvbG9yOnZhcigtLWluay1zb2Z0KTsgbWFyZ2luLWJvdHRvbToxNHB4OyB9CiAgLmhvbWUtYnRuLXJvd3sgZGlzcGxheTpmbGV4OyBnYXA6MTBweDsgbWFyZ2luLXRvcDoxNnB4OyB3aWR0aDo5MiU7IG1heC13aWR0aDozODBweDsgfQogIC5ob21lLWJ0bi1yb3cgYnV0dG9ueyBmbGV4OjE7IHBhZGRpbmc6MTFweCA2cHg7IGJvcmRlcjpub25lOyBib3JkZXItcmFkaXVzOjhweDsgZm9udC1zaXplOjE0cHg7IGZvbnQtd2VpZ2h0OmJvbGQ7CiAgICBjdXJzb3I6cG9pbnRlcjsgY29sb3I6IzNhMTAwNjsgYm94LXNoYWRvdzowIDJweCA2cHggcmdiYSgwLDAsMCwwLjIpOyB9CiAgLnN0YXJ0LWJ0bnsgYmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTgwZGVnLCNmZmI4YTgsI2Q5NDgzYSk7IH0KICAudHJhbnNsYXRlLWJ0bjJ7IGJhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE4MGRlZywjZmZiOGE4LCNlMDU4NDApOyB9CiAgI3RvZ2dsZVRyYW5zQnRueyBtYXJnaW4tdG9wOjIycHg7IH0KCiAgLm11dGUtYnRueyBiYWNrZ3JvdW5kOnJnYmEoMjU1LDI1NSwyNTUsMC44NSk7IGJvcmRlcjoycHggc29saWQgcmdiYSgxMjIsMzYsMjQsMC42KTsgY29sb3I6dmFyKC0taW5rKTsKICAgIHBhZGRpbmc6MTJweCAyMnB4OyBib3JkZXItcmFkaXVzOjIwcHg7IGZvbnQtc2l6ZToxN3B4OyBmb250LXdlaWdodDpib2xkOyBjdXJzb3I6cG9pbnRlcjsgbWFyZ2luLXRvcDo2cHg7IH0KCiAgW2hpZGRlbl17IGRpc3BsYXk6bm9uZSAhaW1wb3J0YW50OyB9Cgo8L3N0eWxlPgo8L2hlYWQ+Cjxib2R5PgoKPGRpdiBjbGFzcz0ic2NlbmUtYmciIGFyaWEtaGlkZGVuPSJ0cnVlIj4KICA8ZGl2IGNsYXNzPSJhbWJpZW50LXdyYXAiIGlkPSJhbWJpZW50V3JhcCI+PC9kaXY+CiAgPGRpdiBjbGFzcz0ic2lsIHNpbC1iYWNrIj48L2Rpdj4KICA8ZGl2IGNsYXNzPSJzaWwgc2lsLWZyb250Ij48L2Rpdj4KPC9kaXY+Cgo8ZGl2IGlkPSJ0aW1lciI+5oCd6ICD5pmC6ZaTIDAwOjAwPC9kaXY+CjxkaXYgY2xhc3M9ImZvbnQtY29udHJvbHMiPgogIDxidXR0b24gb25jbGljaz0iYWRqdXN0Rm9udCgtMSkiIGFyaWEtbGFiZWw9Iue4ruWwj+Wtl+mrlCI+QS08L2J1dHRvbj4KICA8YnV0dG9uIG9uY2xpY2s9ImFkanVzdEZvbnQoMSkiIGFyaWEtbGFiZWw9IuaUvuWkp+Wtl+mrlCI+QSs8L2J1dHRvbj4KPC9kaXY+Cgo8ZGl2IGlkPSJob21lIiBjbGFzcz0icGFnZSI+CiAgPHAgY2xhc3M9ImV5ZWJyb3ciPuiBlue2k+iomOaGtumBiuaIsiDCtyDnpZ7nmoTmhJvlkJHmiJHlgJHpoa/mmI48L3A+CiAgPGgxIGNsYXNzPSJwb2VtLXRpdGxlIj7nvoXppqzmm7ggNTo4PC9oMT4KICA8cCBjbGFzcz0icG9ldC1saW5lIj7mlrDntIQgwrcg5L+d576F55qE5pWZ5bCOPC9wPgogIDxkaXYgY2xhc3M9InByZXZpZXctbGluZSIgaWQ9InByZXZpZXdMaW5lIj48L2Rpdj4KICA8YnV0dG9uIGNsYXNzPSJjYW5kbGUtYnRuIiBvbmNsaWNrPSJlbnRlckdhbWUoKSI+4p2k77iPIOe2k+att+Wkp+aEm++8jOmWi+Wni+aLvOe2k+aWhzwvYnV0dG9uPgogIDxidXR0b24gY2xhc3M9Imdob3N0LWJ0biIgb25jbGljaz0idG9nZ2xlRnVsbCgpIj7plrHoroDlhajmloc8L2J1dHRvbj4KICA8ZGl2IGlkPSJmdWxsUGFuZWwiIGNsYXNzPSJmdWxsLXBhbmVsIiBoaWRkZW4+CiAgICA8ZGl2IGNsYXNzPSJmdWxsLXRleHQiPuOAjOWUr+acieWfuuedo+WcqOaIkeWAkemChOS9nOe9quS6uueahOaZguWAmeeCuuaIkeWAkeatu++8jOelnueahOaEm+WwseWcqOatpOWQkeaIkeWAkemhr+aYjuS6huOAguOAjTwvZGl2PgogICAgPGRpdiBjbGFzcz0iZnVsbC10cmFucyI+576F6aas5pu4IDU6ODwvZGl2PgogIDwvZGl2Pgo8L2Rpdj4KCjxkaXYgaWQ9ImdhbWUiIGNsYXNzPSJwYWdlIiBoaWRkZW4+CiAgPGRpdiBjbGFzcz0icHJvZ3Jlc3MtZG90cyIgaWQ9InByb2dyZXNzRG90cyI+PC9kaXY+CiAgPGRpdiBjbGFzcz0id2luZG93LXNjZW5lIj4KICAgIDxkaXYgY2xhc3M9ImxpZ2h0LWhvbGRlciIgaWQ9ImNhbmRsZUhvbGRlciI+PGRpdiBjbGFzcz0iaGVhcnQiPjwvZGl2PjwvZGl2PgogICAgPGRpdiBjbGFzcz0id2luZG93LWZyYW1lIj4KICAgICAgPGRpdiBjbGFzcz0iZ2xhc3MiIGlkPSJnbGFzcyI+CiAgICAgICAgPGRpdiBpZD0ic2xvdHMiIGNsYXNzPSJzbG90cy1yb3ciPjwvZGl2PgogICAgICA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iaGludC1iYW5uZXIiIGlkPSJoaW50QmFubmVyIiBoaWRkZW4+PHAgaWQ9ImhpbnRCYW5uZXJUZXh0Ij48L3A+PC9kaXY+CiAgICA8L2Rpdj4KICA8L2Rpdj4KICA8ZGl2IGlkPSJkcm9wWm9uZSIgY2xhc3M9ImRyb3Atem9uZSI+PC9kaXY+CiAgPGRpdiBjbGFzcz0iY29udHJvbHMtcm93Ij4KICAgIDxidXR0b24gY2xhc3M9ImN0cmwtYnRuIiBpZD0iaGludEJ0biIgb25jbGljaz0iZ2l2ZUhpbnQoKSI+8J+SoSDmj5DnpLo8L2J1dHRvbj4KICAgIDxidXR0b24gY2xhc3M9ImN0cmwtYnRuIiBvbmNsaWNrPSJ1bmRvTGFzdCgpIj7in7Ig5pu05q2jPC9idXR0b24+CiAgICA8YnV0dG9uIGNsYXNzPSJjdHJsLWJ0biIgb25jbGljaz0ic3BlYWtDdXJyZW50TGluZSgpIj7wn5SKIOiBvemAmeWPpTwvYnV0dG9uPgogICAgPGJ1dHRvbiBjbGFzcz0iY3RybC1idG4gaG9tZS1idG4iIG9uY2xpY2s9ImdvSG9tZSgpIj7wn4+gIOWbnummlumggTwvYnV0dG9uPgogIDwvZGl2Pgo8L2Rpdj4KCjxkaXYgaWQ9ImZpbmlzaCIgY2xhc3M9InBhZ2UiIGhpZGRlbj4KICA8ZGl2IGNsYXNzPSJzZWFsIj7lpKfmhJs8L2Rpdj4KICA8aDI+57aT5paH5ou85a+r5a6M5oiQ77yM6aGY5L2g5aSp5aSp57aT5q236YCZ5oSbPC9oMj4KICA8ZGl2IGNsYXNzPSJmaW5hbC1wb2VtIj7jgIzllK/mnInln7rnnaPlnKjmiJHlgJHpgoTkvZznvarkurrnmoTmmYLlgJnngrrmiJHlgJHmrbvvvIznpZ7nmoTmhJvlsLHlnKjmraTlkJHmiJHlgJHpoa/mmI7kuobjgILjgI08L2Rpdj4KICA8cCBjbGFzcz0iZmluYWwtdGltZSIgaWQ9ImZpbmFsVGltZSI+PC9wPgoKICA8ZGl2IGNsYXNzPSJob21lLWJ0bi1yb3ciPgogICAgPGJ1dHRvbiBjbGFzcz0ic3RhcnQtYnRuIiBvbmNsaWNrPSJyZXBsYXkoKSI+5YaN546p5LiA5qyhPC9idXR0b24+CiAgICA8YnV0dG9uIGNsYXNzPSJ0cmFuc2xhdGUtYnRuMiIgb25jbGljaz0iZ29Ib21lKCkiPuWbnummlumggTwvYnV0dG9uPgogIDwvZGl2PgoKICA8YnV0dG9uIGNsYXNzPSJnaG9zdC1idG4iIGlkPSJ0b2dnbGVUcmFuc0J0biIgb25jbGljaz0idG9nZ2xlRmluYWxUcmFucygpIj7wn5mPIOafpeeci+elneemj+eahOipsTwvYnV0dG9uPgogIDxicj4KICA8YnV0dG9uIGNsYXNzPSJtdXRlLWJ0biIgb25jbGljaz0ic3RvcE5hcnJhdGlvbigpIj7wn5SHIOS4jeaDs+iBveiqnumfs+S6hjwvYnV0dG9uPgogIDxkaXYgaWQ9ImZpbmFsVHJhbnNQYW5lbCIgY2xhc3M9ImZ1bGwtcGFuZWwiIGhpZGRlbj4KICAgIDxkaXYgY2xhc3M9ImZ1bGwtdHJhbnMiPumhmOS9oOWkqeWkqeiomOW+l++8jOelnueahOaEm+S4jeaYr+etieS9oOiuiuWlveaJjee1puS9oO+8jOiAjOaYr+WcqOS9oOmChOi7n+W8seeahOaZguWAmeWwseW3sue2k+mhr+aYjuOAgjxicj7poZjpgJnmqKPnmoTmhJvvvIzlpKnlpKnlronmhbDkvaDnmoTlv4PjgII8L2Rpdj4KICA8L2Rpdj4KPC9kaXY+Cgo8c2NyaXB0PgoKKGZ1bmN0aW9uKCl7CiAgInVzZSBzdHJpY3QiOwoKICB2YXIgbGluZXMgPSBbCiAgICB7IGNoYXJzOlsi5ZSvIiwi5pyJIiwi5Z+6Iiwi552jIl0sIHB1bmN0OiIiIH0sCiAgICAgIHsgY2hhcnM6WyLlnKgiLCLmiJEiLCLlgJEiLCLpgoQiLCLkvZwiXSwgcHVuY3Q6IiIgfSwKICAgICAgeyBjaGFyczpbIue9qiIsIuS6uiIsIueahCIsIuaZgiIsIuWAmSJdLCBwdW5jdDoiIiB9LAogICAgICB7IGNoYXJzOlsi54K6Iiwi5oiRIiwi5YCRIiwi5q27Il0sIHB1bmN0OiLvvIwiIH0sCiAgICB7IGNoYXJzOlsi56WeIiwi55qEIiwi5oSbIiwi5bCxIiwi5ZyoIiwi5q2kIiwi5ZCRIiwi5oiRIiwi5YCRIiwi6aGvIiwi5piOIiwi5LqGIl0sIHB1bmN0OiLjgIIiIH0KICBdOwoKICB2YXIgZnVsbFZlcnNlU3BlZWNoID0gIuWUr+acieWfuuedo+WcqOaIkeWAkemChOS9nOe9quS6uueahOaZguWAmeeCuuaIkeWAkeatu++8jOelnueahOaEm+WwseWcqOatpOWQkeaIkeWAkemhr+aYjuS6huOAgiI7CiAgdmFyIGJsZXNzaW5nU3BlZWNoID0gIumhmOS9oOWkqeWkqeiomOW+l++8jOelnueahOaEm+S4jeaYr+etieS9oOiuiuWlveaJjee1puS9oO+8jOiAjOaYr+WcqOS9oOmChOi7n+W8seeahOaZguWAmeWwseW3sue2k+mhr+aYjuOAgumhmOmAmeaoo+eahOaEm++8jOWkqeWkqeWuieaFsOS9oOeahOW/g+OAgiI7CgogIGZ1bmN0aW9uIHN0eWxlRHJvcChlbCl7CiAgICBlbC5zdHlsZS5hbmltYXRpb25EZWxheSA9ICgtTWF0aC5yYW5kb20oKSAqIDIuNCkudG9GaXhlZCgyKSArICdzJzsKICB9CgogIHZhciBjdXJyZW50TGluZSA9IDA7CiAgdmFyIGFjdGl2ZUNsdXN0ZXIgPSBudWxsOwogIHZhciBzZWNvbmRzID0gMCwgdGltZXJTdGFydGVkID0gZmFsc2UsIHRpbWVySW50ZXJ2YWwgPSBudWxsLCBmYWxsSW50ZXJ2YWwgPSBudWxsOwogIHZhciBmb250TGV2ZWwgPSAwOwoKICBmdW5jdGlvbiBidWlsZEFtYmllbnQoKXsKICAgIHZhciB3cmFwID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2FtYmllbnRXcmFwJyk7CiAgICB2YXIgbiA9IDI2OwogICAgZm9yICh2YXIgaSA9IDA7IGkgPCBuOyBpKyspewogICAgICB2YXIgZCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpOwogICAgICBkLmNsYXNzTmFtZSA9ICdhbWJpZW50LWRyb3AnOwogICAgICB2YXIgZHVyID0gKDMgKyBNYXRoLnJhbmRvbSgpICogMykudG9GaXhlZCgyKTsKICAgICAgZC5zdHlsZS5sZWZ0ID0gKE1hdGgucmFuZG9tKCkgKiAxMDApLnRvRml4ZWQoMSkgKyAnJSc7CiAgICAgIGQuc3R5bGUuc2V0UHJvcGVydHkoJy0tZHJpZnQnLCAoMTAgKyBNYXRoLnJhbmRvbSgpICogNDApLnRvRml4ZWQoMCkgKyAncHgnKTsKICAgICAgZC5zdHlsZS5hbmltYXRpb25EdXJhdGlvbiA9IGR1ciArICdzJzsKICAgICAgZC5zdHlsZS5hbmltYXRpb25EZWxheSA9ICgtTWF0aC5yYW5kb20oKSAqIGR1cikudG9GaXhlZCgyKSArICdzJzsKICAgICAgd3JhcC5hcHBlbmRDaGlsZChkKTsKICAgIH0KICB9CgogIGZ1bmN0aW9uIGJ1aWxkUHJldmlldygpewogICAgdmFyIGVsID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3ByZXZpZXdMaW5lJyk7CiAgICB2YXIgdGV4dCA9IGZ1bGxWZXJzZVNwZWVjaDsKICAgIGVsLmlubmVySFRNTCA9ICcnOwogICAgdGV4dC5zcGxpdCgnJykuZm9yRWFjaChmdW5jdGlvbihjaCwgaSl7CiAgICAgIHZhciBzID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc3BhbicpOwogICAgICBzLnRleHRDb250ZW50ID0gY2g7CiAgICAgIHMuc3R5bGUuYW5pbWF0aW9uRGVsYXkgPSAoaSAqIDAuMTgpICsgJ3MnOwogICAgICBlbC5hcHBlbmRDaGlsZChzKTsKICAgIH0pOwogIH0KCiAgZnVuY3Rpb24gYnVpbGRQcm9ncmVzc0RvdHMoKXsKICAgIHZhciB3cmFwID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Byb2dyZXNzRG90cycpOwogICAgd3JhcC5pbm5lckhUTUwgPSAnJzsKICAgIGxpbmVzLmZvckVhY2goZnVuY3Rpb24oKXsKICAgICAgdmFyIHNwYW4gPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICAgIHdyYXAuYXBwZW5kQ2hpbGQoc3Bhbik7CiAgICB9KTsKICB9CgogIHdpbmRvdy50b2dnbGVGdWxsID0gZnVuY3Rpb24oKXsKICAgIHZhciBwID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2Z1bGxQYW5lbCcpOwogICAgcC5oaWRkZW4gPSAhcC5oaWRkZW47CiAgfTsKICB3aW5kb3cudG9nZ2xlRmluYWxUcmFucyA9IGZ1bmN0aW9uKCl7CiAgICB2YXIgcCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdmaW5hbFRyYW5zUGFuZWwnKTsKICAgIHAuaGlkZGVuID0gIXAuaGlkZGVuOwogIH07CgogIHdpbmRvdy5hZGp1c3RGb250ID0gZnVuY3Rpb24oZGlyKXsKICAgIGZvbnRMZXZlbCA9IE1hdGgubWF4KDAsIE1hdGgubWluKDIsIGZvbnRMZXZlbCArIGRpcikpOwogICAgdmFyIHJvb3QgPSBkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQ7CiAgICByb290LmNsYXNzTGlzdC5yZW1vdmUoJ2ZvbnQtbCcsJ2ZvbnQteGwnKTsKICAgIGlmIChmb250TGV2ZWwgPT09IDEpIHJvb3QuY2xhc3NMaXN0LmFkZCgnZm9udC1sJyk7CiAgICBpZiAoZm9udExldmVsID09PSAyKSByb290LmNsYXNzTGlzdC5hZGQoJ2ZvbnQteGwnKTsKICB9OwoKICBmdW5jdGlvbiBmb3JtYXRUaW1lKHMpewogICAgdmFyIG0gPSBNYXRoLmZsb29yKHMvNjApLnRvU3RyaW5nKCkucGFkU3RhcnQoMiwnMCcpOwogICAgdmFyIHNlYyA9IChzJTYwKS50b1N0cmluZygpLnBhZFN0YXJ0KDIsJzAnKTsKICAgIHJldHVybiAn5oCd6ICD5pmC6ZaTICcgKyBtICsgJzonICsgc2VjOwogIH0KICBmdW5jdGlvbiBzdGFydFRpbWVySWZOZWVkZWQoKXsKICAgIGlmICghdGltZXJTdGFydGVkKXsKICAgICAgdGltZXJTdGFydGVkID0gdHJ1ZTsKICAgICAgdGltZXJJbnRlcnZhbCA9IHNldEludGVydmFsKGZ1bmN0aW9uKCl7CiAgICAgICAgc2Vjb25kcysrOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd0aW1lcicpLmlubmVyVGV4dCA9IGZvcm1hdFRpbWUoc2Vjb25kcyk7CiAgICAgIH0sIDEwMDApOwogICAgfQogIH0KICBmdW5jdGlvbiBzdG9wVGltZXIoKXsKICAgIGlmICh0aW1lckludGVydmFsKSBjbGVhckludGVydmFsKHRpbWVySW50ZXJ2YWwpOwogIH0KCiAgd2luZG93LmVudGVyR2FtZSA9IGZ1bmN0aW9uKCl7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnaG9tZScpLmhpZGRlbiA9IHRydWU7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZmluaXNoJykuaGlkZGVuID0gdHJ1ZTsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdnYW1lJykuaGlkZGVuID0gZmFsc2U7CiAgICBjdXJyZW50TGluZSA9IDA7CiAgICBzZWNvbmRzID0gMDsgdGltZXJTdGFydGVkID0gZmFsc2U7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndGltZXInKS5pbm5lclRleHQgPSBmb3JtYXRUaW1lKHNlY29uZHMpOwogICAgYnVpbGRQcm9ncmVzc0RvdHMoKTsKICAgIHVwZGF0ZUdsb3coMCk7CiAgICB1cGRhdGVQcm9ncmVzc0RvdHMoKTsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzbG90cycpLmlubmVySFRNTCA9ICcnOwogICAgbG9hZExpbmUoMCk7CiAgfTsKICB3aW5kb3cuZ29Ib21lID0gZnVuY3Rpb24oKXsKICAgIHN0b3BOYXJyYXRpb24oKTsKICAgIHN0b3BUaW1lcigpOwogICAgaWYgKGZhbGxJbnRlcnZhbCkgY2xlYXJJbnRlcnZhbChmYWxsSW50ZXJ2YWwpOwogICAgZG9jdW1lbnQuYm9keS5jbGFzc0xpc3QucmVtb3ZlKCdkYXduJyk7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZ2FtZScpLmhpZGRlbiA9IHRydWU7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZmluaXNoJykuaGlkZGVuID0gdHJ1ZTsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdob21lJykuaGlkZGVuID0gZmFsc2U7CiAgfTsKICB3aW5kb3cucmVwbGF5ID0gZnVuY3Rpb24oKXsKICAgIHN0b3BOYXJyYXRpb24oKTsKICAgIGRvY3VtZW50LmJvZHkuY2xhc3NMaXN0LnJlbW92ZSgnZGF3bicpOwogICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2ZpbmlzaCcpLmhpZGRlbiA9IHRydWU7CiAgICBlbnRlckdhbWUoKTsKICB9OwogIHdpbmRvdy5zdG9wTmFycmF0aW9uID0gZnVuY3Rpb24oKXsKICAgIHRyeXsgd2luZG93LnNwZWVjaFN5bnRoZXNpcy5jYW5jZWwoKTsgfWNhdGNoKGUpe30KICB9OwoKICBmdW5jdGlvbiB1cGRhdGVHbG93KGRvbmVDb3VudCl7CiAgICB2YXIgaG9sZGVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NhbmRsZUhvbGRlcicpOwogICAgdmFyIGdsb3cgPSA4ICsgZG9uZUNvdW50ICogNzsKICAgIGhvbGRlci5zdHlsZS5zZXRQcm9wZXJ0eSgnLS1nbG93JywgZ2xvdyArICdweCcpOwogIH0KICBmdW5jdGlvbiB1cGRhdGVQcm9ncmVzc0RvdHMoKXsKICAgIHZhciBkb3RzID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnI3Byb2dyZXNzRG90cyBzcGFuJyk7CiAgICBkb3RzLmZvckVhY2goZnVuY3Rpb24oZCwgaSl7CiAgICAgIGQuY2xhc3NMaXN0LnRvZ2dsZSgnZG9uZScsIGkgPCBjdXJyZW50TGluZSk7CiAgICB9KTsKICB9CgogIGZ1bmN0aW9uIGxvYWRMaW5lKGlkeCl7CiAgICB2YXIgbGluZSA9IGxpbmVzW2lkeF07CiAgICB2YXIgc2xvdHNEaXYgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2xvdHMnKTsKICAgIEFycmF5LnByb3RvdHlwZS5mb3JFYWNoLmNhbGwoc2xvdHNEaXYuY2hpbGRyZW4sIGZ1bmN0aW9uKGVsKXsKICAgICAgZWwuY2xhc3NMaXN0LmFkZCgnbG9ja2VkJyk7CiAgICB9KTsKICAgIGxpbmUuY2hhcnMuZm9yRWFjaChmdW5jdGlvbihjaCl7CiAgICAgIHZhciBzbG90ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7CiAgICAgIHNsb3QuY2xhc3NOYW1lID0gJ3Nsb3QnOwogICAgICBzbG90LmRhdGFzZXQuY2hhciA9IGNoOwogICAgICBzbG90LmRhdGFzZXQubGluZSA9IFN0cmluZyhpZHgpOwogICAgICBzbG90c0Rpdi5hcHBlbmRDaGlsZChzbG90KTsKICAgIH0pOwogICAgaWYgKGxpbmUucHVuY3QpewogICAgICB2YXIgcHVuY3QgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzcGFuJyk7CiAgICAgIHB1bmN0LmNsYXNzTmFtZSA9ICdwdW5jdCc7CiAgICAgIHB1bmN0LnRleHRDb250ZW50ID0gbGluZS5wdW5jdDsKICAgICAgcHVuY3QuZGF0YXNldC5saW5lID0gU3RyaW5nKGlkeCk7CiAgICAgIHNsb3RzRGl2LmFwcGVuZENoaWxkKHB1bmN0KTsKICAgIH0KCiAgICBzcGVha0ludGVycnVwdChsaW5lLmNoYXJzLmpvaW4oJycpICsgbGluZS5wdW5jdCk7CgogICAgdmFyIHNodWZmbGVkID0gbGluZS5jaGFycy5zbGljZSgpLnNvcnQoZnVuY3Rpb24oKXsgcmV0dXJuIE1hdGgucmFuZG9tKCkgLSAwLjU7IH0pOwogICAgc3Bhd25DbHVzdGVyKHNodWZmbGVkKTsKICAgIHNjcm9sbFRvQWN0aXZlKCk7CiAgfQoKICBmdW5jdGlvbiBzY3JvbGxUb0FjdGl2ZSgpewogICAgdmFyIHRhcmdldCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJy5jb250cm9scy1yb3cnKTsKICAgIGlmICghdGFyZ2V0IHx8ICF0YXJnZXQuc2Nyb2xsSW50b1ZpZXcpIHJldHVybjsKICAgIHNldFRpbWVvdXQoZnVuY3Rpb24oKXsKICAgICAgdGFyZ2V0LnNjcm9sbEludG9WaWV3KHsgYmVoYXZpb3I6J3Ntb290aCcsIGJsb2NrOidlbmQnIH0pOwogICAgfSwgOTApOwogIH0KCiAgZnVuY3Rpb24gY29tcHV0ZVpvbmVIZWlnaHQoY291bnQpewogICAgdmFyIGNzID0gZ2V0Q29tcHV0ZWRTdHlsZShkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQpOwogICAgdmFyIGNoYXJTaXplID0gcGFyc2VGbG9hdChjcy5nZXRQcm9wZXJ0eVZhbHVlKCctLWNoYXItc2l6ZScpKSB8fCAyNDsKICAgIHZhciBkcm9wU2l6ZSA9IGNoYXJTaXplICsgMzQ7CiAgICB2YXIgZ2FwID0gODsKICAgIHZhciB6b25lID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2Ryb3Bab25lJyk7CiAgICB2YXIgY29udGFpbmVyV2lkdGggPSB6b25lLmNsaWVudFdpZHRoICogMC45NCB8fCAzNjA7CiAgICB2YXIgcGVyUm93ID0gTWF0aC5tYXgoMSwgTWF0aC5mbG9vcigoY29udGFpbmVyV2lkdGggKyBnYXApIC8gKGRyb3BTaXplICsgZ2FwKSkpOwogICAgdmFyIHJvd3MgPSBNYXRoLmNlaWwoY291bnQgLyBwZXJSb3cpOwogICAgdmFyIGggPSByb3dzICogKGRyb3BTaXplICsgZ2FwKSArIDMwOwogICAgcmV0dXJuIE1hdGgubWF4KDEyMCwgaCk7CiAgfQoKICBmdW5jdGlvbiBzcGF3bkNsdXN0ZXIoY2hhcnMpewogICAgdmFyIHpvbmUgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZHJvcFpvbmUnKTsKICAgIHpvbmUuaW5uZXJIVE1MID0gJyc7CiAgICB6b25lLnN0eWxlLmhlaWdodCA9IGNvbXB1dGVab25lSGVpZ2h0KGNoYXJzLmxlbmd0aCkgKyAncHgnOwogICAgdmFyIGNsdXN0ZXIgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTsKICAgIGNsdXN0ZXIuY2xhc3NOYW1lID0gJ2NoYXItY2x1c3Rlcic7CgogICAgZnVuY3Rpb24gcmVuZGVyKCl7CiAgICAgIGNsdXN0ZXIuaW5uZXJIVE1MID0gJyc7CiAgICAgIGNoYXJzLmZvckVhY2goZnVuY3Rpb24oY2gpewogICAgICAgIHZhciBkcm9wID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7CiAgICAgICAgZHJvcC5jbGFzc05hbWUgPSAnY2hhci1kcm9wJzsKICAgICAgICBkcm9wLnRleHRDb250ZW50ID0gY2g7CiAgICAgICAgc3R5bGVEcm9wKGRyb3ApOwogICAgICAgIGRyb3Aub25jbGljayA9IGZ1bmN0aW9uKGUpewogICAgICAgICAgZS5zdG9wUHJvcGFnYXRpb24oKTsKICAgICAgICAgIHN0YXJ0VGltZXJJZk5lZWRlZCgpOwogICAgICAgICAgaGFuZGxlVGFwKGNoLCBkcm9wLCBjaGFycywgY2x1c3RlciwgcmVuZGVyKTsKICAgICAgICB9OwogICAgICAgIGNsdXN0ZXIuYXBwZW5kQ2hpbGQoZHJvcCk7CiAgICAgIH0pOwogICAgfQogICAgcmVuZGVyKCk7CiAgICB6b25lLmFwcGVuZENoaWxkKGNsdXN0ZXIpOwoKICAgIHZhciBjdXJyZW50WSA9IC03MCwgdGFyZ2V0WSA9IDIwOwogICAgY2x1c3Rlci5zdHlsZS50b3AgPSBjdXJyZW50WSArICdweCc7CiAgICBhY3RpdmVDbHVzdGVyID0geyBlbGVtZW50OiBjbHVzdGVyLCBjaGFyczogY2hhcnMgfTsKCiAgICBpZiAoZmFsbEludGVydmFsKSBjbGVhckludGVydmFsKGZhbGxJbnRlcnZhbCk7CiAgICBmYWxsSW50ZXJ2YWwgPSBzZXRJbnRlcnZhbChmdW5jdGlvbigpewogICAgICBpZiAoY3VycmVudFkgPCB0YXJnZXRZKXsKICAgICAgICBjdXJyZW50WSArPSAyOwogICAgICAgIGNsdXN0ZXIuc3R5bGUudG9wID0gY3VycmVudFkgKyAncHgnOwogICAgICB9IGVsc2UgewogICAgICAgIGNsZWFySW50ZXJ2YWwoZmFsbEludGVydmFsKTsKICAgICAgfQogICAgfSwgMzApOwogIH0KCiAgZnVuY3Rpb24gaGFuZGxlVGFwKGNoLCBkcm9wRWwsIGNoYXJzLCBjbHVzdGVyRWwsIHJlbmRlckZuKXsKICAgIHZhciB0YXJnZXRTbG90ID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcignI3Nsb3RzIC5zbG90Om5vdCguZmlsbGVkKScpOwogICAgaWYgKCF0YXJnZXRTbG90KSByZXR1cm47CiAgICBpZiAoY2ggPT09IHRhcmdldFNsb3QuZGF0YXNldC5jaGFyKXsKICAgICAgdGFyZ2V0U2xvdC50ZXh0Q29udGVudCA9IGNoOwogICAgICB0YXJnZXRTbG90LmNsYXNzTGlzdC5hZGQoJ2ZpbGxlZCcpOwogICAgICB0YXJnZXRTbG90LmNsYXNzTGlzdC5yZW1vdmUoJ2hpbnQtdGFyZ2V0Jyk7CgogICAgICB2YXIgZ2xhc3MgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZ2xhc3MnKTsKICAgICAgZ2xhc3MuY2xhc3NMaXN0LnJlbW92ZSgncmlwcGxlJyk7CiAgICAgIHZvaWQgZ2xhc3Mub2Zmc2V0V2lkdGg7CiAgICAgIGdsYXNzLmNsYXNzTGlzdC5hZGQoJ3JpcHBsZScpOwoKICAgICAgZHJvcEVsLm9uY2xpY2sgPSBudWxsOwogICAgICBkcm9wRWwuY2xhc3NMaXN0LmFkZCgncG9wJyk7CgogICAgICBzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7CiAgICAgICAgdmFyIGlkeCA9IGNoYXJzLmluZGV4T2YoY2gpOwogICAgICAgIGlmIChpZHggPiAtMSkgY2hhcnMuc3BsaWNlKGlkeCwgMSk7CgogICAgICAgIGlmIChjaGFycy5sZW5ndGggPT09IDApewogICAgICAgICAgb25MaW5lQ29tcGxldGUoKTsKICAgICAgICB9IGVsc2UgewogICAgICAgICAgcmVuZGVyRm4oKTsKICAgICAgICB9CiAgICAgIH0sIDIyMCk7CiAgICB9IGVsc2UgewogICAgICBkcm9wRWwuY2xhc3NMaXN0LnJlbW92ZSgnd3Jvbmctc2hha2UnKTsKICAgICAgdm9pZCBkcm9wRWwub2Zmc2V0V2lkdGg7CiAgICAgIGRyb3BFbC5jbGFzc0xpc3QuYWRkKCd3cm9uZy1zaGFrZScpOwogICAgfQogIH0KCiAgZnVuY3Rpb24gb25MaW5lQ29tcGxldGUoKXsKICAgIGlmIChmYWxsSW50ZXJ2YWwpIGNsZWFySW50ZXJ2YWwoZmFsbEludGVydmFsKTsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdkcm9wWm9uZScpLmlubmVySFRNTCA9ICcnOwogICAgYWN0aXZlQ2x1c3RlciA9IG51bGw7CgogICAgdmFyIGxpbmUgPSBsaW5lc1tjdXJyZW50TGluZV07CgogICAgY3VycmVudExpbmUrKzsKICAgIHVwZGF0ZUdsb3coY3VycmVudExpbmUpOwogICAgdXBkYXRlUHJvZ3Jlc3NEb3RzKCk7CgogICAgdmFyIGlzTGFzdCA9IGN1cnJlbnRMaW5lID49IGxpbmVzLmxlbmd0aDsKICAgIHNwZWFrKGxpbmUuY2hhcnMuam9pbignJykgKyBsaW5lLnB1bmN0LCBmdW5jdGlvbigpewogICAgICBzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7CiAgICAgICAgaWYgKGlzTGFzdCl7IGZpbmlzaEdhbWUoKTsgfSBlbHNlIHsgbG9hZExpbmUoY3VycmVudExpbmUpOyB9CiAgICAgIH0sIDQ1MCk7CiAgICB9KTsKICB9CgogIHdpbmRvdy51bmRvTGFzdCA9IGZ1bmN0aW9uKCl7CiAgICB2YXIgZmlsbGVkID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnI3Nsb3RzIC5zbG90LmZpbGxlZFtkYXRhLWxpbmU9IicgKyBjdXJyZW50TGluZSArICciXScpOwogICAgaWYgKGZpbGxlZC5sZW5ndGggPT09IDApIHJldHVybjsKICAgIHZhciBsYXN0U2xvdCA9IGZpbGxlZFtmaWxsZWQubGVuZ3RoIC0gMV07CiAgICB2YXIgY2ggPSBsYXN0U2xvdC5kYXRhc2V0LmNoYXI7CiAgICBsYXN0U2xvdC50ZXh0Q29udGVudCA9ICcnOwogICAgbGFzdFNsb3QuY2xhc3NMaXN0LnJlbW92ZSgnZmlsbGVkJyk7CgogICAgaWYgKGFjdGl2ZUNsdXN0ZXIpewogICAgICBhY3RpdmVDbHVzdGVyLmNoYXJzLnB1c2goY2gpOwogICAgICB2YXIgem9uZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdkcm9wWm9uZScpOwogICAgICB2YXIgY2x1c3RlckVsID0gem9uZS5xdWVyeVNlbGVjdG9yKCcuY2hhci1jbHVzdGVyJyk7CiAgICAgIGlmIChjbHVzdGVyRWwpewogICAgICAgIHJlbmRlckNsdXN0ZXJEb20oY2x1c3RlckVsLCBhY3RpdmVDbHVzdGVyLmNoYXJzKTsKICAgICAgfQogICAgfQogIH07CiAgZnVuY3Rpb24gcmVuZGVyQ2x1c3RlckRvbShjbHVzdGVyRWwsIGNoYXJzKXsKICAgIGNsdXN0ZXJFbC5pbm5lckhUTUwgPSAnJzsKICAgIGNoYXJzLmZvckVhY2goZnVuY3Rpb24oY2gpewogICAgICB2YXIgZHJvcCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpOwogICAgICBkcm9wLmNsYXNzTmFtZSA9ICdjaGFyLWRyb3AnOwogICAgICBkcm9wLnRleHRDb250ZW50ID0gY2g7CiAgICAgIHN0eWxlRHJvcChkcm9wKTsKICAgICAgZHJvcC5vbmNsaWNrID0gZnVuY3Rpb24oZSl7CiAgICAgICAgZS5zdG9wUHJvcGFnYXRpb24oKTsKICAgICAgICBzdGFydFRpbWVySWZOZWVkZWQoKTsKICAgICAgICBoYW5kbGVUYXAoY2gsIGRyb3AsIGNoYXJzLCBjbHVzdGVyRWwsIGZ1bmN0aW9uKCl7IHJlbmRlckNsdXN0ZXJEb20oY2x1c3RlckVsLCBjaGFycyk7IH0pOwogICAgICB9OwogICAgICBjbHVzdGVyRWwuYXBwZW5kQ2hpbGQoZHJvcCk7CiAgICB9KTsKICB9CgogIHdpbmRvdy5naXZlSGludCA9IGZ1bmN0aW9uKCl7CiAgICB2YXIgYmFubmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2hpbnRCYW5uZXInKTsKICAgIHZhciBiYW5uZXJUZXh0ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2hpbnRCYW5uZXJUZXh0Jyk7CiAgICBpZiAoIWJhbm5lciB8fCAhYmFubmVyVGV4dCkgcmV0dXJuOwogICAgYmFubmVyVGV4dC50ZXh0Q29udGVudCA9IGZ1bGxWZXJzZVNwZWVjaDsKICAgIGJhbm5lci5oaWRkZW4gPSBmYWxzZTsKICAgIGJhbm5lci5jbGFzc0xpc3QucmVtb3ZlKCdzaG93Jyk7CiAgICB2b2lkIGJhbm5lci5vZmZzZXRXaWR0aDsKICAgIGJhbm5lci5jbGFzc0xpc3QuYWRkKCdzaG93Jyk7CiAgICBpZiAod2luZG93LmhpbnRUaW1lcikgY2xlYXJUaW1lb3V0KHdpbmRvdy5oaW50VGltZXIpOwogICAgd2luZG93LmhpbnRUaW1lciA9IHNldFRpbWVvdXQoZnVuY3Rpb24oKXsKICAgICAgYmFubmVyLmhpZGRlbiA9IHRydWU7CiAgICAgIGJhbm5lci5jbGFzc0xpc3QucmVtb3ZlKCdzaG93Jyk7CiAgICB9LCAxMDAwMCk7CiAgfTsKCiAgZnVuY3Rpb24gc3BlYWsodGV4dCwgb25Eb25lKXsKICAgIHZhciBkb25lID0gZmFsc2U7CiAgICBmdW5jdGlvbiBmaW5pc2goKXsKICAgICAgaWYgKCFkb25lKXsgZG9uZSA9IHRydWU7IGlmIChvbkRvbmUpIG9uRG9uZSgpOyB9CiAgICB9CiAgICB0cnl7CiAgICAgIHZhciBtc2cgPSBuZXcgU3BlZWNoU3ludGhlc2lzVXR0ZXJhbmNlKHRleHQpOwogICAgICBtc2cubGFuZyA9ICd6aC1UVyc7CiAgICAgIG1zZy5yYXRlID0gMC44NTsKICAgICAgbXNnLm9uZW5kID0gZmluaXNoOwogICAgICBtc2cub25lcnJvciA9IGZpbmlzaDsKICAgICAgd2luZG93LnNwZWVjaFN5bnRoZXNpcy5zcGVhayhtc2cpOwogICAgICB2YXIgZXN0TXMgPSBNYXRoLm1pbigxNDAwMCwgTWF0aC5tYXgoMTIwMCwgdGV4dC5sZW5ndGggKiAzNDApKTsKICAgICAgc2V0VGltZW91dChmaW5pc2gsIGVzdE1zKTsKICAgIH1jYXRjaChlKXsKICAgICAgZmluaXNoKCk7CiAgICB9CiAgfQogIGZ1bmN0aW9uIHNwZWFrSW50ZXJydXB0KHRleHQpewogICAgdHJ5ewogICAgICB3aW5kb3cuc3BlZWNoU3ludGhlc2lzLmNhbmNlbCgpOwogICAgICB2YXIgbXNnID0gbmV3IFNwZWVjaFN5bnRoZXNpc1V0dGVyYW5jZSh0ZXh0KTsKICAgICAgbXNnLmxhbmcgPSAnemgtVFcnOwogICAgICBtc2cucmF0ZSA9IDAuODU7CiAgICAgIHdpbmRvdy5zcGVlY2hTeW50aGVzaXMuc3BlYWsobXNnKTsKICAgIH1jYXRjaChlKXt9CiAgfQogIHdpbmRvdy5zcGVha0N1cnJlbnRMaW5lID0gZnVuY3Rpb24oKXsKICAgIGlmIChjdXJyZW50TGluZSA8IGxpbmVzLmxlbmd0aCl7CiAgICAgIHZhciBsaW5lID0gbGluZXNbY3VycmVudExpbmVdOwogICAgICBzcGVha0ludGVycnVwdChsaW5lLmNoYXJzLmpvaW4oJycpICsgbGluZS5wdW5jdCk7CiAgICB9CiAgfTsKCiAgZnVuY3Rpb24gZmluaXNoR2FtZSgpewogICAgc3RvcFRpbWVyKCk7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZ2FtZScpLmhpZGRlbiA9IHRydWU7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZmluaXNoJykuaGlkZGVuID0gZmFsc2U7CiAgICBkb2N1bWVudC5ib2R5LmNsYXNzTGlzdC5hZGQoJ2Rhd24nKTsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdmaW5hbFRpbWUnKS50ZXh0Q29udGVudCA9ICfmnKzmrKHmgJ3ogIPmmYLplpMgJyArIGZvcm1hdFRpbWUoc2Vjb25kcykucmVwbGFjZSgn5oCd6ICD5pmC6ZaTICcsJycpOwoKICAgIGlmICh3aW5kb3cuY29uZmV0dGkpewogICAgICBjb25mZXR0aSh7CiAgICAgICAgcGFydGljbGVDb3VudDogMTQwLAogICAgICAgIHNwcmVhZDogOTAsCiAgICAgICAgb3JpZ2luOiB7IHk6IDAuNTUgfSwKICAgICAgICBjb2xvcnM6IFsiI2ZmYjhhOCIsIiNmZmY2YzgiLCIjZmZkOGNjIiwiI2Q5NDgzYSJdCiAgICAgIH0pOwogICAgfQoKICAgIHNwZWFrKCflpKrmo5LkuobvvIzmlbTnr4DntpPmlofpg73mi7zlpb3kuoYnLCBmdW5jdGlvbigpewogICAgICBzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7CiAgICAgICAgc3BlYWsoZnVsbFZlcnNlU3BlZWNoLCBmdW5jdGlvbigpewogICAgICAgICAgc2V0VGltZW91dChmdW5jdGlvbigpewogICAgICAgICAgICB2YXIgcGFuZWwgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZmluYWxUcmFuc1BhbmVsJyk7CiAgICAgICAgICAgIHBhbmVsLmhpZGRlbiA9IGZhbHNlOwogICAgICAgICAgICBzcGVhayhibGVzc2luZ1NwZWVjaCwgZnVuY3Rpb24oKXt9KTsKICAgICAgICAgIH0sIDUwMCk7CiAgICAgICAgfSk7CiAgICAgIH0sIDUwMCk7CiAgICB9KTsKICB9CgogIGJ1aWxkQW1iaWVudCgpOwogIGJ1aWxkUHJldmlldygpOwp9KSgpOwoKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgo=");
 const B_HTML = b64ToUtf8("PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9InpoLUhhbnQiPgo8aGVhZD4KICAgIDxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KICAgIDxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wLCBtYXhpbXVtLXNjYWxlPTEuMCwgdXNlci1zY2FsYWJsZT1ubyI+CiAgICA8dGl0bGU+6IGW57aT5ou85ZyWIC0g576FIDU6ODwvdGl0bGU+CiAgICA8c2NyaXB0IHNyYz0iaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9jYW52YXMtY29uZmV0dGlAMS42LjAvZGlzdC9jb25mZXR0aS5icm93c2VyLm1pbi5qcyI+PC9zY3JpcHQ+CiAgICA8c3R5bGU+CiAgICAgICAgYm9keSB7IGZvbnQtZmFtaWx5OiAnTWljcm9zb2Z0IEpoZW5nSGVpJywgc2Fucy1zZXJpZjsgZGlzcGxheTogZmxleDsgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsgYWxpZ24taXRlbXM6IGNlbnRlcjsgcGFkZGluZzogMTBweDsgYmFja2dyb3VuZC1jb2xvcjogI2ZkZjZlMzsgbWFyZ2luOiAwOyBtaW4taGVpZ2h0OiAxMDB2aDsgcG9zaXRpb246IHJlbGF0aXZlOyBvdmVyZmxvdy14OiBoaWRkZW47IGJveC1zaXppbmc6IGJvcmRlci1ib3g7IH0KICAgICAgICAuZnVsbC13aWR0aCB7IHdpZHRoOiAxMDAlOyBtYXgtd2lkdGg6IDYwMHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IG1hcmdpbi10b3A6IDVweDsgfQogICAgICAgIAogICAgICAgICN0aW1lciB7IAogICAgICAgICAgICBwb3NpdGlvbjogZml4ZWQ7IHRvcDogMTVweDsgcmlnaHQ6IDE1cHg7IGZvbnQtc2l6ZTogMThweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IAogICAgICAgICAgICBjb2xvcjogIzhiNDUxMzsgYmFja2dyb3VuZDogd2hpdGU7IHBhZGRpbmc6IDVweCAxMHB4OyBib3JkZXItcmFkaXVzOiAxMHB4OyAKICAgICAgICAgICAgYm9yZGVyOiAycHggc29saWQgIzhiNDUxMzsgei1pbmRleDogMTAwMDsKICAgICAgICB9CgogICAgICAgIGgyIHsgY29sb3I6ICM4YjQ1MTM7IG1hcmdpbjogOHB4IDA7IGZvbnQtc2l6ZTogMjJweDsgfQogICAgICAgIAogICAgICAgIC5hY3Rpb24tY29udGFpbmVyIHsgbWFyZ2luOiA4cHggMDsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IGdhcDogMTBweDsgZmxleC13cmFwOiB3cmFwOyB9CiAgICAgICAgLnl0LWxpbmsgeyB0ZXh0LWRlY29yYXRpb246IG5vbmU7IHBhZGRpbmc6IDZweCAxMnB4OyBiYWNrZ3JvdW5kOiAjRkYwMDAwOyBjb2xvcjogd2hpdGU7IGJvcmRlci1yYWRpdXM6IDVweDsgZm9udC1zaXplOiAxNHB4OyBmb250LXdlaWdodDogYm9sZDsgfQogICAgICAgIC5wcmV2aWV3LWJ0biB7IHBhZGRpbmc6IDZweCAxMnB4OyBiYWNrZ3JvdW5kOiAjNWM2YmMwOyBjb2xvcjogd2hpdGU7IGJvcmRlcjogbm9uZTsgYm9yZGVyLXJhZGl1czogNXB4OyBmb250LXNpemU6IDE0cHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBjdXJzb3I6IHBvaW50ZXI7IH0KICAgICAgICAubGlzdGVuLWJ0biB7IHBhZGRpbmc6IDZweCAxMnB4OyBiYWNrZ3JvdW5kOiAjMGVhNWU5OyBjb2xvcjogd2hpdGU7IGJvcmRlcjogbm9uZTsgYm9yZGVyLXJhZGl1czogNXB4OyBmb250LXNpemU6IDE0cHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBjdXJzb3I6IHBvaW50ZXI7IH0KICAgICAgICAKICAgICAgICAuZ3JpZC1jb250YWluZXIgeyBkaXNwbGF5OiBmbGV4OyBmbGV4LXdyYXA6IHdyYXA7IGdhcDogNHB4OyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgbWFyZ2luOiAxMHB4IDA7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IH0KICAgICAgICAuc2xvdCB7IHdpZHRoOiAzMHB4OyBoZWlnaHQ6IDMwcHg7IGJvcmRlcjogMnB4IGRhc2hlZCAjOGI0NTEzOyBkaXNwbGF5OiBmbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgYmFja2dyb3VuZC1jb2xvcjogI2ZmZjsgYm9yZGVyLXJhZGl1czogNnB4OyBmb250LXdlaWdodDogYm9sZDsgZm9udC1zaXplOiAxNXB4OyBjb2xvcjogIzMzMzsgfQogICAgICAgIAogICAgICAgIC5wdW5jdHVhdGlvbiB7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IGNvbG9yOiAjNWQ2ZDdlOyBtYXJnaW46IDAgMXB4OyB9CiAgICAgICAgLmluc3RydWN0aW9uIHsgY29sb3I6ICM1ZDZkN2U7IG1hcmdpbi1ib3R0b206IDhweDsgZm9udC13ZWlnaHQ6IGJvbGQ7IGZvbnQtc2l6ZTogMTRweDsgfQogICAgICAgIAogICAgICAgICN0ZXRyaXMtY29udGFpbmVyIHsKICAgICAgICAgICAgd2lkdGg6IDEwMCU7IG1heC13aWR0aDogMTAwJTsgaGVpZ2h0OiAxMjBweDsgYmFja2dyb3VuZC1jb2xvcjogI2ZmZmZmZjsKICAgICAgICAgICAgYm9yZGVyLXJhZGl1czogOHB4OyBwb3NpdGlvbjogcmVsYXRpdmU7IG92ZXJmbG93OiBoaWRkZW47IG1hcmdpbi10b3A6IDVweDsKICAgICAgICAgICAgYm9yZGVyOiAycHggc29saWQgIzhiNDUxMzsgYm94LXNoYWRvdzogMCA0cHggNnB4IHJnYmEoMCwwLDAsMC4xKTsKICAgICAgICB9CgogICAgICAgIC50ZXRyaXMtYmxvY2sgewogICAgICAgICAgICBwb3NpdGlvbjogYWJzb2x1dGU7IGRpc3BsYXk6IGZsZXg7IGdhcDogNnB4OyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgbGVmdDogNTAlOwogICAgICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoLTUwJSk7IHRyYW5zaXRpb246IHRvcCAwLjA1cyBsaW5lYXI7IHdpZHRoOiA5NSU7CiAgICAgICAgfQoKICAgICAgICAudGV0cmlzLXdvcmQgewogICAgICAgICAgICB3aWR0aDogNDhweDsgaGVpZ2h0OiA0OHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjOGI0NTEzOyBjb2xvcjogI2ZmZmZmZjsKICAgICAgICAgICAgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IGN1cnNvcjogcG9pbnRlcjsKICAgICAgICAgICAgZm9udC1zaXplOiAyMnB4OyBmb250LXdlaWdodDogYm9sZDsgYm9yZGVyLXJhZGl1czogOHB4OwogICAgICAgICAgICBib3gtc2hhZG93OiAycHggMnB4IDRweCByZ2JhKDAsMCwwLDAuMik7IHVzZXItc2VsZWN0OiBub25lOyBmbGV4LXNocmluazogMDsKICAgICAgICB9CiAgICAgICAgLnRldHJpcy13b3JkOmhvdmVyIHsgYmFja2dyb3VuZC1jb2xvcjogI2EwNTIyZDsgfQoKICAgICAgICAuYnRuLWdyb3VwIHsgZGlzcGxheTogZmxleDsgZ2FwOiAxMHB4OyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgbWFyZ2luLXRvcDogMTVweDsgfQogICAgICAgIC5hY3Rpb24tYnRuIHsgcGFkZGluZzogOHB4IDE4cHg7IGJvcmRlcjogbm9uZTsgYm9yZGVyLXJhZGl1czogNXB4OyBmb250LXNpemU6IDE1cHg7IGN1cnNvcjogcG9pbnRlcjsgZm9udC13ZWlnaHQ6IGJvbGQ7IH0KICAgICAgICAjdW5kby1idG4geyBiYWNrZ3JvdW5kOiAjZjM5YzEyOyBjb2xvcjogd2hpdGU7IH0KICAgICAgICAjcmVzZXQtYnRuIHsgYmFja2dyb3VuZDogI2ZmNTcyMjsgY29sb3I6IHdoaXRlOyBkaXNwbGF5OiBub25lOyB9CgogICAgICAgICNob21lLXNjcmVlbiB7IGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGp1c3RpZnktY29udGVudDogY2VudGVyOyBoZWlnaHQ6IDc1dmg7IHRleHQtYWxpZ246IGNlbnRlcjsgfQogICAgICAgICNob21lLXNjcmVlbiBoMSB7IGNvbG9yOiAjOGI0NTEzOyBmb250LXNpemU6IDI4cHg7IG1hcmdpbi1ib3R0b206IDIwcHg7IH0KICAgICAgICAuc3RhcnQtYnRuIHsgcGFkZGluZzogMTVweCAzMHB4OyBiYWNrZ3JvdW5kLWNvbG9yOiAjMjdhZTYwOyBjb2xvcjogd2hpdGU7IGJvcmRlcjogbm9uZTsgYm9yZGVyLXJhZGl1czogOHB4OyBmb250LXNpemU6IDIwcHg7IGZvbnQtd2VpZ2h0OiBib2xkOyBjdXJzb3I6IHBvaW50ZXI7IGJveC1zaGFkb3c6IDAgNHB4IDZweCByZ2JhKDAsMCwwLDAuMik7IH0KICAgICAgICAuc3RhcnQtYnRuOmhvdmVyIHsgYmFja2dyb3VuZC1jb2xvcjogIzIxOTY1MzsgfQogICAgICAgIAogICAgICAgICNnYW1lLXNjcmVlbiB7IGRpc3BsYXk6IG5vbmU7IHdpZHRoOiAxMDAlOyB9CgogICAgICAgIEBtZWRpYSBzY3JlZW4gYW5kIChtYXgtd2lkdGg6IDQwMHB4KSB7CiAgICAgICAgICAgIC50ZXRyaXMtd29yZCB7IHdpZHRoOiA0MnB4OyBoZWlnaHQ6IDQycHg7IGZvbnQtc2l6ZTogMTlweDsgfQogICAgICAgICAgICAuc2xvdCB7IHdpZHRoOiAyNnB4OyBoZWlnaHQ6IDI2cHg7IGZvbnQtc2l6ZTogMTNweDsgfQogICAgICAgICAgICAucHVuY3R1YXRpb24geyBmb250LXNpemU6IDE0cHg7IH0KICAgICAgICB9CiAgICA8L3N0eWxlPgo8L2hlYWQ+Cjxib2R5PgoKPGRpdiBpZD0idGltZXIiPuaZgumWk++8mjAwOjAwPC9kaXY+Cgo8ZGl2IGlkPSJob21lLXNjcmVlbiIgY2xhc3M9ImZ1bGwtd2lkdGgiPgogICAgPGgxPvCfk5Yg6IGW57aT5ou85ZyW6YGK5oiyPC9oMT4KICAgIDxwIGNsYXNzPSJpbnN0cnVjdGlvbiIgc3R5bGU9ImZvbnQtc2l6ZTogMThweDsgbWFyZ2luLWJvdHRvbTogMzBweDsiPue+hSA1Ojg8L3A+CiAgICA8YnV0dG9uIGNsYXNzPSJzdGFydC1idG4iIG9uY2xpY2s9InN0YXJ0R2FtZSgpIj7plovlp4vogZbntpPmi7zlnJbpgYrmiLI8L2J1dHRvbj4KPC9kaXY+Cgo8ZGl2IGlkPSJnYW1lLXNjcmVlbiIgY2xhc3M9ImZ1bGwtd2lkdGgiPgogICAgPGgyPue+hSA1Ojg8L2gyPgogICAgCiAgICA8ZGl2IGNsYXNzPSJhY3Rpb24tY29udGFpbmVyIj4KICAgICAgICA8YSBocmVmPSJodHRwczovL3d3dy55b3V0dWJlLmNvbS9zaG9ydHMvakNTX045c2FSTDQiIHRhcmdldD0iX2JsYW5rIiBjbGFzcz0ieXQtbGluayI+8J+OpSDop4DnnIvopIfnv5LlvbHniYc8L2E+CiAgICAgICAgPGJ1dHRvbiBjbGFzcz0icHJldmlldy1idG4iIG9uY2xpY2s9InNob3dQcmV2aWV3KCkiPvCfk5Yg6KeA55yL56We55qE6KmxPC9idXR0b24+CiAgICAgICAgPGJ1dHRvbiBjbGFzcz0ibGlzdGVuLWJ0biIgb25jbGljaz0ibGlzdGVuVmVyc2UoKSI+8J+UiiDogb3npZ7nmoToqbE8L2J1dHRvbj4KICAgIDwvZGl2PgoKICAgIDxkaXYgY2xhc3M9Imluc3RydWN0aW9uIj7oq4vpu57pgbjkuIvmlrnmoYbmoYboo6HnmoTlrZfvvIzmraPnorrnmoTlrZfmnIPlh7rnj77lnKjkuIrmlrnnmoTnqbrmoLzkuK08L2Rpdj4KCiAgICA8ZGl2IGlkPSJzbG90cyIgY2xhc3M9ImdyaWQtY29udGFpbmVyIj48L2Rpdj4KICAgIAogICAgPGRpdiBpZD0idGV0cmlzLWNvbnRhaW5lciI+PC9kaXY+CiAgICAKICAgIDxkaXYgY2xhc3M9ImJ0bi1ncm91cCI+CiAgICAgICAgPGJ1dHRvbiBpZD0idW5kby1idG4iIGNsYXNzPSJhY3Rpb24tYnRuIiBvbmNsaWNrPSJ1bmRvTGFzdCgpIj7in7Ig5pu05q2jPC9idXR0b24+CiAgICAgICAgPGJ1dHRvbiBpZD0icmVzZXQtYnRuIiBjbGFzcz0iYWN0aW9uLWJ0biIgb25jbGljaz0icmVzZXRHYW1lKCkiPuWGjeeOqeS4gOasoTwvYnV0dG9uPgogICAgPC9kaXY+CjwvZGl2PgoKPHNjcmlwdD4KICAgIGNvbnN0IGZ1bGxUZXh0ID0gIuWUr+acieWfuuedo+WcqOaIkeWAkemChOS9nOe9quS6uueahOaZguWAmeeCuuaIkeWAkeatu++8jOelnueahOaEm+WwseWcqOatpOWQkeaIkeWAkemhr+aYjuS6huOAgijnvoU177yaOCkiOwogICAgY29uc3QgcHVuY1JlZ2V4ID0gL1tcLe+8jO+8m+OAguOAge+8iO+8ie+8muOAjOOAjTooKV0vOyAKICAgIAogICAgbGV0IGJsb2Nrc0RhdGEgPSBbXTsgCiAgICBsZXQgYWN0aXZlQmxvY2sgPSBudWxsOyAKICAgIGxldCBnYW1lSW50ZXJ2YWwgPSBudWxsOwogICAgbGV0IHNlY29uZHMgPSAwLCB0aW1lclN0YXJ0ZWQgPSBmYWxzZSwgdGltZXJJbnRlcnZhbCA9IG51bGw7CgogICAgZnVuY3Rpb24gZm9ybWF0VGltZShzKSB7CiAgICAgICAgY29uc3QgbSA9IE1hdGguZmxvb3IocyAvIDYwKS50b1N0cmluZygpLnBhZFN0YXJ0KDIsICcwJyk7CiAgICAgICAgY29uc3Qgc2VjID0gKHMgJSA2MCkudG9TdHJpbmcoKS5wYWRTdGFydCgyLCAnMCcpOwogICAgICAgIHJldHVybiBg5pmC6ZaT77yaJHttfToke3NlY31gOwogICAgfQoKICAgIGZ1bmN0aW9uIHN0YXJ0R2FtZSgpIHsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnaG9tZS1zY3JlZW4nKS5zdHlsZS5kaXNwbGF5ID0gJ25vbmUnOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdnYW1lLXNjcmVlbicpLnN0eWxlLmRpc3BsYXkgPSAnYmxvY2snOwogICAgICAgIGluaXRHYW1lKCk7CiAgICB9CgogICAgZnVuY3Rpb24gcmVzZXRHYW1lKCkgewogICAgICAgIGlmIChnYW1lSW50ZXJ2YWwpIGNsZWFySW50ZXJ2YWwoZ2FtZUludGVydmFsKTsKICAgICAgICBpZiAodGltZXJJbnRlcnZhbCkgY2xlYXJJbnRlcnZhbCh0aW1lckludGVydmFsKTsKICAgICAgICBzZWNvbmRzID0gMDsKICAgICAgICB0aW1lclN0YXJ0ZWQgPSBmYWxzZTsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndGltZXInKS5pbm5lclRleHQgPSBmb3JtYXRUaW1lKHNlY29uZHMpOwogICAgICAgIAogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd0ZXRyaXMtY29udGFpbmVyJykuc3R5bGUuZGlzcGxheSA9ICdibG9jayc7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jlc2V0LWJ0bicpLnN0eWxlLmRpc3BsYXkgPSAnbm9uZSc7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3VuZG8tYnRuJykuc3R5bGUuZGlzcGxheSA9ICdpbmxpbmUtYmxvY2snOwogICAgICAgIGlmIChhY3RpdmVCbG9jayAmJiBhY3RpdmVCbG9jay5lbGVtZW50KSBhY3RpdmVCbG9jay5lbGVtZW50LnJlbW92ZSgpOwogICAgICAgIGluaXRHYW1lKCk7CiAgICB9CgogICAgZnVuY3Rpb24gdW5kb0xhc3QoKSB7CiAgICAgICAgY29uc3QgZmlsbGVkID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLnNsb3RbaWQ9ImZpbGxlZCJdJyk7CiAgICAgICAgaWYgKGZpbGxlZC5sZW5ndGggPiAwKSB7CiAgICAgICAgICAgIGNvbnN0IGxhc3RTbG90ID0gZmlsbGVkW2ZpbGxlZC5sZW5ndGggLSAxXTsKICAgICAgICAgICAgY29uc3QgY2hhclRvUmV0dXJuID0gbGFzdFNsb3QuZGF0YXNldC5jaGFyOwogICAgICAgICAgICAKICAgICAgICAgICAgbGFzdFNsb3QudGV4dENvbnRlbnQgPSAiIjsKICAgICAgICAgICAgbGFzdFNsb3QucmVtb3ZlQXR0cmlidXRlKCdpZCcpOwogICAgICAgICAgICBsYXN0U2xvdC5zdHlsZS5iYWNrZ3JvdW5kQ29sb3IgPSAiI2ZmZiI7CgogICAgICAgICAgICBpZiAoYWN0aXZlQmxvY2spIHsKICAgICAgICAgICAgICAgIGFjdGl2ZUJsb2NrLmNoYXJzLnB1c2goY2hhclRvUmV0dXJuKTsKICAgICAgICAgICAgICAgIHVwZGF0ZUJsb2NrRE9NKGFjdGl2ZUJsb2NrLmVsZW1lbnQsIGFjdGl2ZUJsb2NrLmNoYXJzKTsKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIGlmIChibG9ja3NEYXRhLmxlbmd0aCA+IDApIHsKICAgICAgICAgICAgICAgICAgICBibG9ja3NEYXRhWzBdLnVuc2hpZnQoY2hhclRvUmV0dXJuKTsKICAgICAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICAgICAgYmxvY2tzRGF0YS5wdXNoKFtjaGFyVG9SZXR1cm5dKTsKICAgICAgICAgICAgICAgICAgICBzcGF3bk5leHRCbG9jaygpOwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQoKICAgIGZ1bmN0aW9uIHNob3dQcmV2aWV3KCkgewogICAgICAgIGNvbnN0IHNsb3RzID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLmVtcHR5LXNsb3QnKTsKICAgICAgICBzbG90cy5mb3JFYWNoKHNsb3QgPT4gewogICAgICAgICAgICBpZiAoc2xvdC5pZCAhPT0gImZpbGxlZCIpIHsKICAgICAgICAgICAgICAgIHNsb3QudGV4dENvbnRlbnQgPSBzbG90LmRhdGFzZXQuY2hhcjsKICAgICAgICAgICAgICAgIHNsb3Quc3R5bGUuYmFja2dyb3VuZENvbG9yID0gIiNlMGQwYjAiOwogICAgICAgICAgICB9CiAgICAgICAgfSk7CiAgICAgICAgc2V0VGltZW91dCgoKSA9PiB7CiAgICAgICAgICAgIHNsb3RzLmZvckVhY2goc2xvdCA9PiB7CiAgICAgICAgICAgICAgICBpZiAoc2xvdC5pZCAhPT0gImZpbGxlZCIpIHsKICAgICAgICAgICAgICAgICAgICBzbG90LnRleHRDb250ZW50ID0gIiI7CiAgICAgICAgICAgICAgICAgICAgc2xvdC5zdHlsZS5iYWNrZ3JvdW5kQ29sb3IgPSAiI2ZmZiI7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0pOwogICAgICAgIH0sIDUwMDApOyAKICAgIH0KCgogICAgZnVuY3Rpb24gbGlzdGVuVmVyc2UoKSB7CiAgICAgICAgaWYgKCEoJ3NwZWVjaFN5bnRoZXNpcycgaW4gd2luZG93KSkgcmV0dXJuOwogICAgICAgIHRyeSB7CiAgICAgICAgICAgIHdpbmRvdy5zcGVlY2hTeW50aGVzaXMuY2FuY2VsKCk7CiAgICAgICAgICAgIHNldFRpbWVvdXQoKCkgPT4gewogICAgICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgICAgICBjb25zdCB2ZXJzZU9ubHkgPSBmdWxsVGV4dC5yZXBsYWNlKC9bXCjvvIhdLio/W1wp77yJXVxzKiQvLCAnJyk7CiAgICAgICAgICAgICAgICAgICAgY29uc3QgbXNnID0gbmV3IFNwZWVjaFN5bnRoZXNpc1V0dGVyYW5jZSh2ZXJzZU9ubHkpOwogICAgICAgICAgICAgICAgICAgIG1zZy5sYW5nID0gJ3poLVRXJzsKICAgICAgICAgICAgICAgICAgICBtc2cucmF0ZSA9IDAuODI7CiAgICAgICAgICAgICAgICAgICAgd2luZG93LnNwZWVjaFN5bnRoZXNpcy5zcGVhayhtc2cpOwogICAgICAgICAgICAgICAgfSBjYXRjaCAoZSkge30KICAgICAgICAgICAgfSwgODApOwogICAgICAgIH0gY2F0Y2ggKGUpIHt9CiAgICB9CgogICAgZnVuY3Rpb24gc3RhcnRUaW1lcklmTmVlZGVkKCkgewogICAgICAgIGlmICghdGltZXJTdGFydGVkKSB7CiAgICAgICAgICAgIHRpbWVyU3RhcnRlZCA9IHRydWU7CiAgICAgICAgICAgIHRpbWVySW50ZXJ2YWwgPSBzZXRJbnRlcnZhbCgoKSA9PiB7CiAgICAgICAgICAgICAgICBzZWNvbmRzKys7CiAgICAgICAgICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndGltZXInKS5pbm5lclRleHQgPSBmb3JtYXRUaW1lKHNlY29uZHMpOwogICAgICAgICAgICB9LCAxMDAwKTsKICAgICAgICB9CiAgICB9CgogICAgZnVuY3Rpb24gaW5pdEdhbWUoKSB7CiAgICAgICAgaWYgKHRpbWVySW50ZXJ2YWwpIGNsZWFySW50ZXJ2YWwodGltZXJJbnRlcnZhbCk7CiAgICAgICAgc2Vjb25kcyA9IDA7CiAgICAgICAgdGltZXJTdGFydGVkID0gZmFsc2U7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3RpbWVyJykuaW5uZXJUZXh0ID0gZm9ybWF0VGltZShzZWNvbmRzKTsKCiAgICAgICAgY29uc3Qgc2xvdHNEaXYgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2xvdHMnKTsKICAgICAgICBzbG90c0Rpdi5pbm5lckhUTUwgPSAnJzsKICAgICAgICAKICAgICAgICBmdWxsVGV4dC5zcGxpdCgnJykuZm9yRWFjaCgoY2hhcikgPT4gewogICAgICAgICAgICBpZiAocHVuY1JlZ2V4LnRlc3QoY2hhcikpIHsKICAgICAgICAgICAgICAgIGxldCBwdW5jID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc3BhbicpOwogICAgICAgICAgICAgICAgcHVuYy5jbGFzc05hbWUgPSAncHVuY3R1YXRpb24nOwogICAgICAgICAgICAgICAgcHVuYy50ZXh0Q29udGVudCA9IGNoYXI7CiAgICAgICAgICAgICAgICBzbG90c0Rpdi5hcHBlbmRDaGlsZChwdW5jKTsKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIGxldCBzbG90ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7CiAgICAgICAgICAgICAgICBzbG90LmNsYXNzTmFtZSA9ICdzbG90IGVtcHR5LXNsb3QnOwogICAgICAgICAgICAgICAgc2xvdC5kYXRhc2V0LmNoYXIgPSBjaGFyOwogICAgICAgICAgICAgICAgc2xvdHNEaXYuYXBwZW5kQ2hpbGQoc2xvdCk7CiAgICAgICAgICAgIH0KICAgICAgICB9KTsKCiAgICAgICAgY29uc3Qgb3B0aW9ucyA9IGZ1bGxUZXh0LnNwbGl0KCcnKS5maWx0ZXIoYyA9PiAhcHVuY1JlZ2V4LnRlc3QoYykpOwogICAgICAgIGNvbnN0IGJsb2NrU2l6ZSA9IDc7IAogICAgICAgIGJsb2Nrc0RhdGEgPSBbXTsKICAgICAgICBmb3IgKGxldCBpID0gMDsgaSA8IG9wdGlvbnMubGVuZ3RoOyBpICs9IGJsb2NrU2l6ZSkgewogICAgICAgICAgICBsZXQgYmxvY2tDaGFycyA9IG9wdGlvbnMuc2xpY2UoaSwgaSArIGJsb2NrU2l6ZSk7CiAgICAgICAgICAgIGJsb2NrQ2hhcnMuc29ydCgoKSA9PiBNYXRoLnJhbmRvbSgpIC0gMC41KTsgCiAgICAgICAgICAgIGJsb2Nrc0RhdGEucHVzaChibG9ja0NoYXJzKTsKICAgICAgICB9CgogICAgICAgIHNwYXduTmV4dEJsb2NrKCk7CiAgICB9CgogICAgZnVuY3Rpb24gc3Bhd25OZXh0QmxvY2soKSB7CiAgICAgICAgaWYgKGJsb2Nrc0RhdGEubGVuZ3RoID09PSAwKSByZXR1cm47CgogICAgICAgIGNvbnN0IGNvbnRhaW5lciA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd0ZXRyaXMtY29udGFpbmVyJyk7CiAgICAgICAgY29udGFpbmVyLmlubmVySFRNTCA9ICcnOyAKICAgICAgICAKICAgICAgICBsZXQgY2hhcnMgPSBibG9ja3NEYXRhLnNoaWZ0KCk7CiAgICAgICAgCiAgICAgICAgbGV0IGJsb2NrRGl2ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7CiAgICAgICAgYmxvY2tEaXYuY2xhc3NOYW1lID0gJ3RldHJpcy1ibG9jayc7CiAgICAgICAgCiAgICAgICAgZnVuY3Rpb24gcmVuZGVyQ2hhcnMoKSB7CiAgICAgICAgICAgIGJsb2NrRGl2LmlubmVySFRNTCA9ICcnOwogICAgICAgICAgICBjaGFycy5mb3JFYWNoKChjaGFyKSA9PiB7CiAgICAgICAgICAgICAgICBsZXQgd29yZERpdiA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpOwogICAgICAgICAgICAgICAgd29yZERpdi5jbGFzc05hbWUgPSAndGV0cmlzLXdvcmQnOwogICAgICAgICAgICAgICAgd29yZERpdi50ZXh0Q29udGVudCA9IGNoYXI7CiAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgIHdvcmREaXYub25jbGljayA9IGZ1bmN0aW9uKGUpIHsKICAgICAgICAgICAgICAgICAgICBlLnN0b3BQcm9wYWdhdGlvbigpOwogICAgICAgICAgICAgICAgICAgIHN0YXJ0VGltZXJJZk5lZWRlZCgpOwogICAgICAgICAgICAgICAgICAgIGxldCB0YXJnZXRTbG90ID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcignLmVtcHR5LXNsb3Q6bm90KFtpZD0iZmlsbGVkIl0pJyk7CiAgICAgICAgICAgICAgICAgICAgaWYgKHRhcmdldFNsb3QgJiYgY2hhciA9PT0gdGFyZ2V0U2xvdC5kYXRhc2V0LmNoYXIpIHsKICAgICAgICAgICAgICAgICAgICAgICAgdGFyZ2V0U2xvdC50ZXh0Q29udGVudCA9IGNoYXI7CiAgICAgICAgICAgICAgICAgICAgICAgIHRhcmdldFNsb3QuaWQgPSAiZmlsbGVkIjsKICAgICAgICAgICAgICAgICAgICAgICAgdGFyZ2V0U2xvdC5zdHlsZS5iYWNrZ3JvdW5kQ29sb3IgPSAiI2ZmZiI7CiAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICBjb25zdCBjaGFySW5kZXggPSBjaGFycy5pbmRleE9mKGNoYXIpOwogICAgICAgICAgICAgICAgICAgICAgICBpZiAoY2hhckluZGV4ID4gLTEpIGNoYXJzLnNwbGljZShjaGFySW5kZXgsIDEpOwogICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgaWYgKGNoYXJzLmxlbmd0aCA9PT0gMCkgewogICAgICAgICAgICAgICAgICAgICAgICAgICAgaWYgKGdhbWVJbnRlcnZhbCkgY2xlYXJJbnRlcnZhbChnYW1lSW50ZXJ2YWwpOwogICAgICAgICAgICAgICAgICAgICAgICAgICAgYmxvY2tEaXYucmVtb3ZlKCk7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBhY3RpdmVCbG9jayA9IG51bGw7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBzcGF3bk5leHRCbG9jaygpOyAKICAgICAgICAgICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgIHJlbmRlckNoYXJzKCk7CiAgICAgICAgICAgICAgICAgICAgICAgIH0KCiAgICAgICAgICAgICAgICAgICAgICAgIGlmIChkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcuZW1wdHktc2xvdDpub3QoW2lkPSJmaWxsZWQiXSknKS5sZW5ndGggPT09IDApIHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGZpbmlzaCgpOwogICAgICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfTsKICAgICAgICAgICAgICAgIGJsb2NrRGl2LmFwcGVuZENoaWxkKHdvcmREaXYpOwogICAgICAgICAgICB9KTsKICAgICAgICB9CgogICAgICAgIHJlbmRlckNoYXJzKCk7CiAgICAgICAgY29udGFpbmVyLmFwcGVuZENoaWxkKGJsb2NrRGl2KTsKCiAgICAgICAgbGV0IGN1cnJlbnRZID0gLTYwOwogICAgICAgIGxldCB0YXJnZXRZID0gMzU7IAogICAgICAgIGJsb2NrRGl2LnN0eWxlLnRvcCA9IGN1cnJlbnRZICsgJ3B4JzsKCiAgICAgICAgYWN0aXZlQmxvY2sgPSB7IGVsZW1lbnQ6IGJsb2NrRGl2LCBjaGFyczogY2hhcnMgfTsKCiAgICAgICAgaWYgKGdhbWVJbnRlcnZhbCkgY2xlYXJJbnRlcnZhbChnYW1lSW50ZXJ2YWwpOwogICAgICAgIGdhbWVJbnRlcnZhbCA9IHNldEludGVydmFsKCgpID0+IHsKICAgICAgICAgICAgaWYgKGN1cnJlbnRZIDwgdGFyZ2V0WSkgewogICAgICAgICAgICAgICAgY3VycmVudFkgKz0gNDsgCiAgICAgICAgICAgICAgICBibG9ja0Rpdi5zdHlsZS50b3AgPSBjdXJyZW50WSArICdweCc7CiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICBjbGVhckludGVydmFsKGdhbWVJbnRlcnZhbCk7CiAgICAgICAgICAgIH0KICAgICAgICB9LCAzMCk7CiAgICB9CgogICAgZnVuY3Rpb24gdXBkYXRlQmxvY2tET00oYmxvY2tEaXYsIGNoYXJzKSB7CiAgICAgICAgYmxvY2tEaXYuaW5uZXJIVE1MID0gJyc7CiAgICAgICAgY2hhcnMuZm9yRWFjaCgoY2hhcikgPT4gewogICAgICAgICAgICBsZXQgd29yZERpdiA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpOwogICAgICAgICAgICB3b3JkRGl2LmNsYXNzTmFtZSA9ICd0ZXRyaXMtd29yZCc7CiAgICAgICAgICAgIHdvcmREaXYudGV4dENvbnRlbnQgPSBjaGFyOwogICAgICAgICAgICAKICAgICAgICAgICAgd29yZERpdi5vbmNsaWNrID0gZnVuY3Rpb24oZSkgewogICAgICAgICAgICAgICAgZS5zdG9wUHJvcGFnYXRpb24oKTsKICAgICAgICAgICAgICAgIHN0YXJ0VGltZXJJZk5lZWRlZCgpOwogICAgICAgICAgICAgICAgbGV0IHRhcmdldFNsb3QgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCcuZW1wdHktc2xvdDpub3QoW2lkPSJmaWxsZWQiXSknKTsKICAgICAgICAgICAgICAgIGlmICh0YXJnZXRTbG90ICYmIGNoYXIgPT09IHRhcmdldFNsb3QuZGF0YXNldC5jaGFyKSB7CiAgICAgICAgICAgICAgICAgICAgdGFyZ2V0U2xvdC50ZXh0Q29udGVudCA9IGNoYXI7CiAgICAgICAgICAgICAgICAgICAgdGFyZ2V0U2xvdC5pZCA9ICJmaWxsZWQiOwogICAgICAgICAgICAgICAgICAgIHRhcmdldFNsb3Quc3R5bGUuYmFja2dyb3VuZENvbG9yID0gIiNmZmYiOwogICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgIGNvbnN0IGNoYXJJbmRleCA9IGNoYXJzLmluZGV4T2YoY2hhcik7CiAgICAgICAgICAgICAgICAgICAgaWYgKGNoYXJJbmRleCA+IC0xKSBjaGFycy5zcGxpY2UoY2hhckluZGV4LCAxKTsKICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICBpZiAoY2hhcnMubGVuZ3RoID09PSAwKSB7CiAgICAgICAgICAgICAgICAgICAgICAgIGJsb2NrRGl2LnJlbW92ZSgpOwogICAgICAgICAgICAgICAgICAgICAgICBhY3RpdmVCbG9jayA9IG51bGw7CiAgICAgICAgICAgICAgICAgICAgICAgIHNwYXduTmV4dEJsb2NrKCk7CiAgICAgICAgICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgICAgICAgICAgdXBkYXRlQmxvY2tET00oYmxvY2tEaXYsIGNoYXJzKTsKICAgICAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgICAgIGlmIChkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcuZW1wdHktc2xvdDpub3QoW2lkPSJmaWxsZWQiXSknKS5sZW5ndGggPT09IDApIHsKICAgICAgICAgICAgICAgICAgICAgICAgZmluaXNoKCk7CiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9OwogICAgICAgICAgICBibG9ja0Rpdi5hcHBlbmRDaGlsZCh3b3JkRGl2KTsKICAgICAgICB9KTsKICAgIH0KCiAgICBmdW5jdGlvbiBmaW5pc2goKSB7CiAgICAgICAgaWYgKGdhbWVJbnRlcnZhbCkgY2xlYXJJbnRlcnZhbChnYW1lSW50ZXJ2YWwpOwogICAgICAgIGlmICh0aW1lckludGVydmFsKSBjbGVhckludGVydmFsKHRpbWVySW50ZXJ2YWwpOwogICAgICAgIGlmIChhY3RpdmVCbG9jayAmJiBhY3RpdmVCbG9jay5lbGVtZW50KSBhY3RpdmVCbG9jay5lbGVtZW50LnJlbW92ZSgpOwogICAgICAgIAogICAgICAgIGNvbnN0IG1zZyA9IG5ldyBTcGVlY2hTeW50aGVzaXNVdHRlcmFuY2UoIuWkquajkuS6hiIpOwogICAgICAgIG1zZy5sYW5nID0gJ3poLVRXJzsKICAgICAgICB3aW5kb3cuc3BlZWNoU3ludGhlc2lzLnNwZWFrKG1zZyk7CiAgICAgICAgCiAgICAgICAgY29uZmV0dGkoeyBwYXJ0aWNsZUNvdW50OiAyMDAsIHNwcmVhZDogMTAwLCBvcmlnaW46IHsgeTogMC42IH0gfSk7CiAgICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jlc2V0LWJ0bicpLnN0eWxlLmRpc3BsYXkgPSAnaW5saW5lLWJsb2NrJzsKICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgndW5kby1idG4nKS5zdHlsZS5kaXNwbGF5ID0gJ25vbmUnOwogICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd0ZXRyaXMtY29udGFpbmVyJykuc3R5bGUuZGlzcGxheSA9ICdub25lJzsKICAgIH0KPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPg==");
-const menu = document.getElementById('menu');
-const stage = document.getElementById('stage');
-const back = document.getElementById('back');
-const fr = document.getElementById('fr');
-const barTitle = document.getElementById('barTitle');
+const C_HTML = "";
 
-/* iPhone / iPad 聲音解鎖：必須在使用者點擊的當下執行 */
-let audioCtx = null;
+/* ================= 手機判斷 ================= */
+const UA=navigator.userAgent||'';
+const IS_LINE=/\bLine\//i.test(UA), IS_ANDROID=/Android/i.test(UA), IS_IOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_SAMSUNG=/SamsungBrowser|SM-[A-Z]\d|Samsung/i.test(UA);
+/* 在 LINE 裡打開時，自動改用手機的瀏覽器開啟（聲音和紀錄才穩定） */
+if(IS_LINE&&/^https?:/.test(location.protocol)&&!/openExternalBrowser=1/.test(location.search)){
+  location.replace(location.href.split('#')[0]+(location.search?'&':'?')+'openExternalBrowser=1');
+}
+
+/* ================= 經文資料（依標點分句） ================= */
+const REF='羅馬書 5:8', REF_SAY='羅馬書五章八節';
+const CL=[
+  {w:['唯有基督在我們還作罪人的時候為我們死'],p:'，',ph:['唯有基督','在我們還作罪人的時候','為我們死']},
+  {w:['神的愛就在此向我們顯明了'],p:'。',ph:['神的愛','就在此向我們顯明了']}
+];
+const VERSE=CL.map(c=>c.w.join('')+c.p).join('');
+const BLESS='願你天天記得，神的愛不是等你變好才給你，而是在你還軟弱的時候就已經顯明。願這樣的愛，天天安慰你的心。';
+const YT='https://www.youtube.com/shorts/jCS_N9saRL4';
+const SAYFIX=[]; /* 念錯的字：[畫面上的字, 念的時候用的字] */
+const REC_AUDIO='', REC_DAILY=[]; const REC_LISTEN=false; /* true＝「只用聽的」也播錄音；false＝「只用聽的」用手機語音的兩遍念法 */ /* 自己錄的聲音檔（和遊戲檔放在同一個資料夾）；REC_DAILY＝今天的背經要播的段落（秒） */
+
+/* ================= 背經紀錄（同一個網站的所有經文共用） ================= */
+const LOGKEY='bibleMemoLog',SETKEY='bibleMemoSet';
+function pad(n){return (n<10?'0':'')+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function md(s){const p=s.split('-');return (+p[1])+'/'+(+p[2])}
+const WK='日一二三四五六';
+let LOG={name:'',v:{}},SET={spd:2,snd:true};
+try{const o=JSON.parse(localStorage.getItem(LOGKEY)||'null');if(o&&o.v)LOG=o;}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(SETKEY)||'null');if(o){if(o.spd>=0&&o.spd<=4)SET.spd=o.spd;SET.snd=o.snd!==false;if([0,1,2].indexOf(o.rep)>=0)SET.rep=o.rep;if(o.raLoop===false)SET.raLoop=false;}}catch(e){}
+/* 舊版紀錄搬過來 */
+try{const old=JSON.parse(localStorage.getItem('josh0108-daily')||'null');if(old&&old.days&&!LOG.v[REF]){LOG.v[REF]={days:{}};old.days.forEach(s=>{const p=s.split('-');LOG.v[REF].days[p[0]+'-'+pad(+p[1])+'-'+pad(+p[2])]=1});localStorage.removeItem('josh0108-daily');saveLog()}}catch(e){}
+function saveLog(){try{localStorage.setItem(LOGKEY,JSON.stringify(LOG))}catch(e){}}
+/* ===== 小組打卡總表（Google 試算表） ===== */
+const API=(window.BIBLE_CFG&&window.BIBLE_CFG.api)||'';
+try{const g=new URLSearchParams(location.search).get('g');if(g&&g.trim()){LOG.group=g.trim().slice(0,30);saveLog()}}catch(e){}
+function jsonp(url,cb){const n='cb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');let ok=false;
+  window[n]=d=>{ok=true;cb(d);cleanup()};const cleanup=()=>{try{delete window[n]}catch(e){window[n]=undefined}s.remove()};
+  s.onerror=()=>{if(!ok){cb(null);cleanup()}};setTimeout(()=>{if(!ok){cb(null);cleanup()}},10000);
+  s.src=url+(url.indexOf('?')>=0?'&':'?')+'callback='+n;document.head.appendChild(s)}
+function upload(date,cb){
+  if(!API||!LOG.name||!LOG.group){cb&&cb(false);return}
+  LOG.sent=LOG.sent||{};const key=REF+'|'+date;if(LOG.sent[key]){cb&&cb(true);return}
+  jsonp(API+'?action=add&g='+encodeURIComponent(LOG.group)+'&n='+encodeURIComponent(LOG.name)+'&d='+date+'&r='+encodeURIComponent(REF),d=>{
+    if(d&&d.ok){LOG.sent[key]=1;saveLog();cb&&cb(true)}else cb&&cb(false)})}
+function catchUp(){if(!API||!LOG.name||!LOG.group||!LOG.v[REF])return;Object.keys(LOG.v[REF].days).forEach(d=>upload(d))}
+function boardURL(){return 'checkin.html?g='+encodeURIComponent(LOG.group||'')}
+function saveSet(){try{localStorage.setItem(SETKEY,JSON.stringify(SET))}catch(e){}}
+function myDays(){return Object.keys((LOG.v[REF]||{days:{}}).days).sort()}
+function doneToday(){return myDays().indexOf(today())>=0}
+/* 難度只看「玩過拼經文」的天數；只用聽的那天不會變難 */
+function gameDays(){const v=LOG.v[REF];if(!v)return [];if(!v.g){v.g={};Object.keys(v.days).forEach(d=>v.g[d]=1)}return Object.keys(v.g)}
+function stageNow(){return Math.min(3,gameDays().filter(d=>d!==today()).length)}
+function myURL(){return location.href.split('#')[0].replace(/[?&](go|openExternalBrowser)=[^&]*/g,'').replace(/\?&/,'?').replace(/\?$/,'')}
+function addPlay(mode){if(!LOG.v[REF])LOG.v[REF]={days:{},g:{}};const v=LOG.v[REF],t=today();v.url=myURL();gameDays();v.days[t]=(v.days[t]||0)+1;if(mode==='full')v.g[t]=1;if(mode==='listen'){v.l=v.l||{};v.l[t]=(v.l[t]||0)+1}saveLog()}
+function allDates(){const s={};Object.keys(LOG.v).forEach(r=>Object.keys(LOG.v[r].days).forEach(d=>{s[d]=(s[d]||0)+LOG.v[r].days[d]}));return s}
+function streak(){const s=allDates();const d=new Date();if(!s[ymd(d)])d.setDate(d.getDate()-1);let n=0;while(s[ymd(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function nextText(){const n=myDays().length;
+  if(doneToday())return n>=4?'四次都完成了！以後每週溫習一次':['','明天再來背一次','後天再來背一次','3天後再來背一次'][n];
+  return n===0?'第一次背這節經文':n>=4?'溫習一下，保持記憶':'今天是第 '+(n+1)+' 天';}
+const DAYLB=['第1天','第2天','第4天','第7天'];
+function progHTML(){const ds=myDays();let h='';for(let k=0;k<4;k++){const ok=k<ds.length;h+='<div><i class="'+(ok?'ok':'')+'">'+(ok?'✓':(k+1))+'</i>'+DAYLB[k]+(ok?'<b>'+md(ds[k])+'</b>':'<b>&nbsp;</b>')+'</div>'}return h}
+
+/* ================= 分享到 LINE（手機直接開 LINE，不用掃 QR Code） ================= */
+function pageURL(){if(!/^https?:/.test(location.protocol))return '';let u=location.href.split('#')[0].replace(/[?&]openExternalBrowser=1/,'');return u+(u.indexOf('?')>=0?'&':'?')+'openExternalBrowser=1'}
+function toast(t,ms){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||3500)}
+function copyText(t){let ok=false;try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).catch(()=>{});return true}}catch(e){}
+  if(ok)return true;
+  try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function sendLine(text){
+  const enc=encodeURIComponent(text),ok=copyText(text);
+  if(IS_LINE){location.href='https://line.me/R/share?text='+enc;return}
+  if(IS_ANDROID){location.href='intent://msg/text/'+enc+'#Intent;scheme=line;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=jp.naver.line.android;end';
+    toast('正在打開 LINE…（文字也已複製，必要時可直接貼上）',4500);return}
+  if(IS_IOS){location.href='line://msg/text/'+enc;toast('正在打開 LINE…（文字也已複製，必要時可直接貼上）',4500);return}
+  /* 電腦（Mac、Windows）：系統的分享清單裡沒有 LINE，所以直接複製文字，再打開 LINE 電腦版貼上 */
+  desktopLine(text,ok);
+}
+function desktopLine(text,ok){
+  const mac=/Mac/i.test(navigator.platform||UA),key=mac?'⌘ + V':'Ctrl + V';
+  const ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML='<div class="md"><h3>💬 傳到 LINE（電腦版）</h3>'+(ok?'<b>✅ 文字已經複製好了。</b>':'<b>請先按下面的「複製文字」。</b>')+
+    '<ol><li>按「打開 LINE」，或自己打開電腦上的 LINE。</li><li>點要傳的聊天室或小組群組。</li><li>在輸入框按 <b>'+key+'</b> 貼上，再按 Enter 送出。</li></ol>'+
+    '<div class="row"><a class="btn green" href="line://" style="text-decoration:none">打開 LINE</a><button class="btn ghost" id="dlCp">📋 再複製一次</button></div>'+
+    '<div class="note">沒有安裝 LINE 電腦版？用手機打開這個網頁，按同一個按鈕，就會直接打開 LINE。</div>'+
+    '<div class="row"><button class="btn ghost" id="dlX">關閉</button></div></div>';
+  document.body.appendChild(ov);
+  ov.querySelector('#dlCp').onclick=()=>{toast(copyText(text)?'已複製':'複製失敗',2500)};
+  ov.querySelector('#dlX').onclick=()=>ov.remove();
+}
+function inviteText(){return '一起來背神的話 📖\n「'+VERSE+'」（'+REF+'）\n每天兩分鐘：用兩種念法念兩遍，不用點、不用拼。\n'+pageURL()}
+function reportText(){const d=new Date(),n=myDays().length,s=streak();
+  return '✅ 背經打卡｜'+(LOG.name||'')+'\n'+(d.getMonth()+1)+'/'+d.getDate()+'（'+WK[d.getDay()]+'）'+REF+'　第 '+n+' 天'+(s>1?'\n已經連續背經 '+s+' 天 🔥':'')+'\n「'+VERSE+'」\n一起來背 👉 '+pageURL()}
+
+/* ================= 語音：一句念完才念下一句 ================= */
+const RATES=[0.4,0.47,0.53,0.62,0.74],SPDLB=['很慢','慢','中','快','很快'];
+function rateNow(){return RATES[SET.spd]*(IS_SAMSUNG?0.88:1)}
+const BADV=/(Albert|Bahh|Bells|Boing|Bubbles|Cellos|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Grandma|Grandpa|Eddy|Flo|Reed|Sandy|Shelley)/i;
+function zhVoice(){try{const all=(speechSynthesis.getVoices()||[]).filter(v=>!BADV.test(v.name));
+  const tw=all.filter(v=>/^(zh|cmn)[-_](TW|Hant)/i.test(v.lang));
+  const pref=['Google 國語','Meijia','美佳','HsiaoChen','Hanhan','HsiaoYu','Yating','曉臻','Samsung'];
+  for(const p of pref){const f=tw.find(v=>v.name.indexOf(p)>=0);if(f)return f}
+  return tw[0]||all.find(v=>/^(zh|cmn)/i.test(v.lang))||null}catch(e){return null}}
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}
+/* 長句依標點切開（安卓、三星念太長會被截斷） */
+function parts(t){return (String(t).match(/[^，。；！？、：]+[，。；！？、：」』]*/g)||[t]).map(s=>s.trim()).filter(Boolean)}
+let Q=[],busy=false,qid=0,lastCancel=0;
+function sayFix(t){SAYFIX.forEach(p=>{t=String(t).split(p[0]).join(p[1])});return t}
+function speak(t,cb,f){const ps=parts(sayFix(t));ps.forEach((p,k)=>Q.push({t:p,f:f||1,cb:k===ps.length-1?cb:null}));if(!busy)runQ();}
+function runQ(){
+  if(!Q.length){busy=false;return}
+  busy=true;const it=Q.shift(),my=qid;let fin=false,ended=false,minOk=false;
+  const done=()=>{if(fin)return;fin=true;if(my!==qid)return;if(it.cb)try{it.cb()}catch(e){};setTimeout(()=>{if(my===qid)runQ()},IS_SAMSUNG?260:160)};
+  const go=()=>{
+    if(my!==qid)return;
+    if(!SET.snd||!window.speechSynthesis){setTimeout(done,600+it.t.length*170);return}
+    try{const u=new SpeechSynthesisUtterance(it.t);u.lang='zh-TW';const v=zhVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=rateNow()*(it.f||1);
+      /* 三星有時會「還沒念完就說念完了」，所以要同時等到合理的時間 */
+      const minMs=IS_SAMSUNG?Math.round(it.t.length*150/rateNow()):0;
+      setTimeout(()=>{minOk=true;if(ended)done()},minMs);
+      u.onend=u.onerror=()=>{ended=true;if(minOk)done()};
+      try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+      speechSynthesis.speak(u);
+      setTimeout(done,Math.min(20000,2500+it.t.length*430/rateNow()));
+    }catch(e){setTimeout(done,500)}};
+  const w=(IS_SAMSUNG?250:90)-(Date.now()-lastCancel);if(w>0)setTimeout(go,w);else go();
+}
+
+/* ================= Google WaveNet 女聲（錄好的 mp3；沒有錄到的句子才用手機語音） ================= */
+const GV={cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audio/bible-romans5-8/',man:null,bad:{},el:null,cur:null,tm:0,
+ key(s){let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)},
+ load(){if(GV.man)return;GV.man={};[GV.cdir,GV.dir].forEach(d=>{try{fetch(d+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>{if(d===GV.dir||!GV.man[k])GV.man[k]=d})}).catch(()=>{})}catch(e){}})},
+ find(u){try{if(!u||u.volume===0||/^en/i.test(u.lang||''))return null;const t=String(u.text||'').trim();if(!t)return null;const k=GV.key(t);return GV.man&&GV.man[k]&&!GV.bad[k]?k:null}catch(e){return null}},
+ unlock(){try{if(!GV.el){GV.el=new Audio();GV.el.preload='auto'}const a=GV.el;if(GV.cur)return;a.muted=true;a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false});else a.muted=false}catch(e){}},
+ stop(){clearTimeout(GV.tm);const a=GV.el;GV.cur=null;if(a){try{a.onended=a.onerror=a.onplaying=null;a.pause()}catch(e){}}},
+ fire(u,type){try{u.dispatchEvent(new Event(type))}catch(e){try{const f=u['on'+type];f&&f.call(u,{})}catch(e2){}}},
+ play(k,u,fallback){GV.stop();if(!GV.el)GV.el=new Audio();const a=GV.el;GV.cur=u;a.muted=false;let ok=false;
+  try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+  const bad=()=>{if(GV.cur!==u)return;GV.bad[k]=1;GV.stop();fallback(u)};
+  a.onplaying=()=>{if(GV.cur!==u)return;if(!ok){ok=true;clearTimeout(GV.tm);GV.fire(u,'start')}};
+  a.onended=()=>{if(GV.cur!==u)return;GV.cur=null;GV.fire(u,'end')};
+  a.onerror=bad;
+  const r=Math.max(.6,Math.min(1.5,(u.rate||RATES[2])/RATES[2]));
+  a.src=GV.man[k]+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
+  GV.tm=setTimeout(()=>{if(!ok)bad()},8000);
+  try{const p=a.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}}};
+/* 把一個視窗（首頁或遊戲畫面）的語音接到 GV：有錄好的句子就播 mp3 */
+function gvHook(w){try{const ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=true;
+  const sp=ss.speak.bind(ss),cc=ss.cancel.bind(ss),pr=Object.getPrototypeOf(ss);
+  const og=n=>{try{const d=Object.getOwnPropertyDescriptor(pr,n);return d&&d.get?d.get.call(ss):false}catch(e){return false}};
+  ss.speak=function(u){try{if(u&&u.volume!==0&&String(u.text||'').trim()&&!/[\u4e00-\u9fffA-Za-z0-9]/.test(String(u.text))){setTimeout(()=>{GV.fire(u,'start');GV.fire(u,'end')},30);return}}catch(e){}const k=GV.find(u);if(!k)return sp(u);GV.play(k,u,x=>{try{sp(x)}catch(e){GV.fire(x,'end')}})};
+  ss.cancel=function(){GV.stop();return cc()};
+  try{Object.defineProperty(ss,'speaking',{configurable:true,get(){return !!GV.cur||og('speaking')}})}catch(e){}
+  try{Object.defineProperty(ss,'pending',{configurable:true,get(){return og('pending')}})}catch(e){}
+}catch(e){}}
+GV.load();gvHook(window);
+/* 只有真的在念的時候才取消：安卓、三星在「剛取消」之後馬上念會沒有聲音，而且第一句一定要在按下按鈕的當下念出來 */
+function hush(){if(typeof rxStopAll==='function')rxStopAll();qid++;Q=[];busy=false;try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending)){ss.cancel();lastCancel=Date.now()}}catch(e){}}
+let AC=null;
 function unlockAudio(){
-  try{
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC){
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const buf = audioCtx.createBuffer(1, 1, 22050);
-      const src = audioCtx.createBufferSource();
-      src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
-    }
-  }catch(e){}
-  try{
-    if ('speechSynthesis' in window){
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(' ');
-      u.lang = 'zh-TW'; u.volume = 0;
-      window.speechSynthesis.speak(u);
-    }
-  }catch(e){}
+  GV.unlock();
+  try{const X=window.AudioContext||window.webkitAudioContext;if(X){if(!AC)AC=new X();if(AC.state==='suspended')AC.resume();const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}}catch(e){}
+  /* 空白的無聲語音只給 iPhone／iPad 用；三星等安卓手機的語音引擎遇到它可能會卡住，後面就都沒有聲音 */
+  try{if(IS_IOS&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.lang='zh-TW';u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+  try{if(window.speechSynthesis&&speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+}
+function tone(f,d,v){if(!SET.snd||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.12,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+function sOk(){tone(784,.18);setTimeout(()=>tone(1047,.25),110)}
+function sBad(){tone(260,.25,.09)}
+
+/* 語速調整（每日背經和其他版本都適用） */
+function paintSpd(){document.querySelectorAll('[data-spd]').forEach(b=>{
+  b.innerHTML='<button data-d="-1">🐢 慢一點</button><span>語速：'+SPDLB[SET.spd]+'</span><button data-d="1">快一點 🐇</button>';
+  b.querySelectorAll('button').forEach(x=>x.onclick=()=>{SET.spd=Math.max(0,Math.min(4,SET.spd+(+x.dataset.d)));saveSet();paintSpd();if(RX)RX.playbackRate=rxRate();if(RX&&!RX.paused)return;
+    if(document.getElementById('stage').classList.contains('on')||document.getElementById('lisP').classList.contains('on'))return;hush();speak('現在的語速是'+SPDLB[SET.spd])})})}
+
+/* ================= 首頁 ================= */
+function refreshMenu(){
+  const n=myDays().length,box=document.getElementById('todayBox');
+  if(doneToday()){
+    const c=(LOG.v[REF].days[today()]||1);
+    box.innerHTML='<div class="today done"><div class="h">✅ 今天已經背好了（'+md(today())+'）</div><div class="s">今天練習了 '+c+' 次。'+nextText()+'</div>'+
+      '<button class="startBtn" id="go">🔁 再複習一次<small>一樣念兩遍，不用點</small></button>'+
+      '<button class="btn wide" id="lis">🎧 只用聽的，自動重複<small>開車、做家事也能背</small></button>'+
+      '<button class="btn green wide" id="rep">📣 回報小組（LINE 打卡）</button></div>';
+    document.getElementById('rep').onclick=()=>askNameThen(()=>sendLine(reportText()));
+  }else{
+    box.innerHTML='<div class="today"><div class="h">今天的背經功課</div><div class="s">'+nextText()+'</div>'+
+      '<button class="startBtn" id="go">▶ 開始今天的背經<small>一句一句念 → 分段慢慢念</small></button>'+
+      '<button class="btn ghost wide" id="lis">🎧 只用聽的，自動重複<small style="color:#5d6878">開車、做家事也能背，不用點手機</small></button></div>';
+  }
+  document.getElementById('lis').onclick=startListen;
+  document.getElementById('go').onclick=startDaily;
+  document.getElementById('mProg').innerHTML=progHTML();
+  const bd=document.getElementById('dBadge');if(bd)bd.textContent=doneToday()?'✅ 今天已經背好了':'⭐ 今天還沒背';
+  const bb=document.getElementById('btnBoard'),gl=document.getElementById('grpLb');
+  if(API&&LOG.group){bb.style.display='block';bb.href=boardURL();gl.textContent='我的小組：'+LOG.group+(LOG.name?'　我的名字：'+LOG.name:'')}else{bb.style.display='none';gl.textContent=''}
+}
+const DH=document.getElementById('dayHub');
+function openDayHub(){unlockAudio();DH.classList.add('on');refreshMenu()}
+document.getElementById('btnD').onclick=openDayHub;
+document.getElementById('hHome').onclick=()=>{hush();DH.classList.remove('on');refreshMenu()};
+document.getElementById('btnInvite').onclick=()=>sendLine(inviteText());
+if(IS_LINE)document.querySelectorAll('.inLine').forEach(e=>e.style.display='block');
+
+/* 名字（小組打卡用，只要填一次） */
+function askNameThen(fn){
+  if(LOG.name){fn();return}
+  const ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML='<div class="md"><h3>📣 小組打卡</h3>第一次打卡，請填你的名字，讓小組知道是誰背好了（只要填一次）。<div class="nameBox"><label>你的名字</label><input id="nm" maxlength="12" placeholder="例如：王小明"></div><div class="row"><button class="btn green" id="nmOk">存好，傳到 LINE</button><button class="btn ghost" id="nmX">取消</button></div></div>';
+  document.body.appendChild(ov);const ip=ov.querySelector('#nm');setTimeout(()=>ip.focus(),100);
+  ov.querySelector('#nmX').onclick=()=>ov.remove();
+  ov.querySelector('#nmOk').onclick=()=>{const v=ip.value.trim();if(!v){ip.focus();toast('請先填名字');return}LOG.name=v;saveLog();ov.remove();catchUp();fn()};
 }
 
-function openGame(html, title){
-  unlockAudio();
-  menu.style.display = 'none';
-  barTitle.textContent = title;
-  stage.classList.add('on');
-  fr.setAttribute('srcdoc', html);
+/* ================= 每日一分鐘 ================= */
+const D=document.getElementById('daily'),DIN=document.getElementById('dIn');
+let stage=0,ci=0,run=0,lock=false,blanks=[],nxt=0;
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let MODE='full';
+const STEPS={full:['第一遍','第二遍'],review:['第一遍','第二遍']};
+const READ_LB=['第一遍：一句一句念','第二遍：分段慢慢念'];
+const FMT_LB=['第二遍：分段慢慢念','第二遍：一段一段接起來念','第二遍：每一句念兩次'];
+const SECOND_TIP='第二遍，會分段慢慢念，每念完一段會停一下。請在心裡跟著默念。';
+/* 三種念法，每一遍都先念出處；不等待，直接念下一段 */
+/* 停頓時間：照這一段的字數和語速，留足夠時間讓你在心裡跟著念完 */
+function pauseFor(w){return Math.round(600+w.length*480*(0.6/rateNow()))}
+function threeReads(tip,fmt,rep0){const st=[],cl=c=>c.w.join('')+c.p,refEnd=g=>st.push([g,REF,REF_SAY+'。',900]);
+  /* 第一遍：一句一句；出處放在最後念 */
+  for(let n=0;n<(rep0||1);n++){CL.forEach(c=>st.push([0,cl(c),cl(c),450,'',0,n]));st.push([0,REF,REF_SAY+'。',900,'',0,n])}
+  /* 第二遍：照順序分段慢慢念（例如「就可以亨通」不拆開），每段念完停頓一下，不漏字 */
+  if(tip)st.push([1,'分段慢慢念<br>每段停一下，請在心裡跟著默念',SECOND_TIP,900]);
+  if(!fmt){ /* 格式一：分段慢慢念 */
+    CL.forEach(c=>{const ph=c.ph||[c.w.join('')];ph.forEach((w,j)=>{const last=j===ph.length-1;st.push([1,last?w+c.p:w,w,()=>pauseFor(w)+(last?700:0),cl(c)])})});
+  }else if(fmt===1){ /* 格式二：一段一段接起來念（越念越長） */
+    CL.forEach(c=>{const ph=c.ph||[c.w.join('')];let acc='';ph.forEach((w,j)=>{acc+=w;const last=j===ph.length-1;st.push([1,last?acc+c.p:acc,acc,last?1300:800,cl(c)])})});
+  }else{ /* 格式三：每一句念兩次，第二次更慢 */
+    CL.forEach(c=>{const s=cl(c);st.push([1,s,s,()=>pauseFor(s),'第一次']);st.push([1,s,s,()=>pauseFor(s)+600,'第二次，慢一點',0.85])});
+  }
+  refEnd(1);
+  return st}
+function playReads(alive,paused,show,done,tip,fmt,rep0){const st=threeReads(tip!==false,fmt||0,rep0);let k=0;
+  (function next(){if(!alive())return;if(paused&&paused()){setTimeout(next,400);return}
+    if(k>=st.length){done();return}
+    const s=st[k++];show(s);if(!s[2]){setTimeout(()=>{if(alive())next()},s[3]);return}speak(s[2],()=>{if(alive())setTimeout(next,typeof s[3]==='function'?s[3]():s[3])},s[5]||(s[0]===1?0.95:1))})()}
+function verseSay(){return REF_SAY+'。'+VERSE}
+function stepsHTML(k){return '<div class="steps">'+STEPS[MODE].map((t,j)=>'<span class="'+(j<k?'d':j===k?'c':'')+'">'+t+'</span>').join('')+'</div>'}
+function verseHTML(){return '<div class="vbox">'+CL.map(c=>'<div class="vline kai">'+c.w.join('')+c.p+'</div>').join('')+'<div class="vref">'+REF+'</div></div>'}
+/* 今天第一次：聽 → 拼 → 排 → 念（三種方式重複）；複習：聽 → 跟著念 → 自己念（不用拼字） */
+function startDaily(opt){unlockAudio();hush();run++;MODE=(opt==='review'||doneToday())?'review':'full';stage=stageNow();D.classList.add('on');updSnd();paintSpd();readDaily()}
+function readDaily(tip){if(REC_AUDIO&&!recFail){recDaily();return}
+  const r=++run;let cur=-1;
+  DIN.innerHTML='<div id="rdSteps"></div><div class="say" id="rdLb"></div><div class="lisNow"><div class="lb" id="rdSub"></div><div class="cl kai" id="rdCl"></div></div>'+
+    '<div class="note">不用點、不用回答，聽著跟著念就好。第二遍每念完一段會停一下，請在心裡跟著默念。</div>'+
+    '<div class="panel" id="rdFull" style="text-align:center"><div class="vref" style="margin:0 0 .3rem">整節經文</div>'+CL.map(c=>'<div class="kai" style="font-size:1.15rem;line-height:1.7;font-weight:700">'+c.w.join('')+c.p+'</div>').join('')+'<div class="vref">'+REF+'</div></div>';
+  playReads(()=>r===run,null,s=>{
+    if(s[0]!==cur){cur=s[0];const f=document.getElementById('rdFull');if(f)document.getElementById('rdSteps').innerHTML=stepsHTML(cur);document.getElementById('rdLb').textContent=READ_LB[cur]}
+    document.getElementById('rdSub').textContent=s[4]||'';
+    const e=document.getElementById('rdCl');e.innerHTML=s[1];e.style.fontSize=s[1].replace(/<[^>]+>/g,'').length>20?'1.5rem':''},
+    ()=>{if(r===run)finish()},tip!==false);
 }
-function toMenu(){
-  try{ fr.contentWindow.speechSynthesis.cancel(); }catch(e){}
-  try{ window.speechSynthesis.cancel(); }catch(e){}
-  stage.classList.remove('on');
-  fr.removeAttribute('srcdoc');
-  fr.setAttribute('src', 'about:blank');
-  menu.style.display = '';
+function listen(){
+  const r=run;
+  const rv=MODE==='review';
+  const go2=()=>{if(rv)echo();else{ci=0;loadClause()}};
+  DIN.innerHTML=stepsHTML(0)+'<div class="say">'+(rv?'複習：先聽一遍':'第一遍：先聽')+'</div>'+verseHTML()+'<div class="row"><button class="btn ghost" id="skip">'+(rv?'我記得了，跟著念 ▶':'我記得了，開始拼 ▶')+'</button></div>';
+  document.getElementById('skip').onclick=()=>{hush();go2()};
+  speak(REF_SAY+'。');CL.forEach(c=>speak(c.w.join('')+c.p));
+  speak(rv?'現在，一句一句跟著念。':'第二遍，我們一句一句拼起來。',()=>{if(r===run)go2()});
 }
-document.getElementById('btnA').onclick = () => openGame(A_HTML, '顯明大愛(活潑版)(羅5:8)');
-document.getElementById('btnB').onclick = () => openGame(B_HTML, '顯明大愛(靜態版)(羅5:8)');
-back.onclick = toMenu;
+function hideCount(n){return Math.min(n,[1,2,Math.ceil(n*0.6),n][stage])}
+function loadClause(){
+  ++run;lock=false;const c=CL[ci],n=c.w.length,h=hideCount(n);
+  const idx=shuf(c.w.map((_,k)=>k)).slice(0,h).sort((a,b)=>a-b);
+  blanks=idx;nxt=0;
+  let line='';c.w.forEach((w,k)=>{const last=k===n-1;const piece=idx.indexOf(k)>=0?'<span class="bk" data-k="'+k+'" style="min-width:'+(w.length*1.15+.5)+'em">'+w+'</span>':w;line+=last?'<span class="nw">'+piece+c.p+'</span>':'<span>'+piece+'</span>'});
+  let ops=idx.map(k=>c.w[k]);
+  if(stage<3){const pool=[];CL.forEach((x,j)=>{if(j!==ci)x.w.forEach(w=>{if(c.w.indexOf(w)<0&&pool.indexOf(w)<0)pool.push(w)})});ops.push(shuf(pool)[0])}
+  ops=shuf(ops);
+  DIN.innerHTML=stepsHTML(1)+'<div class="cnt">第 '+(ci+1)+' 句（共 '+CL.length+' 句）</div>'+
+    '<div class="vbox"><div class="clause kai">'+line+'</div></div>'+
+    '<div class="say" style="font-size:1.05rem;color:var(--soft)">按順序，點下面的詞填進空格</div>'+
+    '<div class="opts">'+ops.map(w=>'<button class="op kai">'+w+'</button>').join('')+'</div>'+
+    '<div class="row"><button class="btn ghost" id="hb">💡 提示</button><button class="btn ghost" id="lb">🔊 聽這句</button></div>';
+  mark();
+  DIN.querySelectorAll('.op').forEach(b=>b.onclick=()=>tap(b));
+  document.getElementById('hb').onclick=()=>{const need=c.w[blanks[nxt]];const b=[...DIN.querySelectorAll('.op')].find(x=>!x.classList.contains('gone')&&x.textContent===need);if(b){b.classList.add('hint');hush();speak(need)}};
+  document.getElementById('lb').onclick=()=>{hush();speak(c.w.join('')+c.p)};
+  if(stage<2)speak(c.w.join('')+c.p);
+}
+function mark(){DIN.querySelectorAll('.bk').forEach(b=>b.classList.remove('nx'));const b=DIN.querySelector('.bk[data-k="'+blanks[nxt]+'"]');if(b)b.classList.add('nx')}
+function tap(b){
+  if(lock||b.classList.contains('gone'))return;
+  const c=CL[ci],need=c.w[blanks[nxt]];
+  if(b.textContent===need){
+    sOk();b.classList.add('gone');const bk=DIN.querySelector('.bk[data-k="'+blanks[nxt]+'"]');bk.classList.remove('nx');bk.classList.add('fl');nxt++;
+    if(nxt>=blanks.length){lock=true;DIN.querySelectorAll('.op').forEach(x=>x.classList.add('gone'));const r=run;
+      hush();speak(c.w.join('')+c.p,()=>{if(r!==run)return;ci++;if(ci<CL.length)loadClause();else orderStep()})}
+    else mark();
+  }else{sBad();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
+}
+/* 第三遍：把句子排順序 */
+function orderStep(){
+  const r=++run;let pos=0;
+  DIN.innerHTML=stepsHTML(2)+'<div class="say">第三遍：照順序排句子</div><div class="note" style="margin-top:-.3rem">從第一句開始，一句一句點</div>'+
+    '<div class="vbox" id="ordDone" style="min-height:3rem"></div><div class="opts" id="ordPool" style="flex-direction:column;align-items:stretch"></div>'+
+    '<div class="row"><button class="btn ghost" id="ohb">💡 提示</button></div>';
+  const pool=document.getElementById('ordPool'),done=document.getElementById('ordDone');
+  let ord=CL.map((_,k)=>k);do{ord=shuf(ord)}while(ord.every((v,j)=>v===j));
+  ord.forEach(k=>{const c=CL[k],b=document.createElement('button');b.className='op kai';b.style.fontSize='1.4rem';b.textContent=c.w.join('')+c.p;b.dataset.k=k;
+    b.onclick=()=>{if(r!==run||b.classList.contains('gone'))return;
+      if(k===pos||(CL[k].w.join('')+CL[k].p)===(CL[pos].w.join('')+CL[pos].p)){sOk();b.remove();const d=document.createElement('div');d.className='vline kai';d.textContent=CL[pos].w.join('')+CL[pos].p;done.appendChild(d);pos++;
+        hush();if(pos>=CL.length){speak(verseSay(),()=>{if(r===run)recite()})}else speak(d.textContent)}
+      else{sBad();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}};
+    pool.appendChild(b)});
+  document.getElementById('ohb').onclick=()=>{const b=[...pool.querySelectorAll('.op')].find(x=>+x.dataset.k===pos);if(b){b.classList.add('hint');hush();speak(b.textContent)}};
+  speak('第三遍，請照順序，從第一句開始，一句一句點。');
+}
+/* 複習：一句一句跟著念（不用點） */
+function echo(){
+  const r=++run;let k=0;
+  DIN.innerHTML=stepsHTML(1)+'<div class="say">跟著念：聽一句，念一句</div><div class="lisNow"><div class="lb" id="eLb"></div><div class="cl kai" id="eCl"></div></div>'+
+    '<div class="row"><button class="btn ghost" id="eSk">跳過，自己念 ▶</button></div>';
+  document.getElementById('eSk').onclick=()=>{hush();recite()};
+  (function next(){if(r!==run)return;if(k>=CL.length){recite();return}
+    const s=CL[k].w.join('')+CL[k].p;document.getElementById('eLb').textContent='第 '+(k+1)+' 句（共 '+CL.length+' 句）　先聽';document.getElementById('eCl').textContent=s;k++;
+    speak(s,()=>{if(r!==run)return;document.getElementById('eLb').textContent='換你念';setTimeout(()=>{if(r===run)next()},Math.round(s.length*420/RATES[SET.spd])+600)})})();
+}
+function recite(){
+  run++;
+  DIN.innerHTML=stepsHTML(MODE==='review'?2:3)+'<div class="say">最後，請看著經文<br>自己大聲念一遍 🗣️</div>'+verseHTML()+
+    '<button class="btn gold wide" id="rd">✅ 我念完了</button><div class="note" id="cd" style="font-size:1.1rem;font-weight:800"></div><div class="row"><button class="btn ghost" id="rl">🔊 先聽一遍再念</button></div>';
+  document.getElementById('rd').onclick=finish;
+  const r=run;let left=Math.round(VERSE.length*0.42/RATES[SET.spd]),tm=null;
+  document.getElementById('rl').onclick=()=>{hush();clearInterval(tm);document.getElementById('cd').textContent='';speak(verseSay(),()=>{if(r===run)count()})};
+  /* 不按也沒關係：時間到會自動完成 */
+  function count(){clearInterval(tm);let k=left;const el=document.getElementById('cd');if(!el)return;el.textContent=k+' 秒後自動完成';
+    tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
+  speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
+}
+function finish(){
+  hush();run++;const first=!doneToday();addPlay(MODE);
+  const n=myDays().length,s=streak();
+  DIN.innerHTML='<div class="done"><div class="sun">✓</div><h2>'+(first?'今天背好了！':'複習完成！')+'</h2><div class="p2">'+REF+'　'+(first?'第 '+n+' 天':'今天第 '+LOG.v[REF].days[today()]+' 次')+(s>1?'　連續 '+s+' 天 🔥':'')+'</div>'+
+    '<div class="row"><button class="btn" id="fa">🔁 再念兩遍</button><button class="btn ghost" id="fh">🏠 回首頁</button></div>'+
+    '<button class="btn wide" id="fLoop">🎧 接著一直重複聽<small>不用點，按「停止」才會停</small></button>'+
+    '<div id="upBox"></div>'+
+    '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
+    '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
+    '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
+    '<div class="bless kai">🙏 '+BLESS+'</div></div>';
+  document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
+  paintUp();
+  document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
+  document.getElementById('fa').onclick=()=>{MODE='review';run++;hush();readDaily(false)};
+  document.getElementById('fh').onclick=closeDaily;
+  document.getElementById('fr2').onclick=()=>{closeDaily();openRec()};
+  if(REC_AUDIO&&!recFail){blessOnce();return}
+  if(first&&blessOnce()){speak('太好了！今天你背好了'+REF_SAY+'。');speak(BLESS)}else speak('複習完成。');
+}
+function paintUp(){
+  const b=document.getElementById('upBox');if(!b)return;
+  if(!API||!LOG.group){b.innerHTML='';return}
+  if(!LOG.name){
+    b.innerHTML='<div class="nameBox"><label>填你的名字，今天就會記到「'+LOG.group+'」打卡總表（只要填一次）</label><input id="upNm" maxlength="12" placeholder="例如：王小明"><button class="btn wide" id="upOk">✅ 存好名字</button></div>';
+    document.getElementById('upOk').onclick=()=>{const v=document.getElementById('upNm').value.trim();if(!v){toast('請先填名字');return}LOG.name=v;saveLog();paintUp()};return}
+  b.innerHTML='<div class="note" id="upSt">⏳ 正在記到「'+LOG.group+'」打卡總表…</div>';
+  upload(today(),ok=>{const s=document.getElementById('upSt');if(s)s.innerHTML=ok?'✅ 已記到「'+LOG.group+'」打卡總表':'⚠️ 網路不穩，還沒記到總表，下次打開會自動補記';catchUp()});
+}
+function closeDaily(){hush();run++;D.classList.remove('on');refreshMenu()}
+function updSnd(){document.getElementById('dSnd').textContent=SET.snd?'🔊':'🔇'}
+document.getElementById('dHome').onclick=closeDaily;
+document.getElementById('dSnd').onclick=()=>{SET.snd=!SET.snd;if(!SET.snd)hush();saveSet();updSnd()};
+
+/* ================= 只用聽的（自動重複） ================= */
+const LP=document.getElementById('lisP'),LIN=document.getElementById('lIn');
+let lisRun=0,lisPaused=false,lisCycle=0,lisDone=false,wake=null;
+const REPS=[[1,'🔂 聽一次'],[2,'🔁 聽兩次'],[0,'♾️ 一直重複']];
+async function keepAwake(){try{if('wakeLock' in navigator&&document.visibilityState==='visible'){wake=await navigator.wakeLock.request('screen')}}catch(e){}}
+function letSleep(){try{wake&&wake.release()}catch(e){}wake=null}
+document.addEventListener('visibilitychange',()=>{if(LP.classList.contains('on')&&!lisPaused&&document.visibilityState==='visible')keepAwake()});
+function startListen(){if(REC_AUDIO&&REC_LISTEN&&!recFail){recListen();return}
+  unlockAudio();hush();lisRun++;lisPaused=false;lisCycle=0;lisDone=false;
+  if(SET.rep===undefined)SET.rep=0;
+  LP.classList.add('on');paintSpd();keepAwake();
+  LIN.innerHTML='<div class="reps repTop" id="lReps"></div>'+
+    '<div class="lisNow"><div class="lb" id="lLb">準備開始…</div><div class="cl kai" id="lCl"></div></div>'+
+    '<div class="note" id="lCnt" style="font-size:1.1rem;font-weight:800"></div>'+
+    '<button class="bigCtl" id="lPause">⏸ 暫停</button>'+
+    '<div class="note">🚗 開車的人：請在出發前按好，路上不要看手機、不要點螢幕。<br>這一頁要保持開著（螢幕會自動保持亮著），切到別的 App 或鎖住螢幕，聲音可能會停。<br>每一輪先一句一句念兩次，第二遍輪流用三種念法：分段念、接起來念、每句念兩次。聽完第一輪，今天的背經就算完成。</div>';
+  paintReps();
+  document.getElementById('lPause').onclick=togglePause;
+  lisCycleStart(lisRun);
+}
+function paintReps(){const b=document.getElementById('lReps');if(!b)return;
+  b.innerHTML=REPS.map(r=>'<button data-n="'+r[0]+'" class="'+(SET.rep===r[0]?'on':'')+'">'+r[1]+'</button>').join('');
+  b.querySelectorAll('button').forEach(x=>x.onclick=()=>{SET.rep=+x.dataset.n;saveSet();paintReps();lisCount()})}
+function lisCount(){const e=document.getElementById('lCnt');if(e)e.textContent='已經聽完 '+lisCycle+' 輪'+(SET.rep?'（選了聽'+(SET.rep===1?'一':'兩')+'次）':'（一直重複，按「停止」結束）')+(lisDone?'｜✅ 今天完成了':'')}
+function lisShow(lb,cl){const a=document.getElementById('lLb'),b=document.getElementById('lCl');if(a)a.textContent=lb;if(b)b.innerHTML=cl}
+function wait(ms,r,fn){setTimeout(()=>{if(r===lisRun)fn()},ms)}
+/* 一輪：① 聽整節 → ② 一句一句跟著念（留時間給你念） → ③ 再聽整節 */
+/* 第一遍：畫面顯示整節經文和出處 */
+const FULL_HTML='<div style="font-size:clamp(1rem,4.6vw,1.45rem);line-height:1.75">'+CL.map(c=>c.w.join('')+c.p).join('<br>')+'</div><div class="vref" style="font-size:1.1rem;margin-top:.5rem">'+REF+'</div>';
+function lisCycleStart(r){
+  if(r!==lisRun)return;lisCount();
+  const fmt=lisCycle%3;playReads(()=>r===lisRun,()=>lisPaused,s=>lisShow('第 '+(lisCycle+1)+' 輪　'+(s[0]===1?FMT_LB[fmt]:READ_LB[0]+'（第 '+((s[6]||0)+1)+' 次）'),s[0]===0?FULL_HTML:s[1]),()=>{if(r===lisRun)lisCycleEnd(r)},lisCycle===0,fmt,2);
+}
+/* 祝福：每天只念一次，重複時不再念 */
+function blessOnce(){const k='blessed-'+REF+'-'+today();try{if(sessionStorage.getItem(k)||localStorage.getItem(k))return false;localStorage.setItem(k,'1')}catch(e){}return true}
+function lisCycleEnd(r){
+  lisCycle++;
+  const fin=()=>{lisCount();
+    if(SET.rep&&lisCycle>=SET.rep){lisShow('✅ 聽完了',VERSE);speak('聽完了。願神的話常在你心裡。');letSleep();document.getElementById('lPause').textContent='▶ 再聽一次';lisPaused=true;lisCycle=0;return}
+    wait(1500,r,()=>lisCycleStart(r))};
+  if(!lisDone){lisDone=true;const first=!doneToday();addPlay('listen');if(first)upload(today(),()=>{});
+    if(first&&blessOnce()){lisShow('✅ 今天的背經完成了',VERSE);speak('太好了，今天的背經完成了。'+BLESS,()=>{if(r===lisRun)fin()})}else fin()}
+  else fin();
+}
+function togglePause(){
+  const b=document.getElementById('lPause');
+  if(lisPaused&&b.textContent.indexOf('再聽')>=0){lisPaused=false;b.textContent='⏸ 暫停';keepAwake();lisRun++;lisCycleStart(lisRun);return}
+  lisPaused=!lisPaused;
+  if(lisPaused){hush();b.textContent='▶ 繼續';b.classList.add('go');lisShow('⏸ 已暫停','')}
+  else{b.textContent='⏸ 暫停';b.classList.remove('go');lisRun++;keepAwake();lisCycleStart(lisRun)}
+}
+function stopListen(){lisRun++;hush();rxStopAll();letSleep();LP.classList.remove('on');refreshMenu()}
+document.getElementById('lHome').onclick=stopListen;
+
+/* ================= 自己錄的聲音（有設定 REC_AUDIO 時，每日背經版改用錄音） ================= */
+let RX=null,rxStop=null,recFail=false;
+function rxEl(){if(!RX){RX=new Audio(REC_AUDIO);RX.preload='auto';
+  RX.addEventListener('error',()=>{if(recFail)return;recFail=true;toast('讀不到錄音檔，改用手機語音念',4500)})}return RX}
+function rxRate(){return [0.8,0.9,1,1.1,1.2][SET.spd]||1}
+function rxStopAll(){if(rxStop)rxStop();else if(RX)try{RX.pause()}catch(e){}}
+function rxPlay(s,e,done){const a=rxEl();rxStopAll();a.playbackRate=rxRate();
+  const tu=()=>{if(e&&a.currentTime>=e){a.pause();cleanup();done&&done()}};
+  const en=()=>{cleanup();done&&done()};
+  function cleanup(){a.removeEventListener('timeupdate',tu);a.removeEventListener('ended',en);rxStop=null}
+  a.addEventListener('timeupdate',tu);a.addEventListener('ended',en);rxStop=()=>{cleanup();try{a.pause()}catch(x){}};
+  const seek=()=>{try{if(Math.abs(a.currentTime-s)>0.3)a.currentTime=s}catch(x){}};
+  if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true});
+  a.play().catch(()=>{toast('請再按一次播放',2500)});
+  try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:REF,artist:'背經錄音'})}catch(x){}}
+function fmtT(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+pad(x%60)}
+/* 今天的背經：用錄音念兩遍 */
+function recDaily(){const r=++run;let i=0;
+  DIN.innerHTML='<div id="rdSteps"></div><div class="say" id="rdLb"></div><div class="lisNow"><div class="lb">🎙️ 聽錄音，跟著念</div><div class="cl kai">'+FULL_HTML+'</div></div><div class="note">不用點，聽著跟著念就好。</div>';
+  (function nx(){if(r!==run)return;if(i>=REC_DAILY.length){finish();return}
+    const k=Math.min(i,STEPS[MODE].length-1);document.getElementById('rdSteps').innerHTML=stepsHTML(k);document.getElementById('rdLb').textContent=STEPS[MODE][k];
+    const sg=REC_DAILY[i++];rxPlay(sg[0],sg[1],()=>{if(r===run)setTimeout(nx,1200)})})();
+}
+/* 只用聽的：播整段錄音，可選聽一次、兩次、一直重複；鎖住螢幕也會繼續播 */
+function recListen(){
+  hush();lisRun++;const r=lisRun;lisPaused=false;lisCycle=0;lisDone=false;if(SET.rep===undefined)SET.rep=0;
+  LP.classList.add('on');paintSpd();keepAwake();
+  LIN.innerHTML='<div class="reps repTop" id="lReps"></div><div class="lisNow"><div class="lb" id="lLb"></div><div class="cl kai" id="lCl"></div></div>'+
+    '<div class="note" id="lTime" style="font-size:1.1rem;font-weight:800"></div><div class="note" id="lCnt" style="font-size:1.05rem;font-weight:800"></div>'+
+    '<button class="bigCtl" id="lPause">⏸ 暫停</button>'+
+    '<div class="note">播放你錄的經文，每一輪播兩遍。<br>播放時可以鎖住螢幕，或切到導航 App，錄音會繼續播。聽完第一輪，今天的背經就算完成。</div>';
+  paintReps();
+  const a=rxEl(),endMark=REC_DAILY.length?REC_DAILY[REC_DAILY.length-1][1]:30;
+  const tick=()=>{if(r!==lisRun){a.removeEventListener('timeupdate',tick);return}
+    const e=document.getElementById('lTime');if(e)e.textContent='🎙️ '+fmtT(a.currentTime)+' / '+fmtT(a.duration);
+    if(!lisDone&&a.currentTime>=endMark){lisDone=true;const first=!doneToday();addPlay('listen');if(first)upload(today(),()=>{});lisCount()}};
+  a.addEventListener('timeupdate',tick);
+  const btn=document.getElementById('lPause');
+  /* 一輪＝把錄音的段落照順序播完（例如同一段播兩遍），段落之間停一下 */
+  const SEGS=REC_DAILY.length?REC_DAILY:[[0,0]];
+  function one(){if(r!==lisRun)return;let k=0;lisCount();
+    (function seg(){if(r!==lisRun)return;
+      if(k>=SEGS.length){afterRound();return}
+      lisShow('第 '+(lisCycle+1)+' 輪　🎙️ 錄音第 '+(k+1)+' 遍',FULL_HTML);const sg=SEGS[k++];
+      rxPlay(sg[0],sg[1],()=>{if(r===lisRun)setTimeout(()=>{if(!lisPaused||k>=SEGS.length)seg()},1500)})})()}
+  function afterRound(){{if(r!==lisRun)return;lisCycle++;lisCount();
+      if(SET.rep&&lisCycle>=SET.rep){lisShow('✅ 聽完了',FULL_HTML);letSleep();btn.textContent='▶ 再聽一次';lisPaused=true;lisCycle=0;return}
+      setTimeout(one,1500)}}
+  btn.onclick=()=>{if(lisPaused&&btn.textContent.indexOf('再聽')>=0){lisPaused=false;btn.textContent='⏸ 暫停';keepAwake();one();return}
+    if(a.paused){a.play().catch(()=>{});btn.textContent='⏸ 暫停';btn.classList.remove('go')}else{a.pause();btn.textContent='▶ 繼續';btn.classList.add('go')}};
+  one();
+}
+
+/* ================= 真人錄音（音檔，不靠手機語音） ================= */
+let RA=null;
+function openRecAudio(loop){
+  hush();unlockAudio();
+  if(!RA){RA=new Audio(REC_AUDIO);RA.preload='auto';
+    RA.addEventListener('ended',()=>{recDone()});
+    RA.addEventListener('timeupdate',()=>{if(RA.duration&&RA.currentTime/RA.duration>0.9)recDone();paintRA()});
+    RA.addEventListener('play',paintRA);RA.addEventListener('pause',paintRA);
+    RA.addEventListener('error',()=>toast('找不到錄音檔：請把 '+REC_AUDIO+' 和遊戲檔放在同一個資料夾',6000))}
+  RA.loop=loop===false?false:(SET.raLoop!==false);
+  try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'神的話　'+REF,artist:'真人錄音'})}catch(e){}
+  const ov=document.createElement('div');ov.className='ov';ov.id='raOv';
+  ov.innerHTML='<div class="md" style="text-align:center"><h3>🎙️ 真人錄音</h3><div class="p2">'+REF+'</div>'+
+    '<button class="bigCtl go" id="raP">▶ 播放</button>'+
+    '<div class="reps" style="margin-top:.8rem"><button id="raL1">播一次</button><button id="raL2">一直重複</button></div>'+
+    '<div class="note">播放時可以鎖住螢幕，或切到導航 App，錄音會繼續播。<br>聽完一次，今天的背經就算完成。</div>'+
+    '<button class="btn ghost wide" id="raX">⏹ 停止並關閉</button></div>';
+  document.body.appendChild(ov);
+  ov.querySelector('#raP').onclick=()=>{if(RA.paused){RA.play().catch(()=>toast('無法播放，請再按一次',3000))}else RA.pause()};
+  ov.querySelector('#raL1').onclick=()=>{RA.loop=false;SET.raLoop=false;saveSet();paintRA()};
+  ov.querySelector('#raL2').onclick=()=>{RA.loop=true;SET.raLoop=true;saveSet();paintRA()};
+  ov.querySelector('#raX').onclick=()=>{RA.pause();RA.currentTime=0;ov.remove();refreshMenu()};
+  paintRA();RA.currentTime=0;RA.play().catch(()=>{});
+}
+function paintRA(){const p=document.getElementById('raP');if(!p||!RA)return;p.textContent=RA.paused?'▶ 播放':'⏸ 暫停';
+  document.getElementById('raL1').className=RA.loop?'':'on';document.getElementById('raL2').className=RA.loop?'on':''}
+let raCounted=false;
+function recDone(){if(raCounted)return;raCounted=true;const first=!doneToday();addPlay('listen');if(first){upload(today(),()=>{});toast('✅ 今天的背經完成了',3500)}}
+
+
+/* ================= 我的背經紀錄 ================= */
+let calY,calM;
+function openRec(){hush();const d=new Date();calY=d.getFullYear();calM=d.getMonth();document.getElementById('rec').classList.add('on');paintRec()}
+function paintRec(){
+  const s=allDates(),days=Object.keys(s).length,plays=Object.values(s).reduce((a,b)=>a+b,0);
+  let cal='<div class="calHead"><button id="cp">◀</button><b>'+calY+' 年 '+(calM+1)+' 月</b><button id="cn">▶</button></div><div class="cal">'+[...WK].map(w=>'<div class="w">'+w+'</div>').join('');
+  const first=new Date(calY,calM,1).getDay(),dim=new Date(calY,calM+1,0).getDate(),t=today();
+  for(let k=0;k<first;k++)cal+='<div></div>';
+  for(let d=1;d<=dim;d++){const key=calY+'-'+pad(calM+1)+'-'+pad(d);cal+='<div class="d'+(s[key]?' on':'')+(key===t?' td':'')+'">'+d+'</div>'}
+  cal+='</div>';
+  const vs=Object.keys(LOG.v).map(r=>{const ds=Object.keys(LOG.v[r].days).sort();return {r:r,n:ds.length,last:ds[ds.length-1],url:LOG.v[r].url||''}}).filter(x=>x.n).sort((a,b)=>a.last<b.last?1:-1);
+  document.getElementById('rIn').innerHTML=
+    '<div class="priv">🔒 這是你自己的背經紀錄，只存在這台裝置裡，不會傳給小組，也不會傳給任何人。</div>'+
+    '<div class="recGrid"><div>'+
+    '<div class="stats"><div><b>'+days+'</b><span>背經天數</span></div><div><b>'+streak()+'</b><span>連續天數</span></div><div><b>'+plays+'</b><span>總共練習</span></div></div>'+
+    '<div class="panel"><h3>📖 我背過的經文</h3><div class="note" style="text-align:left;margin:0 0 .3rem">覺得忘記了？按「再背一次」，會用兩種念法再念兩遍，不用點。</div><div class="vl2">'+(vs.length?vs.map((x,i)=>{const gap=Math.round((new Date(today())-new Date(x.last))/864e5);
+      return '<div class="vi"><div class="vt"><b>'+x.r+'</b><span>'+x.n+' 天｜最近 '+md(x.last)+(gap>=7?'　<em>⏰ '+gap+' 天沒背了</em>':'')+'</span></div>'+
+        ((x.r===REF||x.url)?'<div class="vb"><button class="btn" data-i="'+i+'" data-m="review">✏️ 再背一次</button><button class="btn ghost" data-i="'+i+'" data-m="listen">🎧 用聽的</button></div>':'<div class="note" style="text-align:left;margin:.2rem 0 0">請從這一節的遊戲連結打開</div>')+'</div>'}).join(''):'<div>還沒有紀錄，今天開始吧！</div>')+'</div></div>'+
+    '</div><div>'+
+    '<div class="panel"><h3>📅 背經月曆（金色＝有背經）</h3>'+cal+'</div>'+
+    '</div></div>'+
+    '<div class="note">換手機、清除瀏覽器資料，或在 LINE 裡面開啟，就看不到這份紀錄。<br>同一個網站上的其他經文遊戲，也會記在這裡。</div>'+
+    '<div class="panel"><h3>💾 備份紀錄</h3><div class="note" style="text-align:left;margin-top:0">把紀錄變成一段文字存起來。換手機、紀錄不見時，貼回來就能還原。'+(IS_IOS?'<br>iPhone／iPad：連續 7 天沒打開，Safari 可能會清掉紀錄。建議「分享 → 加入主畫面」，並偶爾備份。':'')+'</div>'+
+    '<button class="btn wide" id="bkCopy">📋 複製備份文字</button>'+
+    '<button class="btn green wide" id="bkLine">💬 用 LINE 傳給自己存著</button>'+
+    '<button class="btn ghost wide" id="bkOpen">📥 還原紀錄</button>'+
+    '<div id="bkRes" style="display:none"><div class="nameBox"><label>把備份文字整段貼在這裡</label><textarea id="bkTxt" style="width:100%;min-height:6rem;font-size:1.05rem;padding:.5rem;border:3px solid #9fb2c9;border-radius:.8rem;user-select:text;-webkit-user-select:text"></textarea><button class="btn wide" id="bkDo">✅ 還原</button></div></div></div>'+
+    '<details class="setBox"><summary>⚙️ 小組打卡設定（打錯名字時，在這裡修改）</summary>'+
+    '<div class="nameBox"><label>打卡用的名字</label><input id="rnm" maxlength="12" placeholder="例如：王小明" value="'+(LOG.name||'').replace(/"/g,'&quot;')+'"></div>'+
+    '<div class="nameBox"><label>我的小組（點組長的連結會自動填好）</label><input id="rgp" maxlength="30" placeholder="例如：恩典小組" value="'+(LOG.group||'').replace(/"/g,'&quot;')+'"></div>'+
+    '<div class="note">只有按「回報小組」或完成背經時，才會用到這裡的名字和小組。</div></details>';
+  document.querySelectorAll('.vl2 button[data-m]').forEach(b=>b.onclick=()=>{const x=vs[+b.dataset.i],m=b.dataset.m;saveRecSet();
+    if(x.r===REF){document.getElementById('rec').classList.remove('on');if(m==='listen')startListen();else startDaily('review');return}
+    location.href=x.url+(x.url.indexOf('?')>=0?'&':'?')+'go='+m});
+  document.getElementById('cp').onclick=()=>{saveRecSet();calM--;if(calM<0){calM=11;calY--}paintRec()};
+  document.getElementById('cn').onclick=()=>{saveRecSet();calM++;if(calM>11){calM=0;calY++}paintRec()};
+  const ip=document.getElementById('rnm'),gp=document.getElementById('rgp');ip.onchange=ip.onblur=gp.onchange=gp.onblur=saveRecSet;
+  document.getElementById('bkCopy').onclick=()=>{const ok=copyText(backupText());toast(ok?'已複製！請貼到備忘錄或 LINE 存起來':'複製失敗，請改用「用 LINE 傳給自己」',4500)};
+  document.getElementById('bkLine').onclick=()=>{toast('LINE 打開後，請選「自己」或 Keep 筆記',5000);setTimeout(()=>sendLine(backupText()),300)};
+  document.getElementById('bkOpen').onclick=()=>{const r=document.getElementById('bkRes');r.style.display=r.style.display==='none'?'block':'none'};
+  document.getElementById('bkDo').onclick=()=>{const n=restore(document.getElementById('bkTxt').value);if(n<0){toast('這段文字不是背經備份，請整段貼上',4500);return}toast('還原好了！共 '+n+' 天的紀錄',4500);paintRec()};
+}
+/* ===== 備份與還原（只存在自己手上，不會上傳） ===== */
+function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64d(s){return decodeURIComponent(escape(atob(s)))}
+function backupText(){const d=new Date();
+  return '【背經紀錄備份】'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'\n背經 '+Object.keys(allDates()).length+' 天。換手機或紀錄不見時，到「我的背經紀錄 → 還原紀錄」，把這整段貼上。\nBMB1:'+b64e(JSON.stringify({name:LOG.name||'',group:LOG.group||'',v:LOG.v}))}
+function restore(txt){
+  try{const m=String(txt).replace(/\s+/g,'').match(/BMB1:([A-Za-z0-9+\/=]+)/);if(!m)return -1;
+    const o=JSON.parse(b64d(m[1]));if(!o||!o.v)return -1;
+    Object.keys(o.v).forEach(r=>{const a=o.v[r]||{},b=LOG.v[r]=LOG.v[r]||{days:{}};
+      ['days','g','l'].forEach(k=>{if(!a[k])return;b[k]=b[k]||{};Object.keys(a[k]).forEach(d=>{b[k][d]=Math.max(b[k][d]||0,a[k][d]||0)})})});
+    if(!LOG.name&&o.name)LOG.name=o.name;if(!LOG.group&&o.group)LOG.group=o.group;saveLog();return Object.keys(allDates()).length}catch(e){return -1}}
+function saveRecSet(){const ip=document.getElementById('rnm'),gp=document.getElementById('rgp');if(!ip)return;LOG.name=ip.value.trim();LOG.group=gp.value.trim();saveLog()}
+document.getElementById('btnRec').onclick=openRec;
+document.getElementById('rHome').onclick=()=>{saveRecSet();catchUp();document.getElementById('rec').classList.remove('on');refreshMenu()};
+
+/* ================= 聲音測試（含三星手機說明） ================= */
+function soundHelp(auto){
+  const ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML='<div class="md"><h3>🔊 聲音測試</h3>'+(auto?'<b>這支手機好像沒有中文語音，所以可能沒有聲音。</b><br>':'')+
+    '先按「播放測試」，聽聽看有沒有聲音。<div class="row"><button class="btn" id="tPlay">▶ 播放測試</button></div>'+
+    '<div class="note" id="diag" style="text-align:left;font-size:.85rem;background:#f3f5f8;border-radius:.6rem;padding:.5rem"></div>'+
+        '<h3 style="margin-top:1rem">沒有聲音，或念得怪怪的？</h3><ol>'+
+    '<li>不要在 LINE 裡面開。請點右上角「⋮」→「用預設瀏覽器開啟」，或用 Chrome 開啟。</li>'+
+    '<li>把手機音量調大，並關掉靜音／震動。</li>'+
+    (IS_SAMSUNG||!IS_IOS?'<li><b>三星手機：</b>打開「設定」→「一般管理」→「語言與輸入」（或直接搜尋「文字轉換語音」）→「偏好的引擎」選 <b>Google 語音服務</b>。</li><li>在 Google 語音服務的設定裡，點「安裝語音資料」，下載 <b>中文（台灣）</b>。</li><li>如果念得太快，請在遊戲上方按「🐢 慢一點」。</li>':'<li>iPhone：打開「設定」→「輔助使用」→「朗讀內容」→「聲音」，確認有「中文（台灣）」。</li>')+
+    '</ol><div class="row"><button class="btn ghost" id="tX">關閉</button></div></div>';
+  document.body.appendChild(ov);
+  ov.querySelector('#tPlay').onclick=()=>{if(REC_AUDIO&&!recFail){hush();rxPlay(REC_DAILY[0][0],REC_DAILY[0][1],()=>{});return}unlockAudio();hush();speak('聲音正常，可以開始背經了。',()=>{const d=document.getElementById('diag');if(d)d.innerHTML+='<br>✅ 語音念完了'})};
+  /* 診斷資訊：沒有聲音時，請截圖這一段 */
+  const paintDiag=()=>{const d=document.getElementById('diag');if(!d)return;let vs=[];try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+    const zh=vs.filter(v=>/^(zh|cmn)/i.test(v.lang)),v=zhVoice();
+    const br=IS_LINE?'LINE 內建瀏覽器':/SamsungBrowser/i.test(UA)?'三星網路瀏覽器':/Chrome/i.test(UA)?'Chrome':/Safari/i.test(UA)?'Safari':'其他';
+    d.innerHTML='診斷資訊（沒有聲音時請截圖給組長）<br>瀏覽器：'+br+(IS_SAMSUNG?'（三星手機）':'')+'<br>語音功能：'+('speechSynthesis' in window?'有':'沒有')+'　全部語音：'+vs.length+' 個　中文語音：'+zh.length+' 個<br>使用的語音：'+(v?v.name+'（'+v.lang+'）':'沒有找到中文語音')};
+  paintDiag();setTimeout(paintDiag,1200);
+  ov.querySelector('#tX').onclick=()=>{hush();ov.remove()};
+}
+document.getElementById('btnSnd').onclick=()=>soundHelp(false);
+/* 三星／安卓：沒有中文語音時，主動提醒一次 */
+setTimeout(()=>{try{if(!window.speechSynthesis)return;const vs=speechSynthesis.getVoices()||[];
+  if(vs.length&&!vs.some(v=>/^(zh|cmn)/i.test(v.lang))&&!sessionStorage.getItem('sndWarn')){sessionStorage.setItem('sndWarn','1');soundHelp(true)}}catch(e){}},2500);
+
+/* ================= 原有三個版本（介面不變，套用語速） ================= */
+const stageEl=document.getElementById('stage'),fr=document.getElementById('fr'),barTitle=document.getElementById('barTitle'),toHub=document.getElementById('toHub');
+toHub.onclick=()=>{try{fr.contentWindow.postMessage({c517:'toHub'},'*')}catch(e){}};
+function openGame(html,title,welcome,isPlay){
+  unlockAudio();hush();toHub.hidden=!isPlay;paintSpd();
+  if(welcome){try{const w=new SpeechSynthesisUtterance(welcome);w.lang='zh-TW';const v=zhVoice();if(v)w.voice=v;w.rate=rateNow();w.onend=w.onerror=()=>{window.__pw=false};window.__pw=true;speechSynthesis.speak(w)}catch(e){}}
+  barTitle.textContent=title;stageEl.classList.add('on');
+  fr.onload=()=>{try{const ss=fr.contentWindow.speechSynthesis;if(ss&&!ss.__oneVoice){const sp=ss.speak.bind(ss),cc=ss.cancel.bind(ss);
+    const adj=u=>{try{u.rate=Math.max(.4,Math.min(1.6,(u.rate||1)*rateNow()/0.85));if(/^zh/i.test(u.lang||'zh')&&!u.voice){const v=zhVoice();if(v)u.voice=v}}catch(e){}return u};
+    ss.speak=u=>{adj(u);if(window.__pw){window.__pw=false;try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>sp(u),IS_SAMSUNG?250:150);return}return sp(u)};
+    ss.cancel=()=>{if(window.__pw){window.__pw=false;try{speechSynthesis.cancel()}catch(e){}}return cc()};ss.__oneVoice=true}}catch(e){}};
+  html=String(html).replace(/<head[^>]*>/i,m=>m+'<script>try{parent.gvHook(window)}catch(e){}<\/script>');
+  fr.setAttribute('srcdoc',html);
+}
+function toMenu(){toHub.hidden=true;try{fr.contentWindow.speechSynthesis.cancel()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
+  stageEl.classList.remove('on');fr.removeAttribute('srcdoc');fr.setAttribute('src','about:blank');refreshMenu()}
+document.getElementById('btnA').onclick=()=>openGame(A_HTML,'顯明大愛(活潑版)','顯明大愛，活潑版。',false);
+document.getElementById('btnB').onclick=()=>openGame(B_HTML,'顯明大愛(靜態版)','顯明大愛，靜態版。',false);
+document.getElementById('back').onclick=toMenu;
+paintSpd();refreshMenu();catchUp();
+if(LOG.v[REF]&&LOG.v[REF].url!==myURL()){LOG.v[REF].url=myURL();saveLog()}
+/* 從「我背過的經文」跳過來：點一下就開始（手機要點一下才會有聲音） */
+(function(){let go='';try{go=new URLSearchParams(location.search).get('go')||''}catch(e){}
+  if(go!=='review'&&go!=='listen')return;
+  DH.classList.add('on');
+  const ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML='<div class="md" style="text-align:center"><h3>'+(go==='listen'?'🎧 用聽的複習':'✏️ 再背一次')+'</h3><div class="p2">'+REF+'</div><button class="btn gold wide" id="goNow" style="font-size:1.4rem">▶ 點一下開始</button><button class="btn ghost wide" id="goX">回首頁</button></div>';
+  document.body.appendChild(ov);
+  ov.querySelector('#goNow').onclick=()=>{ov.remove();if(go==='listen')startListen();else startDaily('review')};
+  ov.querySelector('#goX').onclick=()=>ov.remove();})();
 </script>
 </body></html>
