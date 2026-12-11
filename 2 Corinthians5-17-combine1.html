@@ -393,10 +393,40 @@ function runQ(){
     }catch(e){setTimeout(done,500)}};
   const w=(IS_SAMSUNG?250:90)-(Date.now()-lastCancel);if(w>0)setTimeout(go,w);else go();
 }
+
+/* ================= Google WaveNet 女聲（錄好的 mp3；沒有錄到的句子才用手機語音） ================= */
+const GV={dir:'../audio-chinese/audio/bible-2cor5-17/',man:null,bad:{},el:null,cur:null,tm:0,
+ key(s){let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)},
+ load(){if(GV.man)return;GV.man={};try{fetch(GV.dir+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>GV.man[k]=1)}).catch(()=>{})}catch(e){}},
+ find(u){try{if(!u||u.volume===0||/^en/i.test(u.lang||''))return null;const t=String(u.text||'').trim();if(!t)return null;const k=GV.key(t);return GV.man&&GV.man[k]&&!GV.bad[k]?k:null}catch(e){return null}},
+ unlock(){try{if(!GV.el){GV.el=new Audio();GV.el.preload='auto'}const a=GV.el;if(GV.cur)return;a.muted=true;a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false});else a.muted=false}catch(e){}},
+ stop(){clearTimeout(GV.tm);const a=GV.el;GV.cur=null;if(a){try{a.onended=a.onerror=a.onplaying=null;a.pause()}catch(e){}}},
+ fire(u,type){try{u.dispatchEvent(new Event(type))}catch(e){try{const f=u['on'+type];f&&f.call(u,{})}catch(e2){}}},
+ play(k,u,fallback){GV.stop();if(!GV.el)GV.el=new Audio();const a=GV.el;GV.cur=u;a.muted=false;let ok=false;
+  try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+  const bad=()=>{if(GV.cur!==u)return;GV.bad[k]=1;GV.stop();fallback(u)};
+  a.onplaying=()=>{if(GV.cur!==u)return;if(!ok){ok=true;clearTimeout(GV.tm);GV.fire(u,'start')}};
+  a.onended=()=>{if(GV.cur!==u)return;GV.cur=null;GV.fire(u,'end')};
+  a.onerror=bad;
+  const r=Math.max(.6,Math.min(1.5,(u.rate||RATES[2])/RATES[2]));
+  a.src=GV.dir+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
+  GV.tm=setTimeout(()=>{if(!ok)bad()},8000);
+  try{const p=a.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}}};
+/* 把一個視窗（首頁或遊戲畫面）的語音接到 GV：有錄好的句子就播 mp3 */
+function gvHook(w){try{const ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=true;
+  const sp=ss.speak.bind(ss),cc=ss.cancel.bind(ss),pr=Object.getPrototypeOf(ss);
+  const og=n=>{try{const d=Object.getOwnPropertyDescriptor(pr,n);return d&&d.get?d.get.call(ss):false}catch(e){return false}};
+  ss.speak=function(u){const k=GV.find(u);if(!k)return sp(u);GV.play(k,u,x=>{try{sp(x)}catch(e){GV.fire(x,'end')}})};
+  ss.cancel=function(){GV.stop();return cc()};
+  try{Object.defineProperty(ss,'speaking',{configurable:true,get(){return !!GV.cur||og('speaking')}})}catch(e){}
+  try{Object.defineProperty(ss,'pending',{configurable:true,get(){return og('pending')}})}catch(e){}
+}catch(e){}}
+GV.load();gvHook(window);
 /* 只有真的在念的時候才取消：安卓、三星在「剛取消」之後馬上念會沒有聲音，而且第一句一定要在按下按鈕的當下念出來 */
 function hush(){if(typeof rxStopAll==='function')rxStopAll();qid++;Q=[];busy=false;try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending)){ss.cancel();lastCancel=Date.now()}}catch(e){}}
 let AC=null;
 function unlockAudio(){
+  GV.unlock();
   try{const X=window.AudioContext||window.webkitAudioContext;if(X){if(!AC)AC=new X();if(AC.state==='suspended')AC.resume();const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}}catch(e){}
   /* 空白的無聲語音只給 iPhone／iPad 用；三星等安卓手機的語音引擎遇到它可能會卡住，後面就都沒有聲音 */
   try{if(IS_IOS&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.lang='zh-TW';u.volume=0;speechSynthesis.speak(u)}}catch(e){}
@@ -841,6 +871,7 @@ function openGame(html,title,welcome,isPlay){
     const adj=u=>{try{u.rate=Math.max(.4,Math.min(1.6,(u.rate||1)*rateNow()/0.85));if(/^zh/i.test(u.lang||'zh')&&!u.voice){const v=zhVoice();if(v)u.voice=v}}catch(e){}return u};
     ss.speak=u=>{adj(u);if(window.__pw){window.__pw=false;try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>sp(u),IS_SAMSUNG?250:150);return}return sp(u)};
     ss.cancel=()=>{if(window.__pw){window.__pw=false;try{speechSynthesis.cancel()}catch(e){}}return cc()};ss.__oneVoice=true}}catch(e){}};
+  html=String(html).replace(/<head[^>]*>/i,m=>m+'<script>try{parent.gvHook(window)}catch(e){}<\/script>');
   fr.setAttribute('srcdoc',html);
 }
 function toMenu(){toHub.hidden=true;try{fr.contentWindow.speechSynthesis.cancel()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
