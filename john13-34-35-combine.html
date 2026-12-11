@@ -175,11 +175,15 @@ button{cursor:pointer}
   .card{padding:.5rem .8rem}
   .card .em{font-size:1.7rem}
 }
-.guide{width:100%;max-width:30rem;box-sizing:border-box;background:#fff;border:3px solid var(--line);border-radius:1.1rem;padding:.75rem 1rem;margin-top:.8rem;text-align:left}
-.guide .gt{font-size:1.15rem;font-weight:900;color:var(--blue2);margin-bottom:.3rem}
-.guide ol{margin:0;padding-left:1.5rem}
-.guide li{font-size:1.05rem;line-height:1.6;color:var(--ink)}
+.guide{width:100%;max-width:30rem;box-sizing:border-box;background:#fff;border:3px solid var(--line);border-radius:1.1rem;padding:.55rem .9rem;margin-top:.7rem;text-align:left}
+.guide summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;font-size:1.1rem;font-weight:900;color:var(--blue2)}
+.guide summary::-webkit-details-marker{display:none}
+.guide .gtip{margin-left:auto;font-size:.85rem;font-weight:800;color:var(--soft);border:2px solid var(--line);border-radius:.7rem;padding:.05rem .5rem;white-space:nowrap}
+.guide ol{margin:.3rem 0 .1rem;padding-left:1.4rem}
+.guide li{font-size:1rem;line-height:1.5;color:var(--ink)}
 .guide b{color:var(--gold2)}
+@media (min-width:820px){#menu .wrap{max-width:60rem}.guide{max-width:57.5rem}.guide ol{display:grid;grid-template-columns:1fr 1fr;column-gap:2.2rem}}
+@media (max-height:720px){#menu .ttl{font-size:1.6rem}#menu .ref{font-size:1rem}#menu .note{margin-top:.2rem}.guide{margin-top:.45rem;padding:.4rem .8rem}.guide li{font-size:.95rem;line-height:1.4}.mainCards{margin-top:.6rem}.mainCards .card{padding:.6rem .9rem}.mainCards .card .em{font-size:1.6rem}}
 </style></head><body>
 
 <!-- ===== 首頁 ===== -->
@@ -187,12 +191,13 @@ button{cursor:pointer}
   <div class="ttl kai">彼此相愛</div>
   <div class="ref">約翰福音 13:34-35</div>
   <div class="note" style="margin-top:.2rem">請點選一個版本開始（點一下會開啟聲音）</div>
-  <div class="guide"><div class="gt">📌 如何使用？</div><ol>
+  <details class="guide" id="guideBox" open><summary>📌 如何使用？<span class="gtip">點這裡收起</span></summary><ol>
     <li>如果<b>聽不到聲音</b>，請關掉靜音，再把音量調大一點。</li>
     <li>每天背經：點<b>「每日背經版」</b>，按「開始今天的背經」，聽著跟著念就好。</li>
     <li>想玩拼字遊戲：點<b>「活潑版」</b>或<b>「靜態版」</b>。</li>
     <li>念太快，按<b>「🐢 慢一點」</b>；背好了，按<b>「傳到 LINE」</b>打卡。</li>
-  </ol></div>
+  </ol></details>
+  <script>try{(function(){var g=document.getElementById('guideBox'),t=g.querySelector('.gtip');if(localStorage.getItem('bibleGuideSeen'))g.open=false;localStorage.setItem('bibleGuideSeen','1');var p=function(){t.textContent=g.open?'點這裡收起':'點這裡打開'};p();g.addEventListener('toggle',p)})()}catch(e){}</script>
   <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="cards mainCards">
     <button class="card d" id="btnD"><div class="em">📅</div><div class="t">彼此相愛(每日背經版)</div><div class="d">每天念兩遍、只用聽的、打卡和背經紀錄，都在這裡。<span id="dBadge"></span></div></button>
