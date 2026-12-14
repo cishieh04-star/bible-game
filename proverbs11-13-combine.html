@@ -63,6 +63,7 @@ button{cursor:pointer}
 
 /* 經文背景 */
 .card.bg{background:linear-gradient(160deg,#3f6b5a,#2c4f44)}
+.bgTop{margin-top:.8rem}
 .bgSec{background:#fff;border:3px solid var(--line);border-radius:1.2rem;padding:1rem;margin-top:1rem}
 .bgSec h3{margin:0 0 .5rem;font-size:1.45rem;color:var(--blue2)}
 .bgSec p{margin:0;font-size:1.32rem;line-height:1.9;user-select:text;-webkit-user-select:text}
@@ -223,6 +224,7 @@ button{cursor:pointer}
   <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="hubGrid"><div class="colL">
   <div id="todayBox"></div>
+  <button class="card bg bgTop" id="btnBg"><div class="em">📖</div><div class="t">經文背景（解經學者怎麼說）</div><div class="d">看上下文和原文，明白這節經文完整的意思。可以念給你聽。</div></button>
   <a class="card y ytTop" href="https://www.youtube.com/shorts/sP_6T6p3Cg4" target="_blank" rel="noopener">
       <div class="em">🎥</div><div class="t">看複習短影音（YouTube）</div><div class="d">看一段短影音，複習這節經文。</div></a>
   <div class="panel">
@@ -237,7 +239,6 @@ button{cursor:pointer}
 
   <div class="more">更多玩法</div>
   <div class="cards">
-    <button class="card bg" id="btnBg"><div class="em">📖</div><div class="t">經文背景（解經學者怎麼說）</div><div class="d">看上下文和原文，明白這節經文完整的意思。可以念給你聽。</div></button>
   </div>
   <button class="btn ghost wide" id="btnSnd">🔊 聲音測試／沒有聲音怎麼辦</button>
   </div></div>
