@@ -61,6 +61,15 @@ button{cursor:pointer}
 #dBadge{display:block;margin-top:.3rem;font-weight:900;color:#ffe6a3}
 .card.r{background:linear-gradient(160deg,#6b5a2a,#8a6d2e)}
 
+/* 經文背景 */
+.card.bg{background:linear-gradient(160deg,#3f6b5a,#2c4f44)}
+.bgSec{background:#fff;border:3px solid var(--line);border-radius:1.2rem;padding:1rem;margin-top:1rem}
+.bgSec h3{margin:0 0 .5rem;font-size:1.45rem;color:var(--blue2)}
+.bgSec p{margin:0;font-size:1.32rem;line-height:1.9;user-select:text;-webkit-user-select:text}
+.bgSec.v p{font-size:1.55rem;font-weight:900;color:var(--blue2);text-align:center}
+.bgPic{text-align:center;font-size:2.7rem;line-height:1.2;margin-bottom:.4rem}
+.bgPic small{display:block;font-size:1rem;font-weight:800;color:var(--soft)}
+.bgRefs{text-align:left;font-size:1rem;margin-top:1.2rem}
 /* 全螢幕頁 */
 .page{position:fixed;inset:0;display:none;flex-direction:column;background:var(--cream);z-index:15}
 .page.on{display:flex}
@@ -228,10 +237,27 @@ button{cursor:pointer}
 
   <div class="more">更多玩法</div>
   <div class="cards">
+    <button class="card bg" id="btnBg"><div class="em">📖</div><div class="t">經文背景（解經學者怎麼說）</div><div class="d">看上下文和原文，明白這節經文完整的意思。可以念給你聽。</div></button>
   </div>
   <button class="btn ghost wide" id="btnSnd">🔊 聲音測試／沒有聲音怎麼辦</button>
   </div></div>
 </div></div>
+</div>
+
+<!-- ===== 經文背景 ===== -->
+<div id="bgP" class="page">
+  <div class="topbar"><div class="tb1"><button class="barBtn" id="bgBack">⬅ 回每日背經</button><div class="sp">📖 經文背景</div></div><div class="spd" data-spd></div></div>
+  <div class="scr" style="padding-top:.8rem"><div class="wrap">
+  <div class="ref">箴言 11:13　解經學者怎麼說</div>
+  <button class="btn gold wide" id="bgPlay">▶ 開始朗讀</button>
+  <div class="note">按上面的按鈕會從頭念給你聽，可以隨時暫停。</div>
+<div class="bgSec v"><div class="bgPic">📜<small>經文</small></div><p class="kai">「往來傳舌的，洩漏密事；<br>心中誠實的，遮隱事情。」</p></div>
+<div class="bgSec"><div class="bgPic">🗣️💬<small>傳來傳去的話</small></div><h3>一、往來傳舌的人</h3><p>「往來傳舌」，是指走來走去、把別人的事傳來傳去的人。<br>利未記 19:16 說：「不可在民中往來搬弄是非。」這兩節經文在原文裡用的是同一個字。<br>這種人聽到別人的秘密，就會說出去，所以不能信任他。</p></div>
+<div class="bgSec"><div class="bgPic">🤝🔒<small>守住別人的託付</small></div><h3>二、心中誠實的人</h3><p>「心中誠實」，在原文是「靈裡忠信」，意思是靠得住、可以託付的人。<br>別人把心裡的話告訴他，他會好好守住，不拿出去當話題。</p></div>
+<div class="bgSec"><div class="bgPic">⚖️🆘<small>正道與求助</small></div><h3>三、遮隱事情，不是掩蓋罪惡</h3><p>解經學者提醒我們，守住秘密，要在合乎正道的範圍裡。<br>箴言 28:13 說：「遮掩自己罪過的，必不亨通。」<br>如果有人受到傷害，或是有危險，說出來、找人幫忙，並沒有違背這節經文。</p></div>
+<div class="bgSec"><div class="bgPic">🏙️❤️<small>一座城與弟兄姊妹</small></div><h3>四、前後的經文</h3><p>箴言 11:11–13，都在講說話。<br>一張嘴，可以祝福一座城，也可以毀掉一座城。<br>謹守口舌，就是保護弟兄姊妹之間的信任。</p></div>
+  <div class="note bgRefs">參考注釋：馬太亨利（Matthew Henry）、吉爾（John Gill）、劍橋聖經注釋（Cambridge Bible）、講道壇注釋（Pulpit Commentary）。</div>
+  </div></div>
 </div>
 
 <!-- ===== 每日一分鐘 ===== -->
@@ -399,10 +425,12 @@ function runQ(){
 }
 
 /* ================= Google WaveNet 女聲（錄好的 mp3；沒有錄到的句子才用手機語音） ================= */
-const GV={cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audio/bible-proverbs11-13/',man:null,bad:{},el:null,cur:null,tm:0,
+function BGON(){const e=document.getElementById('bgP');return !!(e&&e.classList.contains('on'))}
+const GV={bdir:'../audio-chinese/audio/bible-proverbs11-13-bg/',bman:{},cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audio/bible-proverbs11-13/',man:null,bad:{},el:null,cur:null,tm:0,
  key(s){let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)},
- load(){if(GV.man)return;GV.man={};[GV.cdir,GV.dir].forEach(d=>{try{fetch(d+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>{if(d===GV.dir||!GV.man[k])GV.man[k]=d})}).catch(()=>{})}catch(e){}})},
- find(u){try{if(!u||u.volume===0||/^en/i.test(u.lang||''))return null;const t=String(u.text||'').trim();if(!t)return null;const k=GV.key(t);return GV.man&&GV.man[k]&&!GV.bad[k]?k:null}catch(e){return null}},
+ load(){if(GV.man)return;GV.man={};try{fetch(GV.bdir+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>GV.bman[k]=1)}).catch(()=>{})}catch(e){}
+ [GV.cdir,GV.dir].forEach(d=>{try{fetch(d+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>{if(d===GV.dir||!GV.man[k])GV.man[k]=d})}).catch(()=>{})}catch(e){}})},
+ find(u){try{if(!u||u.volume===0||/^en/i.test(u.lang||''))return null;const t=String(u.text||'').trim();if(!t)return null;const k=GV.key(t);if(BGON()&&GV.bman[k]&&!GV.bad[k])return k;return GV.man&&GV.man[k]&&!GV.bad[k]?k:null}catch(e){return null}},
  unlock(){try{if(!GV.el){GV.el=new Audio();GV.el.preload='auto'}const a=GV.el;if(GV.cur)return;a.muted=true;a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false});else a.muted=false}catch(e){}},
  stop(){clearTimeout(GV.tm);const a=GV.el;GV.cur=null;if(a){try{a.onended=a.onerror=a.onplaying=null;a.pause()}catch(e){}}},
  fire(u,type){try{u.dispatchEvent(new Event(type))}catch(e){try{const f=u['on'+type];f&&f.call(u,{})}catch(e2){}}},
@@ -413,7 +441,7 @@ const GV={cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audi
   a.onended=()=>{if(GV.cur!==u)return;GV.cur=null;GV.fire(u,'end')};
   a.onerror=bad;
   const r=Math.max(.6,Math.min(1.5,(u.rate||RATES[2])/RATES[2]));
-  a.src=GV.man[k]+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
+  a.src=((BGON()&&GV.bman[k])?GV.bdir:GV.man[k])+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
   GV.tm=setTimeout(()=>{if(!ok)bad()},8000);
   try{const p=a.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}}};
 /* 把一個視窗（首頁或遊戲畫面）的語音接到 GV：有錄好的句子就播 mp3 */
@@ -444,7 +472,7 @@ function sBad(){tone(260,.25,.09)}
 function paintSpd(){document.querySelectorAll('[data-spd]').forEach(b=>{
   b.innerHTML='<button data-d="-1">🐢 慢一點</button><span>語速：'+SPDLB[SET.spd]+'</span><button data-d="1">快一點 🐇</button>';
   b.querySelectorAll('button').forEach(x=>x.onclick=()=>{SET.spd=Math.max(0,Math.min(4,SET.spd+(+x.dataset.d)));saveSet();paintSpd();if(RX)RX.playbackRate=rxRate();if(RX&&!RX.paused)return;
-    if(document.getElementById('stage').classList.contains('on')||document.getElementById('lisP').classList.contains('on'))return;hush();speak('現在的語速是'+SPDLB[SET.spd])})})}
+    if(document.getElementById('stage').classList.contains('on')||document.getElementById('lisP').classList.contains('on')||BGON())return;hush();speak('現在的語速是'+SPDLB[SET.spd])})})}
 
 /* ================= 首頁 ================= */
 function refreshMenu(){
@@ -472,6 +500,17 @@ const DH=document.getElementById('dayHub');
 function openDayHub(){unlockAudio();DH.classList.add('on');refreshMenu()}
 document.getElementById('btnD').onclick=openDayHub;
 document.getElementById('hHome').onclick=()=>{hush();DH.classList.remove('on');refreshMenu()};
+
+/* ================= 經文背景（只念內容，不反白） ================= */
+const BGT=["經文背景，箴言十一章十三節。往來傳舌的，洩漏密事；心中誠實的，遮隱事情。", "第一點，往來傳舌的人。往來傳舌，是指走來走去、把別人的事傳來傳去的人。利未記十九章十六節說：不可在民中往來搬弄是非。這兩節經文在原文裡用的是同一個字。這種人聽到別人的秘密，就會說出去，所以不能信任他。", "第二點，心中誠實的人。心中誠實，在原文是靈裡忠信，意思是靠得住、可以託付的人。別人把心裡的話告訴他，他會好好守住，不拿出去當話題。", "第三點，遮隱事情，不是掩蓋罪惡。解經學者提醒我們，守住秘密，要在合乎正道的範圍裡。箴言二十八章十三節說：遮掩自己罪過的，必不亨通。如果有人受到傷害，或是有危險，說出來、找人幫忙，並沒有違背這節經文。", "第四點，前後的經文。箴言十一章十一節到十三節，都在講說話。一張嘴，可以祝福一座城，也可以毀掉一座城。謹守口舌，就是保護弟兄姊妹之間的信任。"];
+const BGP=document.getElementById('bgP'),bgBtn=document.getElementById('bgPlay');
+let bgRun=0,bgI=0,bgOn=false;
+function bgNext(r){if(r!==bgRun)return;if(bgI>=BGT.length){bgOn=false;bgI=0;bgBtn.textContent='▶ 再聽一次';return}
+  speak(BGT[bgI],()=>{if(r!==bgRun)return;bgI++;setTimeout(()=>bgNext(r),800)})}
+bgBtn.onclick=()=>{if(bgOn){hush();bgRun++;bgOn=false;bgBtn.textContent='▶ 繼續';return}
+  unlockAudio();hush();bgOn=true;bgBtn.textContent='⏸ 暫停';bgNext(++bgRun)};
+document.getElementById('btnBg').onclick=()=>{unlockAudio();hush();bgRun++;bgI=0;bgOn=false;bgBtn.textContent='▶ 開始朗讀';BGP.classList.add('on');paintSpd();BGP.querySelector('.scr').scrollTop=0};
+document.getElementById('bgBack').onclick=()=>{hush();bgRun++;bgOn=false;BGP.classList.remove('on')};
 document.getElementById('btnInvite').onclick=()=>sendLine(inviteText());
 if(IS_LINE)document.querySelectorAll('.inLine').forEach(e=>e.style.display='block');
 
