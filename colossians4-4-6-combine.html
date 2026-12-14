@@ -237,10 +237,27 @@ button{cursor:pointer}
 
   <div class="more">更多玩法</div>
   <div class="cards">
+    <button class="card bg" id="btnBg"><div class="em">📖</div><div class="t">經文背景（解經學者怎麼說）</div><div class="d">看上下文和原文，明白這段經文完整的意思。可以念給你聽。</div></button>
   </div>
   <button class="btn ghost wide" id="btnSnd">🔊 聲音測試／沒有聲音怎麼辦</button>
   </div></div>
 </div></div>
+</div>
+
+<!-- ===== 經文背景 ===== -->
+<div id="bgP" class="page">
+  <div class="topbar"><div class="tb1"><button class="barBtn" id="bgBack">⬅ 回每日背經</button><div class="sp">📖 經文背景</div></div><div class="spd" data-spd></div></div>
+  <div class="scr" style="padding-top:.8rem"><div class="wrap">
+  <div class="ref">歌羅西書 4:4-6　解經學者怎麼說</div>
+  <button class="btn gold wide" id="bgPlay">▶ 開始朗讀</button>
+  <div class="note">按上面的按鈕會從頭念給你聽，可以隨時暫停。</div>
+<div class="bgSec v"><div class="bgPic">📜<small>經文</small></div><p class="kai"><span style="font-size:.88em">「叫我按著所該說的話，<br>將這奧秘發明出來。<br>你們要愛惜光陰，<br>用智慧與外人交往。<br>你們的言語要常常帶著和氣，<br>好像用鹽調和，<br>就可知道該怎樣回答各人。」</span></p></div>
+<div class="bgSec"><div class="bgPic">🗣️📖<small>把福音講清楚</small></div><h3>一、「發明出來」不是發明新東西</h3><p>這裡的「發明」，是「講明白、顯明出來」的意思。<br>保羅那時在監獄裡，他請大家為他禱告，讓他能把基督的奧秘清楚地講出來。</p></div>
+<div class="bgSec"><div class="bgPic">⏳🤝<small>把握機會幫助人</small></div><h3>二、愛惜光陰，就是把握機會</h3><p>「愛惜光陰」，在原文直譯是「把時間買回來」。<br>馬太亨利解釋，意思是把握每一個機會去幫助人、做好該做的事；也可以是小心行事，不讓人有機會攻擊。</p></div>
+<div class="bgSec"><div class="bgPic">🏘️👀<small>教會以外的人</small></div><h3>三、「外人」是誰？</h3><p>「外人」是指教會以外、還不認識主的人。<br>我們怎麼生活、怎麼說話，他們都看在眼裡。</p></div>
+<div class="bgSec"><div class="bgPic">🧂🍲<small>加了鹽的話</small></div><h3>四、言語帶著和氣，好像用鹽調和</h3><p>「和氣」在原文是「恩典」。<br>所以說話要帶著恩慈，像菜裡加了鹽一樣，有味道、又合宜。<br>馬太亨利說，說話要謹慎，也要合時合宜。這樣，我們就知道該怎樣回答每一個人。</p></div>
+  <div class="note bgRefs">參考注釋：馬太亨利（Matthew Henry）、艾利考特聖經注釋（Ellicott）、麥拉倫（Alexander Maclaren）、新美國標準譯本（NASB）註腳。</div>
+  </div></div>
 </div>
 
 <!-- ===== 每日一分鐘 ===== -->
@@ -487,6 +504,17 @@ function openDayHub(){unlockAudio();DH.classList.add('on');refreshMenu()}
 document.getElementById('btnD').onclick=openDayHub;
 document.getElementById('hHome').onclick=()=>{hush();DH.classList.remove('on');refreshMenu()};
 
+
+/* ================= 經文背景（只念內容，不反白） ================= */
+const BGT=["經文背景，歌羅西書四章四到六節。叫我按著所該說的話，將這奧秘發明出來。你們要愛惜光陰，用智慧與外人交往。你們的言語要常常帶著和氣，好像用鹽調和，就可知道該怎樣回答各人。", "第一點，發明出來，不是發明新東西。這裡的發明，是講明白、顯明出來的意思。保羅那時在監獄裡，他請大家為他禱告，讓他能把基督的奧秘清楚地講出來。", "第二點，愛惜光陰，就是把握機會。愛惜光陰，在原文直譯是把時間買回來。馬太亨利解釋，意思是把握每一個機會去幫助人、做好該做的事；也可以是小心行事，不讓人有機會攻擊。", "第三點，外人是誰？外人是指教會以外、還不認識主的人。我們怎麼生活、怎麼說話，他們都看在眼裡。", "第四點，言語帶著和氣，好像用鹽調和。和氣在原文是恩典。所以說話要帶著恩慈，像菜裡加了鹽一樣，有味道、又合宜。馬太亨利說，說話要謹慎，也要合時合宜。這樣，我們就知道該怎樣回答每一個人。"];
+const BGP=document.getElementById('bgP'),bgBtn=document.getElementById('bgPlay');
+let bgRun=0,bgI=0,bgOn=false;
+function bgNext(r){if(r!==bgRun)return;if(bgI>=BGT.length){bgOn=false;bgI=0;bgBtn.textContent='▶ 再聽一次';return}
+  speak(BGT[bgI],()=>{if(r!==bgRun)return;bgI++;setTimeout(()=>bgNext(r),800)})}
+bgBtn.onclick=()=>{if(bgOn){hush();bgRun++;bgOn=false;bgBtn.textContent='▶ 繼續';return}
+  unlockAudio();hush();bgOn=true;bgBtn.textContent='⏸ 暫停';bgNext(++bgRun)};
+document.getElementById('btnBg').onclick=()=>{unlockAudio();hush();bgRun++;bgI=0;bgOn=false;bgBtn.textContent='▶ 開始朗讀';BGP.classList.add('on');paintSpd();BGP.querySelector('.scr').scrollTop=0};
+document.getElementById('bgBack').onclick=()=>{hush();bgRun++;bgOn=false;BGP.classList.remove('on')};
 document.getElementById('btnInvite').onclick=()=>sendLine(inviteText());
 if(IS_LINE)document.querySelectorAll('.inLine').forEach(e=>e.style.display='block');
 
