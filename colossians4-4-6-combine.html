@@ -195,7 +195,7 @@ button{cursor:pointer}
 @media (min-width:820px){#menu .wrap{max-width:60rem}.guide{max-width:57.5rem}.guide ol{display:grid;grid-template-columns:1fr 1fr;column-gap:2.2rem}}
 @media (max-height:720px){#menu .ttl{font-size:1.6rem}#menu .ref{font-size:1rem}#menu .note{margin-top:.2rem}.guide{margin-top:.45rem;padding:.4rem .8rem}.guide li{font-size:.95rem;line-height:1.4}.mainCards{margin-top:.6rem}.mainCards .card{padding:.6rem .9rem}.mainCards .card .em{font-size:1.6rem}}
 
-/* 記憶宮殿 */
+/* 位置記憶法 */
 .palMap{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:.2rem 0 .5rem}
 .palMap span{background:#fff;border:2px solid var(--line);border-radius:.8rem;padding:.25rem .45rem;font-size:1rem;font-weight:800;color:var(--soft)}
 .palMap span.c{background:var(--gold);border-color:var(--gold2);color:#2c2410;transform:scale(1.08)}
@@ -230,7 +230,7 @@ button{cursor:pointer}
   <script>try{(function(){var g=document.getElementById('guideBox'),t=g.querySelector('.gtip');if(localStorage.getItem('bibleGuideSeen'))g.open=false;localStorage.setItem('bibleGuideSeen','1');var p=function(){t.textContent=g.open?'點這裡收起':'點這裡打開'};p();g.addEventListener('toggle',p)})()}catch(e){}</script>
   <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="cards mainCards">
-    <button class="card d" id="btnD"><div class="em">📅</div><div class="t">用鹽調和(每日背經版)</div><div class="d">用記憶宮殿在家裡走一圈；只用聽的、打卡和背經紀錄，都在這裡。<span id="dBadge"></span></div></button>
+    <button class="card d" id="btnD"><div class="em">📅</div><div class="t">用鹽調和(每日背經版)</div><div class="d">用位置記憶法在家裡走一圈；只用聽的、打卡和背經紀錄，都在這裡。<span id="dBadge"></span></div></button>
     <button class="card a" id="btnA"><div class="em">🧂</div><div class="t">用鹽調和(活潑版)</div><div class="d">一句一句拼經文，邊聽語音邊學習。</div></button>
     <button class="card b" id="btnB"><div class="em">📖</div><div class="t">用鹽調和(靜態版)</div><div class="d">簡潔清楚的畫面，點掉下來的字，把整節填好。</div></button>
   </div>
@@ -410,7 +410,7 @@ function desktopLine(text,ok){
   ov.querySelector('#dlCp').onclick=()=>{toast(copyText(text)?'已複製':'複製失敗',2500)};
   ov.querySelector('#dlX').onclick=()=>ov.remove();
 }
-function inviteText(){return '一起來背神的話 📖\n「'+VERSE+'」（'+REF+'）\n用「記憶宮殿」背：在家裡走一圈，看到畫面就想起經文，不用點、不用拼。\n'+pageURL()}
+function inviteText(){return '一起來背神的話 📖\n「'+VERSE+'」（'+REF+'）\n用「位置記憶法」背：在家裡走一圈，看到畫面就想起經文，不用點、不用拼。\n'+pageURL()}
 function reportText(){const d=new Date(),n=myDays().length,s=streak();
   return '✅ 背經打卡｜'+(LOG.name||'')+'\n'+(d.getMonth()+1)+'/'+d.getDate()+'（'+WK[d.getDay()]+'）'+REF+'　第 '+n+' 天'+(s>1?'\n已經連續背經 '+s+' 天 🔥':'')+'\n「'+VERSE+'」\n一起來背 👉 '+pageURL()}
 
@@ -510,7 +510,7 @@ function refreshMenu(){
     document.getElementById('rep').onclick=()=>askNameThen(()=>sendLine(reportText()));
   }else{
     box.innerHTML='<div class="today"><div class="h">今天的背經功課</div><div class="s">'+nextText()+'</div>'+
-      '<button class="startBtn" id="go">▶ 開始今天的背經<small>🏠 記憶宮殿：在家裡走一圈</small></button>'+
+      '<button class="startBtn" id="go">▶ 開始今天的背經<small>🏠 位置記憶法：在家裡走一圈</small></button>'+
       '<button class="btn ghost wide" id="lis">🎧 只用聽的，自動重複<small style="color:#5d6878">開車、做家事也能背，不用點手機</small></button></div>';
   }
   document.getElementById('lis').onclick=startListen;
@@ -675,7 +675,7 @@ function recite(){
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
 
-/* ================= 記憶宮殿：在家裡走一圈 ================= */
+/* ================= 位置記憶法：在家裡走一圈 ================= */
 const PAL=[
  {pl:'大門口的門牌',ic:'🚪',em:[['🏠','我的家'],['🪧','門牌']],pic:'<span class="doorSign">歌羅西路 4巷 4～6號</span>',picSay:'先記住門牌：歌羅西路，四巷，四到六號。',ref:1},
  {pl:'大門口的信箱',ic:'📬',em:[['📬','信箱'],['✉️','信'],['🎁','寶盒'],['✨','發光']],pic:'打開信箱，信上寫著「你該說的話」。你照著念出來，旁邊的寶盒「啪」一聲打開，發出光來。',ci:[0,1]},
@@ -703,8 +703,8 @@ function palace(){
   const card=(h,big)=>{const c=document.getElementById('pCard');c.className='palCard'+(big?' big':'');c.innerHTML=h};
   const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
   const add=(show,say,w,f)=>st.push({show,say,w,f});
-  if(!rv)add(()=>{rd(0);map(-1);document.getElementById('pSay').textContent='今天用「記憶宮殿」來背';card('<div class="pl">🏠 在自己家裡走一圈</div><div class="pic">大門口 → 客廳的時鐘 → 沙發 → 廚房 → 電話旁<br>每個地方都有一個畫面，看到畫面，就會想起經文。</div>')},
-    '今天用記憶宮殿來背經。想像你在自己家裡走一圈，每個地方都有一個畫面。看到畫面，就會想起經文。',900);
+  if(!rv)add(()=>{rd(0);map(-1);document.getElementById('pSay').textContent='今天用「位置記憶法」來背';card('<div class="pl">🏠 在自己家裡走一圈</div><div class="pic">大門口 → 客廳的時鐘 → 沙發 → 廚房 → 電話旁<br>每個地方都有一個畫面，看到畫面，就會想起經文。</div>')},
+    '今天用位置記憶法來背經。想像你在自己家裡走一圈，每個地方都有一個畫面。看到畫面，就會想起經文。',900);
   rounds.forEach(R=>{
     add(()=>{rd(R);map(-1);document.getElementById('pSay').textContent=RL[R];card('<div class="pl">'+RL[R]+'</div><div class="pic">'+
       ['每一站先看畫面，再聽經文。','我只說地點，請你在心裡說出經文，幾秒後再告訴你答案。','只剩下地點，從大門口一路走到電話旁，請你自己說出來。'][R]+'</div>',true)},
