@@ -685,7 +685,7 @@ function recite(){
 /* ================= 位置記憶法：在家裡走一圈 ================= */
 const PAL=[
  {pl:'大門口的門牌',hint:'歌羅西路',ic:'🪧',em:[['🏠','我的家'],['🪧','門牌']],pic:'<span class="doorSign">歌羅西路 4巷 4～6號</span>',picSay:'歌羅西路，四巷，四到六號。',ref:1},
- {pl:'神打開的大門',hint:'照著紙上的話說',ic:'🚪',em:[['🚪','神打開的門'],['👥','門外很多人'],['📜','寫好的話'],['✨','發光']],pic:'神打開大門，你照著紙上的話說，門口亮起光來。',ci:[0,1]},
+ {pl:'保險箱',hint:'照著紙上的話說',ic:'🔐',em:[['🔐','保險箱'],['📜','寫好的話'],['✨','發光']],pic:'打開保險箱，照著裡面紙上的話說，保險箱亮起光來。',ci:[0,1]},
  {pl:'客廳的時鐘',hint:'金子做的時鐘',ic:'🕰️',em:[['🕰️','金子做的時鐘'],['🙌','雙手捧著']],pic:'金子做的時鐘，一秒都捨不得浪費。',ci:[2]},
  {pl:'客廳的沙發',hint:'智慧帽子',ic:'🛋️',em:[['🛋️','沙發'],['🧑','鄰居'],['🎩','智慧帽子'],['🤝','握手']],pic:'戴上智慧帽子，跟鄰居握手。',ci:[3]},
  {pl:'廚房',hint:'灑一點鹽',ic:'🍳',em:[['🍳','炒菜'],['🧂','鹽'],['💬','說話'],['😊','和氣']],pic:'一邊炒菜一邊說話，灑一點鹽。',ci:[4,5]},
@@ -709,7 +709,7 @@ function panoSVG(cur){
      '<rect x="'+(x-55)+'" y="'+(y-45)+'" width="110" height="90" rx="12" fill="'+(on?'#fde9b8':'#ffffff')+'" stroke="'+(on?'#b9832a':'#e6dcc6')+'" stroke-width="'+(on?4:2)+'"/>'+
      '<circle cx="'+(x-42)+'" cy="'+(y-32)+'" r="10" fill="'+(on?'#b9832a':'#3d5a80')+'"/><text x="'+(x-42)+'" y="'+(y-27.5)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">'+(i||'牌')+'</text>'+
      '<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" font-size="28">'+p.ic+'</text>'+
-     '<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" font-size="15" font-weight="900" fill="#2c4463">'+(i===1?'大門':p.pl.replace('大門口的','').replace('客廳的',''))+'</text>'+
+     '<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" font-size="15" font-weight="900" fill="#2c4463">'+(p.pl.replace('大門口的','').replace('客廳的',''))+'</text>'+
      '<text x="'+x+'" y="'+(y+36)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9a6a12">'+p.hint+'</text></g>'});
   return '<div class="panoBox">'+h+'</svg></div>'}
 function palace(){
