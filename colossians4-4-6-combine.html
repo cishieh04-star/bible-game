@@ -212,6 +212,7 @@ button{cursor:pointer}
 .palCard .vv{font-size:1.9rem;font-weight:700;line-height:1.5;color:#7a3d00}
 .palCard .vv.q{color:var(--soft);font-size:1.6rem}
 .palCard.big .pl{font-size:2.3rem}
+.pano{width:100%;max-width:420px;align-self:center;display:block;margin:0 auto}
 .palCard .hint{font-size:1.4rem;font-weight:800;color:var(--gold2);background:#fff7e6;border-radius:.8rem;padding:.35rem .7rem;align-self:center}
 .doorSign{display:inline-block;background:#2c4463;color:#fff;border:4px solid #d9a441;border-radius:.7rem;padding:.4rem .9rem;font-size:1.5rem;font-weight:900;line-height:1.4}
 @media (max-width:420px){.palCard .ems div{font-size:2.6rem}.palCard .vv{font-size:1.6rem}.palCard .pl{font-size:1.4rem}}
@@ -691,6 +692,23 @@ function palVHtml(i){const p=PAL[i];return p.ref?REF.replace('-','～'):p.ci.map
 function palVSay(i){return PAL[i].ref?REF_SAY+'。':palV(i)}
 let palPaused=false,palTok=0;
 function palWait(i){const t=palV(i).replace(/[^\u4e00-\u9fff]/g,'').length;return Math.round(Math.max(4000,2500+t*380*(0.6/rateNow())))}
+/* 全景：整個家的六個地點＋提示（走的順序：門牌→大門→時鐘→沙發→廚房→電話） */
+const PANO_XY=[[95,340],[245,340],[245,230],[95,230],[95,120],[245,120]];
+function panoSVG(cur){
+  let h='<svg class="pano" viewBox="0 0 340 400" role="img" aria-label="家的全景">'+
+   '<polygon points="10,68 170,8 330,68" fill="#c0563b"/><rect x="18" y="68" width="304" height="326" rx="6" fill="#fffaf0" stroke="#8a6a3d" stroke-width="3"/>'+
+   '<line x1="18" y1="175" x2="322" y2="175" stroke="#e2d3b5" stroke-width="2"/><line x1="18" y1="285" x2="322" y2="285" stroke="#e2d3b5" stroke-width="2"/>'+
+   '<text x="170" y="52" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">我的家</text>'+
+   
+   '<polyline points="'+PANO_XY.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="#d9a441" stroke-width="4" stroke-dasharray="7 6" opacity=".55"/>';
+  PAL.forEach((p,i)=>{const [x,y]=PANO_XY[i],on=i===cur,dim=cur>=0&&!on;
+    h+='<g opacity="'+(dim?.45:1)+'">'+
+     '<rect x="'+(x-70)+'" y="'+(y-48)+'" width="140" height="96" rx="14" fill="'+(on?'#fde9b8':'#fff')+'" stroke="'+(on?'#b9832a':'#e6dcc6')+'" stroke-width="'+(on?4:2)+'"/>'+
+     '<circle cx="'+(x-56)+'" cy="'+(y-34)+'" r="11" fill="'+(on?'#b9832a':'#3d5a80')+'"/><text x="'+(x-56)+'" y="'+(y-29.5)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">'+(i||'牌')+'</text>'+
+     '<text x="'+x+'" y="'+(y-8)+'" text-anchor="middle" font-size="32">'+p.ic+'</text>'+
+     '<text x="'+x+'" y="'+(y+18)+'" text-anchor="middle" font-size="16" font-weight="900" fill="#2c4463">'+p.pl.replace('大門口的','').replace('客廳的','')+'</text>'+
+     '<text x="'+x+'" y="'+(y+38)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#9a6a12">💡'+p.hint+'</text></g>'});
+  return h+'</svg>'}
 function palace(){
   const r=++run,rv=MODE==='review';palPaused=false;
   DIN.innerHTML='<div class="palRd" id="pRd"></div><div class="palMap" id="pMap"></div><div class="say" id="pSay"></div>'+
@@ -704,18 +722,18 @@ function palace(){
   const card=(h,big)=>{const c=document.getElementById('pCard');c.className='palCard'+(big?' big':'');c.innerHTML=h};
   const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
   const add=(show,say,w,f)=>st.push({show,say,w,f});
-  if(!rv)add(()=>{rd(0);map(-1);document.getElementById('pSay').textContent='今天用「位置記憶法」來背';card('<div class="pl">🏠 在自己家裡走一圈</div><div class="pic">大門口 → 客廳的時鐘 → 沙發 → 廚房 → 電話旁<br>每個地方都有一個畫面，看到畫面，就會想起經文。</div>')},
+  if(!rv)add(()=>{rd(0);map(-1);document.getElementById('pSay').textContent='今天用「位置記憶法」來背';card('<div class="pl">🏠 在自己家裡走一圈</div>'+panoSVG(-1)+'<div class="pic">每個地方都有一個畫面，看到畫面，就會想起經文。</div>')},
     '今天用位置記憶法來背經。想像你在自己家裡走一圈，每個地方都有一個畫面。看到畫面，就會想起經文。',900);
   rounds.forEach(R=>{
     add(()=>{rd(R);map(-1);document.getElementById('pSay').textContent=RL[R];card('<div class="pl">'+RL[R]+'</div><div class="pic">'+
-      ['每一站先看畫面，再聽經文。','我只說地點，請你在心裡說出經文，幾秒後再告訴你答案。','只剩下地點和一個小提示，從大門口一路走到電話旁，請你自己說出來。'][R]+'</div>',true)},
+      ['每一站先看畫面，再聽經文。','我只說地點，請你在心裡說出經文，幾秒後再告訴你答案。','只剩下地點和一個小提示，從大門口一路走到電話旁，請你自己說出來。'][R]+'</div>'+panoSVG(-1),true)},
       ['第一圈，我帶你走。每一站，先看畫面，再聽經文。','第二圈，換你自己想。我只說地點，請你在心裡說出經文，幾秒後我再念答案。','第三圈，只剩下地點和一個小提示。從大門口，一路走到電話旁，請你自己說出來。'][R],900);
     PAL.forEach((p,i)=>{
       if(R===0){
         add(()=>{map(i);card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div>')},(i?PNUM[i]+'，'+p.pl+'。':'')+(p.picSay||p.pic.replace(/<[^>]+>/g,'')),700);
         add(()=>{card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="vv kai">'+palVHtml(i)+'</div>')},p.ref?'就是，'+REF_SAY+'。':palVSay(i),()=>pauseFor(palV(i))+400,0.95);
       }else{
-        const head=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+(R===1?emH(i):'<div class="hint">💡 '+p.hint+'</div>');
+        const head=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+(R===1?emH(i):panoSVG(i));
         add(()=>{map(i);card(head()+'<div class="vv q">？　想一想…</div>',R===2)},p.ref?(R===1?'門牌上寫著什麼？':'門牌，歌羅西路。'):p.pl+(R===2?'，'+p.hint:'')+'。',()=>palWait(i));
         add(()=>{card(head()+'<div class="vv kai">'+palVHtml(i)+'</div>',R===2)},palVSay(i),()=>pauseFor(palV(i))+500,0.95);
       }
@@ -747,7 +765,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一圈</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
