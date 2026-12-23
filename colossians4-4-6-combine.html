@@ -684,12 +684,12 @@ function recite(){
 
 /* ================= 位置記憶法：在家裡走一圈 ================= */
 const PAL=[
- {pl:'大門口的門牌',hint:'歌羅西路',ic:'🪧',em:[['🏠','我的家'],['🪧','門牌']],pic:'<span class="doorSign">歌羅西路 4巷 4～6號</span>',picSay:'先記住門牌：歌羅西路，四巷，四到六號。',ref:1},
- {pl:'神打開的大門',hint:'照著紙上的話說',ic:'🚪',em:[['🚪','神打開的門'],['👥','門外很多人'],['📜','寫好的話'],['✨','發光']],pic:'神把你家的大門打開，門外站著很多人。你手上拿著一張紙，照著紙上寫的話說出來；說著說著，門口亮起光來，大家都聽明白了。',ci:[0,1]},
- {pl:'客廳的時鐘',hint:'金子做的時鐘',ic:'🕰️',em:[['🕰️','金子做的時鐘'],['🙌','雙手捧著']],pic:'時鐘的指針是金子做的。你雙手捧著時鐘，捨不得浪費一秒。',ci:[2]},
- {pl:'客廳的沙發',hint:'智慧帽子',ic:'🛋️',em:[['🛋️','沙發'],['🧑','鄰居'],['🎩','智慧帽子'],['🤝','握手']],pic:'不認識的鄰居來拜訪。你戴上一頂寫著「智慧」的帽子，去跟他握手。',ci:[3]},
- {pl:'廚房',hint:'灑一點鹽',ic:'🍳',em:[['🍳','炒菜'],['🧂','鹽'],['💬','說話'],['😊','和氣']],pic:'你一邊炒菜一邊說話。每說一句話就灑一點鹽，菜變好吃，說出來的話也暖暖的、很和氣。',ci:[4,5]},
- {pl:'電話旁',hint:'回答每個人',ic:'☎️',em:[['☎️','電話'],['🙋','每個人問問題'],['💡','知道怎麼回答']],pic:'電話一通一通響，每個人問的問題都不一樣，你都知道怎麼回答。',ci:[6]}
+ {pl:'大門口的門牌',hint:'歌羅西路',ic:'🪧',em:[['🏠','我的家'],['🪧','門牌']],pic:'<span class="doorSign">歌羅西路 4巷 4～6號</span>',picSay:'歌羅西路，四巷，四到六號。',ref:1},
+ {pl:'神打開的大門',hint:'照著紙上的話說',ic:'🚪',em:[['🚪','神打開的門'],['👥','門外很多人'],['📜','寫好的話'],['✨','發光']],pic:'神打開大門，你照著紙上的話說，門口亮起光來。',ci:[0,1]},
+ {pl:'客廳的時鐘',hint:'金子做的時鐘',ic:'🕰️',em:[['🕰️','金子做的時鐘'],['🙌','雙手捧著']],pic:'金子做的時鐘，一秒都捨不得浪費。',ci:[2]},
+ {pl:'客廳的沙發',hint:'智慧帽子',ic:'🛋️',em:[['🛋️','沙發'],['🧑','鄰居'],['🎩','智慧帽子'],['🤝','握手']],pic:'戴上智慧帽子，跟鄰居握手。',ci:[3]},
+ {pl:'廚房',hint:'灑一點鹽',ic:'🍳',em:[['🍳','炒菜'],['🧂','鹽'],['💬','說話'],['😊','和氣']],pic:'一邊炒菜一邊說話，灑一點鹽。',ci:[4,5]},
+ {pl:'電話旁',hint:'回答每個人',ic:'☎️',em:[['☎️','電話'],['🙋','每個人問問題'],['💡','知道怎麼回答']],pic:'電話一通通響，你都知道怎麼回答。',ci:[6]}
 ];
 const PNUM=['門牌','第一站','第二站','第三站','第四站','第五站'];
 function palV(i){const p=PAL[i];return p.ref?REF.replace('-','～'):p.ci.map(k=>CL[k].w.join('')+CL[k].p).join('')}
@@ -725,25 +725,26 @@ function palace(){
   const card=(h,big)=>{const c=document.getElementById('pCard');c.className='palCard'+(big?' big':'');c.innerHTML=h};
   const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
   const add=(show,say,w,f)=>st.push({show,say,w,f});
-  if(!rv)add(()=>{rd(0);map(-1);document.getElementById('pSay').textContent='今天用「位置記憶法」來背';card('<div class="pl">🏠 在自己家裡走一圈</div><div class="pic">從門牌、大門、時鐘、沙發、廚房走到電話旁。每個地方都有一個畫面，看到畫面，就會想起經文。</div>')},
-    '今天用位置記憶法來背經。想像你在自己家裡走一圈，每個地方都有一個畫面。看到畫面，就會想起經文。',900);
+  if(!rv)add(()=>{rd(0);map(-1);document.getElementById('pSay').textContent='今天用「位置記憶法」來背';card('<div class="pl">🏠 在自己家裡走一圈</div><div class="pic">每個地方都有一個畫面，看到畫面，就會想起經文。</div>')},
+    '用位置記憶法，在家裡走一圈。',700);
   rounds.forEach(R=>{
     add(()=>{rd(R);map(-1);document.getElementById('pSay').textContent=RL[R];card('<div class="pl">'+RL[R]+'</div><div class="pic">'+
       ['每一站先看畫面，再聽經文。','我只說地點，請你在心裡說出經文，幾秒後再告訴你答案。','只剩下地點和一個小提示，從大門口一路走到電話旁，請你自己說出來。'][R]+'</div>',true)},
-      ['第一圈，我帶你走。每一站，先看畫面，再聽經文。','第二圈，換你自己想。我只說地點，請你在心裡說出經文，幾秒後我再念答案。','第三圈，只剩下地點和一個小提示。從大門口，一路走到電話旁，請你自己說出來。'][R],900);
+      ['第一圈。','第二圈，自己想。','第三圈，看提示。'][R],600);
     PAL.forEach((p,i)=>{
       if(R===0){
-        add(()=>{map(i);card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div>')},(i?PNUM[i]+'，'+p.pl+'。':'')+(p.picSay||p.pic.replace(/<[^>]+>/g,'')),700);
-        add(()=>{card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="vv kai">'+palVHtml(i)+'</div>')},p.ref?'就是，'+REF_SAY+'。':palVSay(i),()=>pauseFor(palV(i))+400,0.95);
+        add(()=>{map(i);card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div>')},(p.picSay||p.pic.replace(/<[^>]+>/g,'')),600);
+        add(()=>{card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="vv kai">'+palVHtml(i)+'</div>')},palVSay(i),()=>pauseFor(palV(i)),0.95);
+        add(null,palVSay(i),()=>pauseFor(palV(i))+400,0.85);
       }else{
         const head=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+(R===1?emH(i):'<div class="hint">💡 '+p.hint+'</div>');
-        add(()=>{map(i);card(head()+'<div class="vv q">？　想一想…</div>',R===2)},p.ref?(R===1?'門牌上寫著什麼？':'門牌，歌羅西路。'):p.pl+(R===2?'，'+p.hint:'')+'。',()=>palWait(i));
+        add(()=>{map(i);card(head()+'<div class="vv q">？　想一想…</div>',R===2)},R===2?p.hint+'。':(p.ref?'門牌。':p.pl+'。'),()=>palWait(i));
         add(()=>{card(head()+'<div class="vv kai">'+palVHtml(i)+'</div>',R===2)},palVSay(i),()=>pauseFor(palV(i))+500,0.95);
       }
     });
   });
   add(()=>{map(-1);document.getElementById('pSay').textContent='整節經文從頭念一遍';card('<div class="vv kai" style="font-size:1.45rem">'+CL.map(c=>c.w.join('')+c.p).join('<br>')+'</div><div class="vref">'+REF+'</div>')},
-    '最後，整節經文從頭念一遍。',400);
+    null,600);
   CL.forEach(c=>add(null,c.w.join('')+c.p,350));
   add(null,REF_SAY+'。',800);
   let k=0;
