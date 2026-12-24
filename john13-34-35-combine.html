@@ -184,6 +184,34 @@ button{cursor:pointer}
 .guide b{color:var(--gold2)}
 @media (min-width:820px){#menu .wrap{max-width:60rem}.guide{max-width:57.5rem}.guide ol{display:grid;grid-template-columns:1fr 1fr;column-gap:2.2rem}}
 @media (max-height:720px){#menu .ttl{font-size:1.6rem}#menu .ref{font-size:1rem}#menu .note{margin-top:.2rem}.guide{margin-top:.45rem;padding:.4rem .8rem}.guide li{font-size:.95rem;line-height:1.4}.mainCards{margin-top:.6rem}.mainCards .card{padding:.6rem .9rem}.mainCards .card .em{font-size:1.6rem}}
+/* 位置記憶法 */
+.palMap{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:.2rem 0 .5rem}
+.palMap span{background:#fff;border:2px solid var(--line);border-radius:.8rem;padding:.25rem .45rem;font-size:1rem;font-weight:800;color:var(--soft)}
+.palMap span.c{background:var(--gold);border-color:var(--gold2);color:#2c2410;transform:scale(1.08)}
+.palMap span.d{color:var(--green2);border-color:#bfe3cc}
+.palRd{display:flex;justify-content:center;gap:.35rem;margin-bottom:.4rem}
+.palRd b{font-size:.95rem;padding:.2rem .6rem;border-radius:1rem;background:#eee;color:#888}
+.palRd b.c{background:var(--blue);color:#fff}.palRd b.d{background:#d8efe0;color:var(--green2)}
+.palCard{background:#fff;border:3px solid var(--line);border-radius:1.3rem;padding:1rem .8rem;text-align:center;min-height:15rem;display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+.palCard .pl{font-size:1.6rem;font-weight:900;color:var(--blue2)}
+.palCard .ems{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem}
+.palCard .ems div{display:flex;flex-direction:column;align-items:center;font-size:3.2rem;line-height:1.1}
+.palCard .ems small{font-size:.95rem;font-weight:800;color:var(--soft);margin-top:.2rem}
+.palCard .pic{font-size:1.2rem;line-height:1.6;color:var(--ink);background:var(--cream);border-radius:.9rem;padding:.5rem .7rem}
+.palCard .vv{font-size:1.9rem;font-weight:700;line-height:1.5;color:#7a3d00}
+.palCard .vv.q{color:var(--soft);font-size:1.6rem}
+.palCard.big .pl{font-size:2.3rem}
+.palGrid{display:block}
+.panoBox{width:100%;max-width:460px;margin:0 auto .5rem}
+.pano{display:block;width:100%;height:auto;flex-shrink:0}
+@media (min-width:900px){#daily .wrap{max-width:64rem}.palGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;align-items:start}.palL{position:sticky;top:.5rem}.panoBox{max-width:none}}
+@media (max-height:700px) and (max-width:899px){.panoBox{max-width:330px}}
+.palCard{min-height:9rem}
+.palCard .hint{font-size:1.4rem;font-weight:800;color:var(--gold2);background:#fff7e6;border-radius:.8rem;padding:.35rem .7rem;align-self:center}
+.doorSign{display:inline-block;background:#2c4463;color:#fff;border:4px solid #d9a441;border-radius:.7rem;padding:.4rem .9rem;font-size:1.5rem;font-weight:900;line-height:1.4}
+@media (max-width:420px){.palCard .ems div{font-size:2.6rem}.palCard .vv{font-size:1.6rem}.palCard .pl{font-size:1.4rem}}
+.palCard .pic.story{font-size:1.25rem;line-height:1.75;text-align:left}.palCard .pic.story b{color:#7a3d00;font-size:1.3rem}
+.palRd b{cursor:pointer;font-size:1.05rem!important;padding:.35rem .8rem!important;border:2px solid transparent}.palRd b:hover{border-color:var(--blue)}
 </style></head><body>
 
 <!-- ===== 首頁 ===== -->
@@ -192,15 +220,15 @@ button{cursor:pointer}
   <div class="ref">約翰福音 13:34-35</div>
   <div class="note" style="margin-top:.2rem">請點選一個版本開始（點一下會開啟聲音）</div>
   <details class="guide" id="guideBox" open><summary>📌 如何使用？<span class="gtip">點這裡收起</span></summary><ol>
-    <li>如果<b>聽不到聲音</b>，請關掉靜音，再把音量調大一點。</li>
-    <li>每天背經：點<b>「每日背經版」</b>，按「開始今天的背經」，聽著跟著念就好。</li>
+    <li>如果<b>聽不到聲音</b>，請先關掉靜音；還是聽不到，再把音量稍微調大一點。</li>
+    <li>每天背經：點<b>「每日背經版」</b>，按「開始今天的背經」，跟著畫面走一趟遊覽車。</li>
     <li>想玩拼字遊戲：點<b>「活潑版」</b>或<b>「靜態版」</b>。</li>
     <li>念太快，按<b>「🐢 慢一點」</b>；背好了，按<b>「傳到 LINE」</b>打卡。</li>
   </ol></details>
   <script>try{(function(){var g=document.getElementById('guideBox'),t=g.querySelector('.gtip');if(localStorage.getItem('bibleGuideSeen'))g.open=false;localStorage.setItem('bibleGuideSeen','1');var p=function(){t.textContent=g.open?'點這裡收起':'點這裡打開'};p();g.addEventListener('toggle',p)})()}catch(e){}</script>
   <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="cards mainCards">
-    <button class="card d" id="btnD"><div class="em">📅</div><div class="t">彼此相愛(每日背經版)</div><div class="d">每天念兩遍、只用聽的、打卡和背經紀錄，都在這裡。<span id="dBadge"></span></div></button>
+    <button class="card d" id="btnD"><div class="em">📅</div><div class="t">彼此相愛(每日背經版)</div><div class="d">用位置記憶法走一趟遊覽車；只用聽的、打卡和背經紀錄，都在這裡。<span id="dBadge"></span></div></button>
     <button class="card a" id="btnA"><div class="em">❤️</div><div class="t">彼此相愛(活潑版)</div><div class="d">一句一句拼經文，邊聽語音邊學習。</div></button>
     <button class="card b" id="btnB"><div class="em">📖</div><div class="t">彼此相愛(靜態版)</div><div class="d">簡潔清楚的畫面，點掉下來的字，把整節填好。</div></button>
   </div>
@@ -214,6 +242,7 @@ button{cursor:pointer}
   <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="hubGrid"><div class="colL">
   <div id="todayBox"></div>
+  <button class="card d" id="btnFree" style="margin-top:.8rem"><div class="em">🗺️</div><div class="t">自己按圖聯想</div><div class="d">按全景圖上的任何一站，自己想一想，再看經文。</div></button>
   <div class="panel">
     <h3>我的進度（隔天、隔2天、隔3天各背一次，記得最牢）</h3>
     <div class="prog" id="mProg"></div>
@@ -360,7 +389,7 @@ function desktopLine(text,ok){
   ov.querySelector('#dlCp').onclick=()=>{toast(copyText(text)?'已複製':'複製失敗',2500)};
   ov.querySelector('#dlX').onclick=()=>ov.remove();
 }
-function inviteText(){return '一起來背神的話 📖\n「'+VERSE+'」（'+REF+'）\n每天兩分鐘：用兩種念法念兩遍，不用點、不用拼。\n'+pageURL()}
+function inviteText(){return '一起來背神的話 📖\n「'+VERSE+'」（'+REF+'）\n用「位置記憶法」背：走一趟遊覽車，看到畫面就想起經文，不用點、不用拼。\n'+pageURL()}
 function reportText(){const d=new Date(),n=myDays().length,s=streak();
   return '✅ 背經打卡｜'+(LOG.name||'')+'\n'+(d.getMonth()+1)+'/'+d.getDate()+'（'+WK[d.getDay()]+'）'+REF+'　第 '+n+' 天'+(s>1?'\n已經連續背經 '+s+' 天 🔥':'')+'\n「'+VERSE+'」\n一起來背 👉 '+pageURL()}
 
@@ -408,19 +437,23 @@ const GV={cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audi
  fire(u,type){try{u.dispatchEvent(new Event(type))}catch(e){try{const f=u['on'+type];f&&f.call(u,{})}catch(e2){}}},
  play(k,u,fallback){GV.stop();if(!GV.el)GV.el=new Audio();const a=GV.el;GV.cur=u;a.muted=false;let ok=false;
   try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
-  const bad=()=>{if(GV.cur!==u)return;GV.bad[k]=1;GV.stop();fallback(u)};
+  let tries=0;
+  const bad=why=>{if(GV.cur!==u)return;
+    if(tries<1&&why!=='error'){tries++;setTimeout(()=>{if(GV.cur!==u)return;try{const p2=a.play();if(p2&&p2.catch)p2.catch(e=>bad('again:'+(e&&e.name||'')))}catch(e){bad('again')}},350);return}
+    GV.bad[k]=1;GV.stop();gvNote(why,u);fallback(u)};
   a.onplaying=()=>{if(GV.cur!==u)return;if(!ok){ok=true;clearTimeout(GV.tm);GV.fire(u,'start')}};
   a.onended=()=>{if(GV.cur!==u)return;GV.cur=null;GV.fire(u,'end')};
-  a.onerror=bad;
+  a.onerror=()=>bad('error');
   const r=Math.max(.6,Math.min(1.5,(u.rate||RATES[2])/RATES[2]));
   a.src=GV.man[k]+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
-  GV.tm=setTimeout(()=>{if(!ok)bad()},15000);
-  try{const p=a.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}}};
+  GV.tm=setTimeout(()=>{if(!ok)bad('timeout')},15000);
+  try{const p=a.play();if(p&&p.catch)p.catch(e=>bad('play:'+(e&&e.name||'')))}catch(e){bad('play')}}};
+function gvNote(why,u){try{let n=document.getElementById('gvNote');if(!n){n=document.createElement('div');n.id='gvNote';n.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;background:#333;color:#fff;font-size:13px;padding:4px 8px;border-radius:8px;opacity:.85;max-width:90vw';document.body.appendChild(n)}n.textContent='🔈 這句改用手機聲音（'+why+'）：'+String(u.text||'').slice(0,12)+'…';clearTimeout(n._t);n._t=setTimeout(()=>{n.remove()},6000)}catch(e){}}
 /* 把一個視窗（首頁或遊戲畫面）的語音接到 GV：有錄好的句子就播 mp3 */
 function gvHook(w){try{const ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=true;
   const sp=ss.speak.bind(ss),cc=ss.cancel.bind(ss),pr=Object.getPrototypeOf(ss);
   const og=n=>{try{const d=Object.getOwnPropertyDescriptor(pr,n);return d&&d.get?d.get.call(ss):false}catch(e){return false}};
-  ss.speak=function(u){try{if(u&&u.volume!==0&&String(u.text||'').trim()&&!/[\u4e00-\u9fffA-Za-z0-9]/.test(String(u.text))){setTimeout(()=>{GV.fire(u,'start');GV.fire(u,'end')},30);return}}catch(e){}const k=GV.find(u);if(!k)return sp(u);GV.play(k,u,x=>{try{sp(x)}catch(e){GV.fire(x,'end')}})};
+  ss.speak=function(u){try{if(u&&u.volume!==0&&String(u.text||'').trim()&&!/[\u4e00-\u9fffA-Za-z0-9]/.test(String(u.text))){setTimeout(()=>{GV.fire(u,'start');GV.fire(u,'end')},30);return}}catch(e){}const k=GV.find(u);if(!k){if(/[\u4e00-\u9fff]/.test(String(u.text||'')))gvNote(GV.man&&Object.keys(GV.man).length?'還沒有錄音':'錄音清單還沒載入',u);return sp(u)}GV.play(k,u,x=>{try{sp(x)}catch(e){GV.fire(x,'end')}})};
   ss.cancel=function(){GV.stop();return cc()};
   try{Object.defineProperty(ss,'speaking',{configurable:true,get(){return !!GV.cur||og('speaking')}})}catch(e){}
   try{Object.defineProperty(ss,'pending',{configurable:true,get(){return og('pending')}})}catch(e){}
@@ -452,13 +485,13 @@ function refreshMenu(){
   if(doneToday()){
     const c=(LOG.v[REF].days[today()]||1);
     box.innerHTML='<div class="today done"><div class="h">✅ 今天已經背好了（'+md(today())+'）</div><div class="s">今天練習了 '+c+' 次。'+nextText()+'</div>'+
-      '<button class="startBtn" id="go">🔁 再複習一次<small>一樣念兩遍，不用點</small></button>'+
+      '<button class="startBtn" id="go">🔁 再走一趟複習<small>從第一圈走起，不用點</small></button>'+
       '<button class="btn wide" id="lis">🎧 只用聽的，自動重複<small>開車、做家事也能背</small></button>'+
       '<button class="btn green wide" id="rep">📣 回報小組（LINE 打卡）</button></div>';
     document.getElementById('rep').onclick=()=>askNameThen(()=>sendLine(reportText()));
   }else{
     box.innerHTML='<div class="today"><div class="h">今天的背經功課</div><div class="s">'+nextText()+'</div>'+
-      '<button class="startBtn" id="go">▶ 開始今天的背經<small>一句一句念 → 分段慢慢念</small></button>'+
+      '<button class="startBtn" id="go">▶ 開始今天的背經<small>🚌 位置記憶法：走一趟遊覽車</small></button>'+
       '<button class="btn ghost wide" id="lis">🎧 只用聽的，自動重複<small style="color:#5d6878">開車、做家事也能背，不用點手機</small></button></div>';
   }
   document.getElementById('lis').onclick=startListen;
@@ -519,7 +552,7 @@ function verseSay(){return REF_SAY+'。'+VERSE}
 function stepsHTML(k){return '<div class="steps">'+STEPS[MODE].map((t,j)=>'<span class="'+(j<k?'d':j===k?'c':'')+'">'+t+'</span>').join('')+'</div>'}
 function verseHTML(){return '<div class="vbox">'+CL.map(c=>'<div class="vline kai">'+c.w.join('')+c.p+'</div>').join('')+'<div class="vref">'+REF+'</div></div>'}
 /* 今天第一次：聽 → 拼 → 排 → 念（三種方式重複）；複習：聽 → 跟著念 → 自己念（不用拼字） */
-function startDaily(opt){unlockAudio();hush();run++;MODE=(opt==='review'||doneToday())?'review':'full';stage=stageNow();D.classList.add('on');updSnd();paintSpd();readDaily()}
+function startDaily(opt){unlockAudio();hush();run++;MODE=(opt==='review'||doneToday())?'review':'full';stage=stageNow();D.classList.add('on');updSnd();paintSpd();palace()}
 function readDaily(tip){if(REC_AUDIO&&!recFail){recDaily();return}
   const r=++run;let cur=-1;
   DIN.innerHTML='<div id="rdSteps"></div><div class="say" id="rdLb"></div><div class="lisNow"><div class="lb" id="rdSub"></div><div class="cl kai" id="rdCl"></div></div>'+
@@ -610,21 +643,137 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+/* ===PALACE-START=== */
+const PCFG={"place": "遊覽車", "ic": "🚌", "door": {"text": "約翰福音路 13段 34號 35樓", "say": "約翰福音路，十三段，三十四號，三十五樓。", "hint": "約翰福音路", "story": "教會辦一日遊，大家上了遊覽車：約翰福音路十三段三十四號三十五樓，也就是約翰福音十三章三十四到三十五節。"}, "stops": [{"n": "上車", "ic": "📜", "em": [["📜", "上車"]], "pic": "領隊一上車就宣布，今天只有一條新規定。", "hint": "一條新規定", "v": "我賜給你們一條新命令，乃是叫你們彼此相愛；", "story": "領隊一上車就宣布，今天只有一條新規定：我賜給你們一條新命令，乃是叫你們彼此相愛；"}, {"n": "車上", "ic": "🍙", "em": [["🍙", "車上"]], "pic": "領隊把自己的便當分給大家，然後說。", "hint": "分便當", "v": "我怎樣愛你們，你們也要怎樣相愛。", "story": "領隊把自己的便當分給大家，然後說：我怎樣愛你們，你們也要怎樣相愛。"}, {"n": "景點", "ic": "📸", "em": [["📸", "景點"]], "pic": "到了景點，大家互相幫忙拍照、扶長輩，路人都說一看就知道你們是基督徒，因為。", "hint": "路人認出我們", "v": "你們若有彼此相愛的心，眾人因此就認出你們是我的門徒了。", "story": "到了景點，大家互相幫忙拍照、扶長輩，路人都說一看就知道你們是基督徒，因為：你們若有彼此相愛的心，眾人因此就認出你們是我的門徒了。"}]};
+/* ================= 位置記憶法：照真實的流程走一趟 ================= */
+const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
+  .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
+/* 第三、四圈串場：先看門牌、首先…、接著…、最後… */
+function palConn(i){const last=PAL.length-1;return i===1?'首先，':i===last?'最後，':['接著，','然後，','再來，'][(i-2)%3]}
+/* 整句一起念（不在逗號切開），故事才會通順 */
+function speakOne(t,cb,f){Q.push({t:sayFix(t),f:f||1,cb:cb});if(!busy)runQ()}
+function palV(i){return PAL[i].ref?REF.replace('-','～'):PAL[i].v}
+function palVHtml(i){return palV(i)}
+function palVSay(i){return PAL[i].ref?REF_SAY+'。':PAL[i].v}
+let palPaused=false,palTok=0;const palPre={};
+function palLen(i){return palV(i).replace(/[^\u4e00-\u9fff]/g,'').length}
+function palWait(i){return Math.round(Math.max(2500,1300+palLen(i)*170*(0.53/rateNow())))}
+function palGap(i){return Math.round((600+palLen(i)*40)*(0.53/rateNow()))}
+/* 全景：這個地方的路線（下排由左到右，上排由右到左） */
+function panoSVG(cur,click){
+  const n=PAL.length,rows=n<=3?1:2,cols=rows===1?n:Math.ceil(n/2),W=cols*120,H=rows===1?165:265,top=58;
+  const xy=i=>{const r=rows===1?0:(i<cols?1:0),c=rows===1?i:(i<cols?i:2*cols-1-i);return [60+c*120,top+52+r*102]};
+  let h='<svg class="pano" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+PCFG.place+'的全景">'+
+   '<polygon points="6,'+top+' '+(W/2)+',6 '+(W-6)+','+top+'" fill="#c0563b"/><rect x="4" y="'+top+'" width="'+(W-8)+'" height="'+(H-top-4)+'" rx="8" fill="#fffaf0" stroke="#8a6a3d" stroke-width="3"/>'+
+   '<text x="'+(W/2)+'" y="'+(top-12)+'" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">'+PCFG.ic+' '+PCFG.place+'</text>'+
+   '<polyline points="'+PAL.map((p,i)=>xy(i).join(',')).join(' ')+'" fill="none" stroke="#d9a441" stroke-width="4" stroke-dasharray="7 6"/>';
+  PAL.forEach((p,i)=>{const q=xy(i),x=q[0],y=q[1],on=i===cur,dim=cur>=0&&!on;
+    h+='<g opacity="'+(dim?0.45:1)+'"'+(click?' data-i="'+i+'" style="cursor:pointer"':'')+'>'+
+     '<rect x="'+(x-55)+'" y="'+(y-45)+'" width="110" height="90" rx="12" fill="'+(on?'#fde9b8':'#ffffff')+'" stroke="'+(on?'#b9832a':'#e6dcc6')+'" stroke-width="'+(on?4:2)+'"/>'+
+     '<circle cx="'+(x-42)+'" cy="'+(y-32)+'" r="10" fill="'+(on?'#b9832a':'#3d5a80')+'"/><text x="'+(x-42)+'" y="'+(y-27.5)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">'+(i||'牌')+'</text>'+
+     '<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" font-size="28">'+p.ic+'</text>'+
+     '<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" font-size="15" font-weight="900" fill="#2c4463">'+p.pl+'</text>'+
+     '<text x="'+x+'" y="'+(y+36)+'" text-anchor="middle" font-size="'+(p.hint.length>7?11.5:12.5)+'" font-weight="800" fill="#9a6a12">'+p.hint+'</text></g>'});
+  return '<div class="panoBox">'+h+'</svg></div>'}
+function palace(){
+  const r=++run,rv=MODE==='review';palPaused=false;
+  DIN.innerHTML='<div class="palRd" id="pRd"></div><div class="palGrid"><div class="palL"><div id="pMap"></div></div><div class="palR"><div class="say" id="pSay"></div>'+
+    '<div class="palCard" id="pCard"></div>'+
+    '<div class="row"><button class="btn ghost" id="pPause">⏸ 暫停</button><button class="btn ghost" id="pSkip">下一步 ▶</button></div>'+
+    '<div class="note">不用點、不用回答。看著畫面，在心裡跟著說就好。</div></div></div>';try{window.scrollTo(0,0);document.querySelector('#daily .scr').scrollTop=0}catch(e){}
+  const rounds=[0,1,2,3],RL=['第一圈：先走一趟','第二圈：帶著聯想','第三圈：自己想','第四圈：看提示'];
+  const st=[];
+  const map=c=>{document.getElementById('pMap').innerHTML=panoSVG(c)};
+  const rd=k=>{document.getElementById('pRd').innerHTML=rounds.map(x=>'<b data-r="'+x+'" class="'+(x===k?'c':rounds.indexOf(x)<rounds.indexOf(k)?'d':'')+'">'+RL[x].slice(0,3)+'</b>').join('')};
+  const rStart={};
+  const card=(h,big)=>{const c=document.getElementById('pCard');c.className='palCard'+(big?' big':'');c.innerHTML=h};
+  const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
+  const add=(show,say,w,f)=>st.push({show,say,w,f});
+  const picSay=p=>p.picSay||p.pic.replace(/<[^>]+>/g,'');
+  rounds.forEach(R=>{
+    rStart[R]=st.length;
+    add(()=>{rd(R);map(-1);document.getElementById('pSay').textContent=RL[R];card('<div class="pl">'+RL[R]+'</div><div class="pic">'+
+      ['像說故事一樣，用普通的速度，把'+PCFG.place+'從頭到尾走一趟。','每一站先想像畫面，再聽經文。','我只說地點，請你在心裡說出經文，幾秒後再告訴你答案。','只剩下地點和一個小提示，請你自己說出來。'][R]+'</div>',true)},
+      (R===0&&PCFG.door.story)?null:['像說故事一樣，走一趟'+PCFG.place+'。','第二圈，跟著畫面聯想。','第三圈，自己想。','第四圈，看提示。'][R],R===0&&PCFG.door.story?300:500);
+    PAL.forEach((p,i)=>{
+      const full=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div><div class="vv kai">'+palVHtml(i)+'</div>';
+      if(R===0){
+        if(p.story){
+          add(()=>{map(i);const sh=p.ref?p.story.replace(/：(.*)$/,'：<b class="kai">$1</b>'):p.story.slice(0,p.story.length-p.v.length)+'<b class="kai">'+p.v+'</b>';card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic story">'+sh+'</div>')},'@'+p.story,450,1.1);
+        }else{
+        const last=PAL.length-1,conn=p.ref?'門牌是，':(i===1?'首先，':i===last?'最後，':['接著，','然後，','再來，'][(i-2)%3]);
+        add(()=>{map(i);card(full())},conn+picSay(p),250,1.1);
+        add(null,palVSay(i),350,1.1);}
+      }else if(R===1){
+        add(()=>{map(i);card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div>')},picSay(p),1200);
+        add(()=>{card(full())},palVSay(i),()=>palGap(i));
+      }else{
+        const head=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+(R===2?emH(i):'<div class="hint">💡 '+p.hint+'</div>');
+        add(()=>{map(i);card(head()+'<div class="vv q">？　想一想…</div>',R===3)},'@'+(p.ref?(R===3?'先看門牌，'+p.hint+'。':'先看門牌。'):palConn(i)+p.go+(R===3?'，'+p.hint:'')+'。'),()=>palWait(i));
+        add(()=>{card(head()+'<div class="vv kai">'+palVHtml(i)+'</div>',R===3)},palVSay(i),()=>palGap(i));
+      }
+    });
+  });
+  add(()=>{map(-1);document.getElementById('pSay').textContent='整節經文從頭念一遍';card('<div class="vv kai" style="font-size:1.45rem">'+CL.map(c=>c.w.join('')+c.p).join('<br>')+'</div><div class="vref">'+REF+'</div>')},null,600);
+  CL.forEach(c=>add(null,c.w.join('')+c.p,250));
+  add(null,REF_SAY+'。',800);
+  let k=0;
+  rd(rounds[0]);
+  document.getElementById('pRd').onclick=e=>{const b=e.target.closest&&e.target.closest('b[data-r]');if(!b)return;hush();palTok++;palPaused=false;document.getElementById('pPause').textContent='⏸ 暫停';k=rStart[+b.getAttribute('data-r')];next()};
+  const pb=document.getElementById('pPause');
+  pb.onclick=()=>{palPaused=!palPaused;pb.textContent=palPaused?'▶ 繼續':'⏸ 暫停';if(palPaused)hush();else{palTok++;k=Math.max(0,k-1);next()}};
+  document.getElementById('pSkip').onclick=()=>{hush();palTok++;if(palPaused){palPaused=false;pb.textContent='⏸ 暫停'}next()};
+  function next(){if(r!==run||palPaused)return;
+    if(k>=st.length){finish();return}
+    const s=st[k++],t=++palTok;if(s.show)s.show();
+    try{[st[k],st[k+1]].forEach(x=>{if(!x||!x.say)return;const raw=x.say[0]==='@'?[sayFix(x.say.slice(1))]:parts(sayFix(x.say));raw.forEach(q=>{const kk=GV.key(String(q).trim());const d=GV.man&&GV.man[kk];if(d&&!palPre[kk]){palPre[kk]=1;fetch((typeof d==='string'?d:GV.dir)+kk+'.mp3').catch(()=>{})}})})}catch(e){}
+    const after=()=>{if(r!==run||t!==palTok||palPaused)return;setTimeout(()=>{if(r===run&&t===palTok&&!palPaused)next()},typeof s.w==='function'?s.w():s.w)};
+    if(s.say){if(s.say[0]==='@')speakOne(s.say.slice(1),after,s.f||1);else speak(s.say,after,s.f||1)}else after();
+  }
+  next();
+}
+
+/* ================= 自己按圖聯想：按全景圖上的任何一站 ================= */
+function openFree(){unlockAudio();hush();run++;MODE='free';D.classList.add('on');updSnd();paintSpd();palFree()}
+function palFree(){
+  const r=++run;let cur=-1;
+  DIN.innerHTML='<div class="palGrid"><div class="palL"><div id="pMap"></div></div><div class="palR"><div class="say">🗺️ 自己按圖聯想</div>'+
+    '<div class="palCard" id="pCard"></div><div class="row"><button class="btn ghost" id="fPrev">◀ 上一站</button><button class="btn ghost" id="fNext">下一站 ▶</button></div>'+
+    '<div class="note">按全景圖上的任何一站，看著圖自己想一想，再按「看經文」對答案。</div></div></div>';
+  try{window.scrollTo(0,0);document.querySelector('#daily .scr').scrollTop=0}catch(e){}
+  const mapEl=document.getElementById('pMap'),cardEl=document.getElementById('pCard');
+  const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
+  const draw=()=>{mapEl.innerHTML=panoSVG(cur,1)};
+  function show(i){if(r!==run)return;hush();cur=i;draw();const p=PAL[i];
+    cardEl.className='palCard';
+    cardEl.innerHTML='<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div><div class="vv q" id="fV">？　想一想…</div>'+
+      '<div class="row"><button class="btn" id="fShow">👀 看經文</button><button class="btn ghost" id="fAgain">🔊 再聽一次</button></div>';
+    const say=()=>{hush();speak(p.picSay||p.pic.replace(/<[^>]+>/g,''))};
+    document.getElementById('fShow').onclick=()=>{const v=document.getElementById('fV');v.className='vv kai';v.innerHTML=palVHtml(i);hush();speak(palVSay(i))};
+    document.getElementById('fAgain').onclick=say;
+    say();}
+  mapEl.onclick=e=>{const g=e.target.closest&&e.target.closest('g[data-i]');if(g)show(+g.getAttribute('data-i'))};
+  document.getElementById('fPrev').onclick=()=>show(cur<=0?PAL.length-1:cur-1);
+  document.getElementById('fNext').onclick=()=>show(cur<0||cur>=PAL.length-1?0:cur+1);
+  draw();cardEl.className='palCard';cardEl.innerHTML='<div class="pl">'+PCFG.ic+' '+PCFG.place+'</div><div class="pic">請按上面全景圖的任何一站。</div>';
+}
+setTimeout(()=>{const b=document.getElementById('btnFree');if(b)b.onclick=openFree},0);
+/* ===PALACE-END=== */
 function finish(){
   hush();run++;const first=!doneToday();addPlay(MODE);
   const n=myDays().length,s=streak();
   DIN.innerHTML='<div class="done"><div class="sun">✓</div><h2>'+(first?'今天背好了！':'複習完成！')+'</h2><div class="p2">'+REF+'　'+(first?'第 '+n+' 天':'今天第 '+LOG.v[REF].days[today()]+' 次')+(s>1?'　連續 '+s+' 天 🔥':'')+'</div>'+
-    '<div class="row"><button class="btn" id="fa">🔁 再念兩遍</button><button class="btn ghost" id="fh">🏠 回首頁</button></div>'+
+    '<div class="row"><button class="btn" id="fa">🔁 再走一趟</button><button class="btn ghost" id="fh">🏠 回首頁</button></div>'+
     '<button class="btn wide" id="fLoop">🎧 接著一直重複聽<small>不用點，按「停止」才會停</small></button>'+
     '<div id="upBox"></div>'+
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
-  document.getElementById('fa').onclick=()=>{MODE='review';run++;hush();readDaily(false)};
+  document.getElementById('fa').onclick=()=>{MODE='review';run++;hush();palace()};
   document.getElementById('fh').onclick=closeDaily;
   document.getElementById('fr2').onclick=()=>{closeDaily();openRec()};
   if(REC_AUDIO&&!recFail){blessOnce();return}

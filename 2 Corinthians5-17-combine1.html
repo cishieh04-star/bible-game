@@ -651,8 +651,9 @@ function recite(){
 
 
 
+
 /* ===PALACE-START=== */
-const PCFG={"place": "美髮院", "ic": "💇", "door": {"text": "哥林多後路 5巷 17號", "say": "哥林多後路，五巷，十七號。", "hint": "哥林多後路"}, "stops": [{"n": "推門", "ic": "🚪", "em": [["🚪", "美髮院的門"], ["✝️", "在基督裡"]], "pic": "推開門，招牌寫著「在基督裡」。", "hint": "在基督裡的招牌", "v": "若有人在基督裡，"}, {"n": "洗頭", "ic": "🚿", "em": [["🚿", "洗頭"], ["😊", "像換了一個人"]], "pic": "洗完頭，像換了一個人。", "hint": "換了一個人", "v": "他就是新造的人，"}, {"n": "剪髮", "ic": "✂️", "em": [["✂️", "剪刀"], ["💇", "舊頭髮掉滿地"]], "pic": "剪下來的舊頭髮掉滿地。", "hint": "舊頭髮掉滿地", "v": "舊事已過，"}, {"n": "照鏡子", "ic": "🪞", "em": [["🪞", "鏡子"], ["✨", "全新的你"]], "pic": "照鏡子，從頭到腳都是新的。", "hint": "從頭到腳都新", "v": "都變成新的了。"}]};
+const PCFG={"place": "美髮院", "ic": "💇", "door": {"text": "哥林多後路 5段 17號", "say": "哥林多後路，五段，十七號。", "hint": "哥林多後路", "story": "過年前我想換個新造型，走進一家美髮院：哥林多後路五段十七號，也就是哥林多後書五章十七節。"}, "stops": [{"n": "推門", "ic": "🚪", "em": [["🚪", "推門"]], "pic": "一推門，招牌寫著在基督裡，設計師說，這裡的規矩是。", "hint": "在基督裡的招牌", "v": "若有人在基督裡，", "story": "一推門，招牌寫著在基督裡，設計師說，這裡的規矩是：若有人在基督裡，"}, {"n": "洗頭", "ic": "🚿", "em": [["🚿", "洗頭"]], "pic": "洗完頭照鏡子，我嚇一跳，簡直換了一個人，設計師笑說，當然囉。", "hint": "洗完換了一個人", "v": "他就是新造的人，", "story": "洗完頭照鏡子，我嚇一跳，簡直換了一個人，設計師笑說，當然囉：他就是新造的人，"}, {"n": "剪髮", "ic": "✂️", "em": [["✂️", "剪髮"]], "pic": "剪刀喀嚓喀嚓，舊頭髮掉了滿地，設計師說，別心疼。", "hint": "舊頭髮掉滿地", "v": "舊事已過，", "story": "剪刀喀嚓喀嚓，舊頭髮掉了滿地，設計師說，別心疼：舊事已過，"}, {"n": "照鏡子", "ic": "🪞", "em": [["🪞", "照鏡子"]], "pic": "最後照鏡子，從頭到腳煥然一新，連我媽都認不出來，因為。", "hint": "連媽媽都認不出", "v": "都變成新的了。", "story": "最後照鏡子，從頭到腳煥然一新，連我媽都認不出來，因為：都變成新的了。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -707,7 +708,7 @@ function palace(){
       const full=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div><div class="vv kai">'+palVHtml(i)+'</div>';
       if(R===0){
         if(p.story){
-          add(()=>{map(i);card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic story">'+p.story.replace(/：([^：]*)$/,'：<b class="kai">$1</b>')+'</div>')},'@'+p.story,450,1.1);
+          add(()=>{map(i);const sh=p.ref?p.story.replace(/：(.*)$/,'：<b class="kai">$1</b>'):p.story.slice(0,p.story.length-p.v.length)+'<b class="kai">'+p.v+'</b>';card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic story">'+sh+'</div>')},'@'+p.story,450,1.1);
         }else{
         const last=PAL.length-1,conn=p.ref?'門牌是，':(i===1?'首先，':i===last?'最後，':['接著，','然後，','再來，'][(i-2)%3]);
         add(()=>{map(i);card(full())},conn+picSay(p),250,1.1);
@@ -777,7 +778,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

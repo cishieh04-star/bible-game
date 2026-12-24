@@ -651,8 +651,9 @@ function recite(){
 
 
 
+
 /* ===PALACE-START=== */
-const PCFG={"place": "郵局", "ic": "🏤", "door": {"text": "腓立比路 4巷 6號 7樓", "say": "腓立比路，四巷，六號，七樓。", "hint": "腓立比路"}, "stops": [{"n": "門口", "ic": "🎒", "em": [["🎒", "煩惱的大包袱"], ["⬇️", "放下"]], "pic": "在門口，放下煩惱的大包袱。", "hint": "放下包袱", "v": "應當一無掛慮，"}, {"n": "填單台", "ic": "📝", "em": [["🙏", "禱告"], ["🙋", "祈求"], ["💐", "感謝"]], "pic": "填三張單子：禱告、祈求、感謝。", "hint": "填三張單子", "v": "只要凡事藉著禱告、祈求，和感謝，"}, {"n": "櫃台", "ic": "✉️", "em": [["✉️", "寄給神的信"]], "pic": "在櫃台，把信寄給神。", "hint": "寄信給神", "v": "將你們所要的告訴神。"}, {"n": "領包裹", "ic": "📦", "em": [["📦", "天上的包裹"], ["🕊️", "平安"]], "pic": "領到天上寄來的平安，大到想不到。", "hint": "天上寄來的平安", "v": "神所賜、出人意外的平安"}, {"n": "警衛", "ic": "💂", "em": [["💂", "警衛"], ["❤️", "你的心"]], "pic": "警衛守在你的心門口。", "hint": "警衛守著心", "v": "必在基督耶穌裡保守你們的心懷意念。"}]};
+const PCFG={"place": "郵局", "ic": "🏤", "door": {"text": "腓立比路 4段 6號 7樓", "say": "腓立比路，四段，六號，七樓。", "hint": "腓立比路", "story": "我心裡煩得要命，抱著一大包煩惱去郵局：腓立比路四段六號七樓，也就是腓立比書四章六到七節。"}, "stops": [{"n": "門口", "ic": "🎒", "em": [["🎒", "門口"]], "pic": "一進門，警衛就叫我把那一大包煩惱放下，他說。", "hint": "放下包袱", "v": "應當一無掛慮，", "story": "一進門，警衛就叫我把那一大包煩惱放下，他說：應當一無掛慮，"}, {"n": "填單台", "ic": "📝", "em": [["📝", "填單台"]], "pic": "櫃員給我三張單子，分別寫著禱告、祈求和感謝，說。", "hint": "填三張單子", "v": "只要凡事藉著禱告、祈求，和感謝，", "story": "櫃員給我三張單子，分別寫著禱告、祈求和感謝，說：只要凡事藉著禱告、祈求，和感謝，"}, {"n": "櫃台", "ic": "✉️", "em": [["✉️", "櫃台"]], "pic": "我把單子寄出去，收件人寫著神，櫃員說，這樣就對了。", "hint": "寄信給神", "v": "將你們所要的告訴神。", "story": "我把單子寄出去，收件人寫著神，櫃員說，這樣就對了：將你們所要的告訴神。"}, {"n": "領包裹", "ic": "📦", "em": [["📦", "領包裹"]], "pic": "過沒多久，天上寄來一個超大包裹，打開一看，是。", "hint": "天上寄來的平安", "v": "神所賜、出人意外的平安", "story": "過沒多久，天上寄來一個超大包裹，打開一看，是：神所賜、出人意外的平安"}, {"n": "警衛", "ic": "💂", "em": [["💂", "警衛"]], "pic": "出門時警衛向我敬禮，說這份平安。", "hint": "警衛敬禮", "v": "必在基督耶穌裡保守你們的心懷意念。", "story": "出門時警衛向我敬禮，說這份平安：必在基督耶穌裡保守你們的心懷意念。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -707,7 +708,7 @@ function palace(){
       const full=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div><div class="vv kai">'+palVHtml(i)+'</div>';
       if(R===0){
         if(p.story){
-          add(()=>{map(i);card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic story">'+p.story.replace(/：([^：]*)$/,'：<b class="kai">$1</b>')+'</div>')},'@'+p.story,450,1.1);
+          add(()=>{map(i);const sh=p.ref?p.story.replace(/：(.*)$/,'：<b class="kai">$1</b>'):p.story.slice(0,p.story.length-p.v.length)+'<b class="kai">'+p.v+'</b>';card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic story">'+sh+'</div>')},'@'+p.story,450,1.1);
         }else{
         const last=PAL.length-1,conn=p.ref?'門牌是，':(i===1?'首先，':i===last?'最後，':['接著，','然後，','再來，'][(i-2)%3]);
         add(()=>{map(i);card(full())},conn+picSay(p),250,1.1);
@@ -777,7 +778,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
