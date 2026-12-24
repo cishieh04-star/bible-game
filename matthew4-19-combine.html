@@ -241,6 +241,7 @@ button{cursor:pointer}
   <div class="lineTip inLine">📱 你現在是在 LINE 裡面開啟，可能沒有聲音，紀錄也可能不見。<br>請點右上角「⋮」或「⋯」→ 選「用預設瀏覽器開啟」。</div>
   <div class="hubGrid"><div class="colL">
   <div id="todayBox"></div>
+  <button class="card d" id="btnFree" style="margin-top:.8rem"><div class="em">🗺️</div><div class="t">自己按圖聯想</div><div class="d">按全景圖上的任何一站，自己想一想，再看經文。</div></button>
   <a class="card y ytTop" href="https://www.youtube.com/shorts/ppNrAzjWFrk" target="_blank" rel="noopener">
       <div class="em">🎥</div><div class="t">看複習短影音（YouTube）</div><div class="d">看一段短影音，複習這節經文。</div></a>
   <div class="panel">
@@ -638,6 +639,7 @@ function recite(){
 }
 
 
+
 /* ===PALACE-START=== */
 const PCFG={"place": "漁港", "ic": "⚓", "door": {"text": "馬太福音路 4巷 19號", "say": "馬太福音路，四巷，十九號。", "hint": "馬太福音路"}, "stops": [{"n": "碼頭", "ic": "⚓", "em": [["⚓", "碼頭"], ["👋", "耶穌招手"]], "pic": "在碼頭，耶穌對你招手。", "hint": "耶穌招手", "v": "耶穌對他們說：「來跟從我，"}, {"n": "漁船", "ic": "🛶", "em": [["🛶", "漁船"], ["🕸️", "網子"], ["👥", "滿滿的人"]], "pic": "在漁船上拉起網子，網裡滿滿是人。", "hint": "網裡都是人", "v": "我要叫你們得人如得魚一樣。」"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
@@ -653,7 +655,7 @@ function palLen(i){return palV(i).replace(/[^\u4e00-\u9fff]/g,'').length}
 function palWait(i){return Math.round(Math.max(2500,1300+palLen(i)*170*(0.53/rateNow())))}
 function palGap(i){return Math.round((600+palLen(i)*40)*(0.53/rateNow()))}
 /* 全景：這個地方的路線（下排由左到右，上排由右到左） */
-function panoSVG(cur){
+function panoSVG(cur,click){
   const n=PAL.length,rows=n<=3?1:2,cols=rows===1?n:Math.ceil(n/2),W=cols*120,H=rows===1?165:265,top=58;
   const xy=i=>{const r=rows===1?0:(i<cols?1:0),c=rows===1?i:(i<cols?i:2*cols-1-i);return [60+c*120,top+52+r*102]};
   let h='<svg class="pano" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+PCFG.place+'的全景">'+
@@ -661,7 +663,7 @@ function panoSVG(cur){
    '<text x="'+(W/2)+'" y="'+(top-12)+'" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">'+PCFG.ic+' '+PCFG.place+'</text>'+
    '<polyline points="'+PAL.map((p,i)=>xy(i).join(',')).join(' ')+'" fill="none" stroke="#d9a441" stroke-width="4" stroke-dasharray="7 6"/>';
   PAL.forEach((p,i)=>{const q=xy(i),x=q[0],y=q[1],on=i===cur,dim=cur>=0&&!on;
-    h+='<g opacity="'+(dim?0.45:1)+'">'+
+    h+='<g opacity="'+(dim?0.45:1)+'"'+(click?' data-i="'+i+'" style="cursor:pointer"':'')+'>'+
      '<rect x="'+(x-55)+'" y="'+(y-45)+'" width="110" height="90" rx="12" fill="'+(on?'#fde9b8':'#ffffff')+'" stroke="'+(on?'#b9832a':'#e6dcc6')+'" stroke-width="'+(on?4:2)+'"/>'+
      '<circle cx="'+(x-42)+'" cy="'+(y-32)+'" r="10" fill="'+(on?'#b9832a':'#3d5a80')+'"/><text x="'+(x-42)+'" y="'+(y-27.5)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">'+(i||'牌')+'</text>'+
      '<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" font-size="28">'+p.ic+'</text>'+
@@ -690,7 +692,7 @@ function palace(){
       const full=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div><div class="vv kai">'+palVHtml(i)+'</div>';
       if(R===0){
         if(p.story){
-          add(()=>{map(i);card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic story">'+p.story.replace(/：(.*)$/,'：<b class="kai">$1</b>')+'</div>')},'@'+p.story,450,1.1);
+          add(()=>{map(i);card('<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic story">'+p.story.replace(/：([^：]*)$/,'：<b class="kai">$1</b>')+'</div>')},'@'+p.story,450,1.1);
         }else{
         const last=PAL.length-1,conn=p.ref?'門牌是，':(i===1?'首先，':i===last?'最後，':['接著，','然後，','再來，'][(i-2)%3]);
         add(()=>{map(i);card(full())},conn+picSay(p),250,1.1);
@@ -720,6 +722,32 @@ function palace(){
   }
   next();
 }
+
+/* ================= 自己按圖聯想：按全景圖上的任何一站 ================= */
+function openFree(){unlockAudio();hush();run++;MODE='free';D.classList.add('on');updSnd();paintSpd();palFree()}
+function palFree(){
+  const r=++run;let cur=-1;
+  DIN.innerHTML='<div class="palGrid"><div class="palL"><div id="pMap"></div></div><div class="palR"><div class="say">🗺️ 自己按圖聯想</div>'+
+    '<div class="palCard" id="pCard"></div><div class="row"><button class="btn ghost" id="fPrev">◀ 上一站</button><button class="btn ghost" id="fNext">下一站 ▶</button></div>'+
+    '<div class="note">按全景圖上的任何一站，看著圖自己想一想，再按「看經文」對答案。</div></div></div>';
+  try{window.scrollTo(0,0);document.querySelector('#daily .scr').scrollTop=0}catch(e){}
+  const mapEl=document.getElementById('pMap'),cardEl=document.getElementById('pCard');
+  const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
+  const draw=()=>{mapEl.innerHTML=panoSVG(cur,1)};
+  function show(i){if(r!==run)return;hush();cur=i;draw();const p=PAL[i];
+    cardEl.className='palCard';
+    cardEl.innerHTML='<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div><div class="vv q" id="fV">？　想一想…</div>'+
+      '<div class="row"><button class="btn" id="fShow">👀 看經文</button><button class="btn ghost" id="fAgain">🔊 再聽一次</button></div>';
+    const say=()=>{hush();speak(p.picSay||p.pic.replace(/<[^>]+>/g,''))};
+    document.getElementById('fShow').onclick=()=>{const v=document.getElementById('fV');v.className='vv kai';v.innerHTML=palVHtml(i);hush();speak(palVSay(i))};
+    document.getElementById('fAgain').onclick=say;
+    say();}
+  mapEl.onclick=e=>{const g=e.target.closest&&e.target.closest('g[data-i]');if(g)show(+g.getAttribute('data-i'))};
+  document.getElementById('fPrev').onclick=()=>show(cur<=0?PAL.length-1:cur-1);
+  document.getElementById('fNext').onclick=()=>show(cur<0||cur>=PAL.length-1?0:cur+1);
+  draw();cardEl.className='palCard';cardEl.innerHTML='<div class="pl">'+PCFG.ic+' '+PCFG.place+'</div><div class="pic">請按上面全景圖的任何一站。</div>';
+}
+setTimeout(()=>{const b=document.getElementById('btnFree');if(b)b.onclick=openFree},0);
 /* ===PALACE-END=== */
 function finish(){
   hush();run++;const first=!doneToday();addPlay(MODE);
@@ -731,7 +759,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
