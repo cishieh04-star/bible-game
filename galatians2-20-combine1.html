@@ -211,6 +211,7 @@ button{cursor:pointer}
 .doorSign{display:inline-block;background:#2c4463;color:#fff;border:4px solid #d9a441;border-radius:.7rem;padding:.4rem .9rem;font-size:1.5rem;font-weight:900;line-height:1.4}
 @media (max-width:420px){.palCard .ems div{font-size:2.6rem}.palCard .vv{font-size:1.6rem}.palCard .pl{font-size:1.4rem}}
 .palCard .pic.story{font-size:1.25rem;line-height:1.75;text-align:left}.palCard .pic.story b{color:#7a3d00;font-size:1.3rem}
+.palRd b{cursor:pointer;font-size:1.05rem!important;padding:.35rem .8rem!important;border:2px solid transparent}.palRd b:hover{border-color:var(--blue)}
 </style></head><body>
 
 <!-- ===== 首頁 ===== -->
@@ -641,11 +642,14 @@ function recite(){
 
 
 
+
 /* ===PALACE-START=== */
 const PCFG={"place": "戶政事務所", "ic": "🏢", "door": {"text": "加拉太路 2巷 20號", "say": "加拉太路，二巷，二十號。", "hint": "加拉太路"}, "stops": [{"n": "抽號碼牌", "ic": "🎫", "em": [["🎫", "號碼牌"], ["✝️", "十字架"]], "pic": "號碼牌上印著十字架。", "hint": "號碼牌的十字架", "v": "我已經與基督同釘十字架，"}, {"n": "櫃台", "ic": "🗂️", "em": [["🧑‍💼", "櫃台人員"], ["❌", "舊身分註銷"]], "pic": "櫃台說：舊的身分已經註銷了。", "hint": "舊身分註銷", "v": "現在活著的不再是我，"}, {"n": "新身分證", "ic": "🪪", "em": [["🪪", "新身分證"], ["✝️", "耶穌的照片"]], "pic": "新身分證上，是耶穌的照片。", "hint": "耶穌的照片", "v": "乃是基督在我裡面活著。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
-  .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story})));
+  .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
+/* 第三、四圈串場：先看門牌、首先…、接著…、最後… */
+function palConn(i){const last=PAL.length-1;return i===1?'首先，':i===last?'最後，':['接著，','然後，','再來，'][(i-2)%3]}
 /* 整句一起念（不在逗號切開），故事才會通順 */
 function speakOne(t,cb,f){Q.push({t:sayFix(t),f:f||1,cb:cb});if(!busy)runQ()}
 function palV(i){return PAL[i].ref?REF.replace('-','～'):PAL[i].v}
@@ -680,12 +684,14 @@ function palace(){
   const rounds=[0,1,2,3],RL=['第一圈：先走一趟','第二圈：帶著聯想','第三圈：自己想','第四圈：看提示'];
   const st=[];
   const map=c=>{document.getElementById('pMap').innerHTML=panoSVG(c)};
-  const rd=k=>{document.getElementById('pRd').innerHTML=rounds.map(x=>'<b class="'+(x===k?'c':rounds.indexOf(x)<rounds.indexOf(k)?'d':'')+'">'+RL[x].slice(0,3)+'</b>').join('')};
+  const rd=k=>{document.getElementById('pRd').innerHTML=rounds.map(x=>'<b data-r="'+x+'" class="'+(x===k?'c':rounds.indexOf(x)<rounds.indexOf(k)?'d':'')+'">'+RL[x].slice(0,3)+'</b>').join('')};
+  const rStart={};
   const card=(h,big)=>{const c=document.getElementById('pCard');c.className='palCard'+(big?' big':'');c.innerHTML=h};
   const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
   const add=(show,say,w,f)=>st.push({show,say,w,f});
   const picSay=p=>p.picSay||p.pic.replace(/<[^>]+>/g,'');
   rounds.forEach(R=>{
+    rStart[R]=st.length;
     add(()=>{rd(R);map(-1);document.getElementById('pSay').textContent=RL[R];card('<div class="pl">'+RL[R]+'</div><div class="pic">'+
       ['像說故事一樣，用普通的速度，把'+PCFG.place+'從頭到尾走一趟。','每一站先想像畫面，再聽經文。','我只說地點，請你在心裡說出經文，幾秒後再告訴你答案。','只剩下地點和一個小提示，請你自己說出來。'][R]+'</div>',true)},
       (R===0&&PCFG.door.story)?null:['像說故事一樣，走一趟'+PCFG.place+'。','第二圈，跟著畫面聯想。','第三圈，自己想。','第四圈，看提示。'][R],R===0&&PCFG.door.story?300:500);
@@ -703,7 +709,7 @@ function palace(){
         add(()=>{card(full())},palVSay(i),()=>palGap(i));
       }else{
         const head=()=>'<div class="pl">'+p.ic+' '+p.pl+'</div>'+(R===2?emH(i):'<div class="hint">💡 '+p.hint+'</div>');
-        add(()=>{map(i);card(head()+'<div class="vv q">？　想一想…</div>',R===3)},R===3?p.hint+'。':(p.ref?'門牌。':p.pl+'。'),()=>palWait(i));
+        add(()=>{map(i);card(head()+'<div class="vv q">？　想一想…</div>',R===3)},'@'+(p.ref?(R===3?'先看門牌，'+p.hint+'。':'先看門牌。'):palConn(i)+p.go+(R===3?'，'+p.hint:'')+'。'),()=>palWait(i));
         add(()=>{card(head()+'<div class="vv kai">'+palVHtml(i)+'</div>',R===3)},palVSay(i),()=>palGap(i));
       }
     });
@@ -712,6 +718,8 @@ function palace(){
   CL.forEach(c=>add(null,c.w.join('')+c.p,250));
   add(null,REF_SAY+'。',800);
   let k=0;
+  rd(rounds[0]);
+  document.getElementById('pRd').onclick=e=>{const b=e.target.closest&&e.target.closest('b[data-r]');if(!b)return;hush();palTok++;palPaused=false;document.getElementById('pPause').textContent='⏸ 暫停';k=rStart[+b.getAttribute('data-r')];next()};
   const pb=document.getElementById('pPause');
   pb.onclick=()=>{palPaused=!palPaused;pb.textContent=palPaused?'▶ 繼續':'⏸ 暫停';if(palPaused)hush();else{palTok++;k=Math.max(0,k-1);next()}};
   document.getElementById('pSkip').onclick=()=>{hush();palTok++;if(palPaused){palPaused=false;pb.textContent='⏸ 暫停'}next()};
@@ -760,7 +768,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
