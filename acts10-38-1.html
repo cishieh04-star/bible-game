@@ -98,6 +98,46 @@
             .punctuation { font-size: 14px; }
         }
     </style>
+<script>
+/* 聖經園地：Google 錄好的語音（audio-chinese）。手機要唸的中文句子如果有錄音，就改播錄音；沒有錄音就照原本用手機的聲音。 */
+(function(){
+  var NAME='bible-acts10-38-1';
+  var G={dir:'https://cishieh04-star.github.io/audio-chinese/audio/'+NAME+'/',man:null,bad:{},el:null,cur:null};
+  G.key=function(s){var x=0x811c9dc5;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)};
+  try{fetch(G.dir+'manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.keys){G.man={};j.keys.forEach(function(k){G.man[k]=1})}}).catch(function(){})}catch(e){}
+  window.__bibleGV=G;
+  function stop(fire){var u=G.cur;G.cur=null;if(G.el){try{G.el.onended=G.el.onerror=null;G.el.pause()}catch(e){}}if(fire&&u){try{u.onend&&u.onend({})}catch(e){}}}
+  function patch(w){
+    try{var ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=1;
+      var sp=ss.speak.bind(ss),cc=ss.cancel.bind(ss),pa=ss.pause.bind(ss),re=ss.resume.bind(ss);
+      ss.speak=function(u){
+        try{var t=String(u&&u.text||'').trim();
+          if(t&&u.volume!==0&&!/^en/i.test(u.lang||'')&&G.man){var k=G.key(t);
+            if(G.man[k]&&!G.bad[k]){
+              stop(false);if(!G.el)G.el=new Audio();var a=G.el,done=false;G.cur=u;
+              var fin=function(){if(done)return;done=true;if(G.cur===u)G.cur=null;try{u.onend&&u.onend({})}catch(e){}};
+              a.onended=fin;a.onerror=function(){if(done)return;done=true;G.bad[k]=1;if(G.cur===u)G.cur=null;sp(u)};
+              a.src=G.dir+k+'.mp3';var r=Math.max(.5,Math.min(2,(u.rate||1)));try{a.defaultPlaybackRate=r;a.playbackRate=r;a.preservesPitch=true}catch(e){}
+              try{u.onstart&&u.onstart({})}catch(e){}
+              var p=a.play();if(p&&p.catch)p.catch(function(){a.onerror&&a.onerror()});return}}
+        }catch(e){}
+        return sp(u)};
+      ss.cancel=function(){stop(true);return cc()};
+      ss.pause=function(){if(G.cur&&G.el)try{G.el.pause()}catch(e){}return pa()};
+      ss.resume=function(){if(G.cur&&G.el)try{G.el.play()}catch(e){}return re()};
+      ['speaking','pending'].forEach(function(nm){try{var pd=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(ss),nm);Object.defineProperty(ss,nm,{configurable:true,get:function(){if(nm==='speaking'&&G.cur)return true;try{return pd&&pd.get?pd.get.call(ss):false}catch(e){return false}}})}catch(e){}});
+    }catch(e){}
+  }
+  patch(window);
+  /* 遊戲放在 iframe 裡的（活潑版／靜態版）：iframe 載入後也一起換成錄音 */
+  var hook=function(f){if(f.__gvh)return;f.__gvh=1;f.addEventListener('load',function(){try{patch(f.contentWindow)}catch(e){}})};
+  var scan=function(){try{document.querySelectorAll('iframe').forEach(hook)}catch(e){}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
+  try{new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+  var un=function(){try{if(!G.el){G.el=new Audio()}if(G.cur)return;G.el.muted=true;G.el.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';var p=G.el.play();if(p&&p.catch)p.catch(function(){});G.el.muted=false}catch(e){}document.removeEventListener('pointerdown',un,true)};
+  document.addEventListener('pointerdown',un,true);
+})();
+</script>
 </head>
 <body>
 
