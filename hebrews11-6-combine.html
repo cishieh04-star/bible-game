@@ -641,8 +641,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "尋寶活動", "ic": "🗺️", "door": {"text": "希伯來路 11段 6號", "say": "希伯來路，十一段，六號。", "hint": "希伯來路", "story": "社區活動中心辦尋寶活動：希伯來路十一段六號，也就是希伯來書十一章六節。"}, "stops": [{"n": "報名處", "ic": "🙅", "em": [["🙅", "報名處"]], "pic": "報名處說，不相信有寶藏的人不能參加，因為。", "hint": "不信不能玩", "v": "人非有信，就不能得神的喜悅；", "story": "報名處說，不相信有寶藏的人不能參加，因為：人非有信，就不能得神的喜悅；"}, {"n": "地圖", "ic": "🗺️", "em": [["🗺️", "地圖"]], "pic": "主辦人發給我一張地圖，一再提醒。", "hint": "相信有寶藏", "v": "因為到神面前來的人必須信有神，", "story": "主辦人發給我一張地圖，一再提醒：因為到神面前來的人必須信有神，"}, {"n": "寶箱", "ic": "🏆", "em": [["🏆", "寶箱"]], "pic": "我照著地圖一直找，終於挖到寶箱，主辦人說，就是要。", "hint": "挖到寶箱", "v": "且信他賞賜那尋求他的人。", "story": "我照著地圖一直找，終於挖到寶箱，主辦人說，就是要：且信他賞賜那尋求他的人。"}]};
+const PCFG={"place": "尋寶活動", "ic": "🗺️", "door": {"text": "希伯來路 11段 6號", "say": "希伯來路，十一段，六號。", "hint": "希伯來路", "story": "社區活動中心辦尋寶活動，我也去湊熱鬧：希伯來路十一段六號，也就是希伯來書十一章六節。"}, "stops": [{"n": "報名處", "ic": "🙅", "em": [["🙅", "報名處"]], "pic": "報名處說，不相信有寶藏的人不能參加，因為。", "hint": "不信不能玩", "v": "人非有信，就不能得神的喜悅；", "story": "報名處說，不相信有寶藏的人不能參加，因為：人非有信，就不能得神的喜悅；"}, {"n": "地圖", "ic": "🗺️", "em": [["🗺️", "地圖"]], "pic": "主辦人發給我一張藏寶圖，一再叮嚀。", "hint": "相信有寶藏", "v": "因為到神面前來的人必須信有神，", "story": "主辦人發給我一張藏寶圖，一再叮嚀：因為到神面前來的人必須信有神，"}, {"n": "寶箱", "ic": "🏆", "em": [["🏆", "寶箱"]], "pic": "我照著藏寶圖一直挖，終於挖到寶箱，主辦人說，就是要。", "hint": "挖到寶箱", "v": "且信他賞賜那尋求他的人。", "story": "我照著藏寶圖一直挖，終於挖到寶箱，主辦人說，就是要：且信他賞賜那尋求他的人。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -767,7 +768,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

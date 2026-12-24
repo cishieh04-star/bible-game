@@ -642,8 +642,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "浴室", "ic": "🪞", "door": {"text": "使徒行傳路 24段 16號", "say": "使徒行傳路，二十四段，十六號。", "hint": "使徒行傳路", "story": "早上起床，我走進浴室：使徒行傳路二十四段十六號，也就是使徒行傳二十四章十六節。"}, "stops": [{"n": "鏡子", "ic": "💪", "em": [["💪", "鏡子"]], "pic": "我對著鏡子替自己打氣，說今天也要好好過，這叫。", "hint": "替自己打氣", "v": "我因此自己勉勵，", "story": "我對著鏡子替自己打氣，說今天也要好好過，這叫：我因此自己勉勵，"}, {"n": "窗外", "ic": "☀️", "em": [["☀️", "窗外"]], "pic": "打開窗戶，抬頭看天，低頭看路上的人，提醒自己。", "hint": "看天也看人", "v": "對神對人，", "story": "打開窗戶，抬頭看天，低頭看路上的人，提醒自己：對神對人，"}, {"n": "洗臉", "ic": "🧼", "em": [["🧼", "洗臉"]], "pic": "最後把臉洗得乾乾淨淨，出門前提醒自己。", "hint": "洗得乾乾淨淨", "v": "常存無虧的良心。", "story": "最後把臉洗得乾乾淨淨，出門前提醒自己：常存無虧的良心。"}]};
+const PCFG={"place": "浴室", "ic": "🪞", "door": {"text": "使徒行傳路 24段 16號", "say": "使徒行傳路，二十四段，十六號。", "hint": "使徒行傳路", "story": "清晨，鬧鐘一響，我走進浴室：使徒行傳路二十四段十六號，也就是使徒行傳二十四章十六節。"}, "stops": [{"n": "鏡子", "ic": "💪", "em": [["💪", "鏡子"]], "pic": "我對著鏡子替自己打氣，說今天也要好好過，這叫。", "hint": "替自己打氣", "v": "我因此自己勉勵，", "story": "我對著鏡子替自己打氣，說今天也要好好過，這叫：我因此自己勉勵，"}, {"n": "窗外", "ic": "☀️", "em": [["☀️", "窗外"]], "pic": "推開窗戶，抬頭看天，低頭看路上的人，提醒自己。", "hint": "看天也看人", "v": "對神對人，", "story": "推開窗戶，抬頭看天，低頭看路上的人，提醒自己：對神對人，"}, {"n": "洗臉", "ic": "🧼", "em": [["🧼", "洗臉"]], "pic": "最後把臉洗得乾乾淨淨，出門前提醒自己。", "hint": "洗得乾乾淨淨", "v": "常存無虧的良心。", "story": "最後把臉洗得乾乾淨淨，出門前提醒自己：常存無虧的良心。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -768,7 +769,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

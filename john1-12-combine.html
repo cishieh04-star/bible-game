@@ -643,8 +643,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "育幼院", "ic": "🏠", "door": {"text": "約翰福音路 1段 12號", "say": "約翰福音路，一段，十二號。", "hint": "約翰福音路", "story": "我小時候住在育幼院：約翰福音路一段十二號，也就是約翰福音一章十二節。"}, "stops": [{"n": "大門", "ic": "🚪", "em": [["🚪", "大門"]], "pic": "有一天，一位父親來看我，我開門歡迎他，院長說，好孩子。", "hint": "歡迎父親", "v": "凡接待他的，", "story": "有一天，一位父親來看我，我開門歡迎他，院長說，好孩子：凡接待他的，"}, {"n": "會客室", "ic": "💬", "em": [["💬", "會客室"]], "pic": "他把名片給我，我一看名字就相信他，院長點點頭說，這樣的孩子。", "hint": "相信他的名", "v": "就是信他名的人，", "story": "他把名片給我，我一看名字就相信他，院長點點頭說，這樣的孩子：就是信他名的人，"}, {"n": "辦公室", "ic": "✍️", "em": [["✍️", "辦公室"]], "pic": "接著他在辦公室簽下收養文件，因為。", "hint": "簽收養文件", "v": "他就賜他們權柄，", "story": "接著他在辦公室簽下收養文件，因為：他就賜他們權柄，"}, {"n": "走出大門", "ic": "👨‍👧", "em": [["👨‍👧", "走出大門"]], "pic": "我牽著他的手走出大門，從今以後可以叫他爸爸，因為我能。", "hint": "叫他爸爸", "v": "作神的兒女。", "story": "我牽著他的手走出大門，從今以後可以叫他爸爸，因為我能：作神的兒女。"}]};
+const PCFG={"place": "育幼院", "ic": "🏠", "door": {"text": "約翰福音路 1段 12號", "say": "約翰福音路，一段，十二號。", "hint": "約翰福音路", "story": "小時候，我住在山上的育幼院：約翰福音路一段十二號，也就是約翰福音一章十二節。"}, "stops": [{"n": "大門", "ic": "🚪", "em": [["🚪", "大門"]], "pic": "有一天，一位父親來看我，我開門迎接他，院長摸摸我的頭說。", "hint": "歡迎父親", "v": "凡接待他的，", "story": "有一天，一位父親來看我，我開門迎接他，院長摸摸我的頭說：凡接待他的，"}, {"n": "會客室", "ic": "💬", "em": [["💬", "會客室"]], "pic": "他遞給我一張名片，我一看名字就信了他，院長點點頭說，這樣的孩子。", "hint": "相信他的名", "v": "就是信他名的人，", "story": "他遞給我一張名片，我一看名字就信了他，院長點點頭說，這樣的孩子：就是信他名的人，"}, {"n": "辦公室", "ic": "✍️", "em": [["✍️", "辦公室"]], "pic": "接著他在辦公室簽下收養文件，因為。", "hint": "簽收養文件", "v": "他就賜他們權柄，", "story": "接著他在辦公室簽下收養文件，因為：他就賜他們權柄，"}, {"n": "走出大門", "ic": "👨‍👧", "em": [["👨‍👧", "走出大門"]], "pic": "我牽著他的手走出大門，從此可以叫他爸爸，因為我能。", "hint": "叫他爸爸", "v": "作神的兒女。", "story": "我牽著他的手走出大門，從此可以叫他爸爸，因為我能：作神的兒女。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -769,7 +770,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

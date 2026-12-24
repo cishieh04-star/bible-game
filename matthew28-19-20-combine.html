@@ -645,8 +645,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "河邊洗禮", "ic": "🏞️", "door": {"text": "馬太福音路 28段 19號 20樓", "say": "馬太福音路，二十八段，十九號，二十樓。", "hint": "馬太福音路", "story": "主日下午，教會在河邊舉辦洗禮：馬太福音路二十八段十九號二十樓，也就是馬太福音二十八章十九到二十節。"}, "stops": [{"n": "集合", "ic": "🎒", "em": [["🎒", "集合"]], "pic": "牧師揹起背包說，聽完講道別只坐著。", "hint": "揹起背包", "v": "所以，你們要去，", "story": "牧師揹起背包說，聽完講道別只坐著：所以，你們要去，"}, {"n": "村莊", "ic": "🌏", "em": [["🌏", "村莊"]], "pic": "我們走到村子裡，邀請各國的人來，就是。", "hint": "邀請各國的人", "v": "使萬民作我的門徒，", "story": "我們走到村子裡，邀請各國的人來，就是：使萬民作我的門徒，"}, {"n": "河邊", "ic": "💧", "em": [["💧", "河邊"]], "pic": "在河邊，牧師把他們浸到水裡，口裡說。", "hint": "浸到水裡", "v": "奉父、子、聖靈的名給他們施洗。", "story": "在河邊，牧師把他們浸到水裡，口裡說：奉父、子、聖靈的名給他們施洗。"}, {"n": "樹下", "ic": "📖", "em": [["📖", "樹下"]], "pic": "洗完後，大家坐在樹下，牧師一條一條教。", "hint": "一條一條教", "v": "凡我所吩咐你們的，都教訓他們遵守，", "story": "洗完後，大家坐在樹下，牧師一條一條教：凡我所吩咐你們的，都教訓他們遵守，"}, {"n": "夕陽", "ic": "🌅", "em": [["🌅", "夕陽"]], "pic": "太陽下山了，耶穌好像就站在我們中間說。", "hint": "一直同在", "v": "我就常與你們同在，直到世界的末了。", "story": "太陽下山了，耶穌好像就站在我們中間說：我就常與你們同在，直到世界的末了。"}]};
+const PCFG={"place": "河邊洗禮", "ic": "🏞️", "door": {"text": "馬太福音路 28段 19號 20樓", "say": "馬太福音路，二十八段，十九號，二十樓。", "hint": "馬太福音路", "story": "主日下午，教會在河邊舉辦洗禮：馬太福音路二十八段十九號二十樓，也就是馬太福音二十八章十九到二十節。"}, "stops": [{"n": "集合", "ic": "🎒", "em": [["🎒", "集合"]], "pic": "牧師揹起背包說，聽完講道別只坐著。", "hint": "揹起背包", "v": "所以，你們要去，", "story": "牧師揹起背包說，聽完講道別只坐著：所以，你們要去，"}, {"n": "村莊", "ic": "🌏", "em": [["🌏", "村莊"]], "pic": "我們走進村子，邀請各國的人來，就是。", "hint": "邀請各國的人", "v": "使萬民作我的門徒，", "story": "我們走進村子，邀請各國的人來，就是：使萬民作我的門徒，"}, {"n": "河邊", "ic": "💧", "em": [["💧", "河邊"]], "pic": "在河邊，牧師把他們浸到水裡，口中說。", "hint": "浸到水裡", "v": "奉父、子、聖靈的名給他們施洗。", "story": "在河邊，牧師把他們浸到水裡，口中說：奉父、子、聖靈的名給他們施洗。"}, {"n": "樹下", "ic": "📖", "em": [["📖", "樹下"]], "pic": "洗完後，大家坐在大樹下，牧師一條一條教。", "hint": "一條一條教", "v": "凡我所吩咐你們的，都教訓他們遵守，", "story": "洗完後，大家坐在大樹下，牧師一條一條教：凡我所吩咐你們的，都教訓他們遵守，"}, {"n": "夕陽", "ic": "🌅", "em": [["🌅", "夕陽"]], "pic": "夕陽西下，耶穌彷彿就站在我們中間說。", "hint": "一直同在", "v": "我就常與你們同在，直到世界的末了。", "story": "夕陽西下，耶穌彷彿就站在我們中間說：我就常與你們同在，直到世界的末了。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -771,7 +772,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

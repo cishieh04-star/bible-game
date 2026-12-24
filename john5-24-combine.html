@@ -644,8 +644,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "法院", "ic": "⚖️", "door": {"text": "約翰福音路 5段 24號", "say": "約翰福音路，五段，二十四號。", "hint": "約翰福音路", "story": "我收到法院通知，緊張地走進法庭：約翰福音路五段二十四號，也就是約翰福音五章二十四節。"}, "stops": [{"n": "法庭", "ic": "👨‍⚖️", "em": [["👨‍⚖️", "法庭"]], "pic": "法官敲了一下槌子，清清楚楚地說。", "hint": "法官說清楚", "v": "我實實在在的告訴你們，", "story": "法官敲了一下槌子，清清楚楚地說：我實實在在的告訴你們，"}, {"n": "證人席", "ic": "🙋", "em": [["🙋", "證人席"]], "pic": "他指著證人席說，凡是。", "hint": "聽話又相信", "v": "那聽我話、又信差我來者的，", "story": "他指著證人席說，凡是：那聽我話、又信差我來者的，"}, {"n": "法官席", "ic": "📜", "em": [["📜", "法官席"]], "pic": "法官把一張證書遞給我，上面寫著。", "hint": "永生證書", "v": "就有永生，", "story": "法官把一張證書遞給我，上面寫著：就有永生，"}, {"n": "宣判", "ic": "🔨", "em": [["🔨", "宣判"]], "pic": "槌子一敲，法官宣判，從此。", "hint": "宣判無罪", "v": "不至於定罪，", "story": "槌子一敲，法官宣判，從此：不至於定罪，"}, {"n": "走出法院", "ic": "☀️", "em": [["☀️", "走出法院"]], "pic": "我走出法院，從陰暗的走廊走進陽光下，原來我。", "hint": "走到陽光下", "v": "是已經出死入生了。", "story": "我走出法院，從陰暗的走廊走進陽光下，原來我：是已經出死入生了。"}]};
+const PCFG={"place": "法院", "ic": "⚖️", "door": {"text": "約翰福音路 5段 24號", "say": "約翰福音路，五段，二十四號。", "hint": "約翰福音路", "story": "收到法院通知，我手心冒汗走進法庭：約翰福音路五段二十四號，也就是約翰福音五章二十四節。"}, "stops": [{"n": "法庭", "ic": "👨‍⚖️", "em": [["👨‍⚖️", "法庭"]], "pic": "法官敲下木槌，一字一句地說。", "hint": "法官說清楚", "v": "我實實在在的告訴你們，", "story": "法官敲下木槌，一字一句地說：我實實在在的告訴你們，"}, {"n": "證人席", "ic": "🙋", "em": [["🙋", "證人席"]], "pic": "他指著證人席說，凡是。", "hint": "聽話又相信", "v": "那聽我話、又信差我來者的，", "story": "他指著證人席說，凡是：那聽我話、又信差我來者的，"}, {"n": "法官席", "ic": "📜", "em": [["📜", "法官席"]], "pic": "他把一張證書遞給我，上面寫著。", "hint": "永生證書", "v": "就有永生，", "story": "他把一張證書遞給我，上面寫著：就有永生，"}, {"n": "宣判", "ic": "🔨", "em": [["🔨", "宣判"]], "pic": "木槌再一敲，法官宣判，從此。", "hint": "宣判無罪", "v": "不至於定罪，", "story": "木槌再一敲，法官宣判，從此：不至於定罪，"}, {"n": "走出法院", "ic": "☀️", "em": [["☀️", "走出法院"]], "pic": "我走出法院，從陰暗的走廊踏進陽光裡，原來我。", "hint": "走到陽光下", "v": "是已經出死入生了。", "story": "我走出法院，從陰暗的走廊踏進陽光裡，原來我：是已經出死入生了。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -770,7 +771,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

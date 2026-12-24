@@ -642,8 +642,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "婦產科", "ic": "👶", "door": {"text": "羅馬路 4段 20號 21樓", "say": "羅馬路，四段，二十號，二十一樓。", "hint": "羅馬路", "story": "我陪亞伯拉罕爺爺去婦產科：羅馬路四段二十號二十一樓，也就是羅馬書四章二十到二十一節。"}, "stops": [{"n": "候診區", "ic": "🌟", "em": [["🌟", "候診區"]], "pic": "他一直看著手上寫著應許的卡片，雖然已經一百歲了，還是。", "hint": "看著應許", "v": "並且仰望神的應許，", "story": "他一直看著手上寫著應許的卡片，雖然已經一百歲了，還是：並且仰望神的應許，"}, {"n": "診間", "ic": "🧓", "em": [["🧓", "診間"]], "pic": "醫生說機會很小，他卻搖搖頭。", "hint": "一點都不懷疑", "v": "總沒有因不信心裡起疑惑，", "story": "醫生說機會很小，他卻搖搖頭：總沒有因不信心裡起疑惑，"}, {"n": "超音波", "ic": "💓", "em": [["💓", "超音波"]], "pic": "看到超音波上小小的心跳，他笑了。", "hint": "看到心跳", "v": "反倒因信心裡得堅固，", "story": "看到超音波上小小的心跳，他笑了：反倒因信心裡得堅固，"}, {"n": "產房外", "ic": "🙌", "em": [["🙌", "產房外"]], "pic": "寶寶的哭聲一響，他高舉雙手。", "hint": "高舉雙手", "v": "將榮耀歸給神，", "story": "寶寶的哭聲一響，他高舉雙手：將榮耀歸給神，"}, {"n": "抱寶寶", "ic": "👶", "em": [["👶", "抱寶寶"]], "pic": "抱著寶寶，他說，我早就知道。", "hint": "早就知道", "v": "且滿心相信神所應許的必能做成。", "story": "抱著寶寶，他說，我早就知道：且滿心相信神所應許的必能做成。"}]};
+const PCFG={"place": "婦產科", "ic": "👶", "door": {"text": "羅馬路 4段 20號 21樓", "say": "羅馬路，四段，二十號，二十一樓。", "hint": "羅馬路", "story": "我陪一百歲的亞伯拉罕爺爺去婦產科：羅馬路四段二十號二十一樓，也就是羅馬書四章二十到二十一節。"}, "stops": [{"n": "候診區", "ic": "🌟", "em": [["🌟", "候診區"]], "pic": "他緊握著寫著應許的卡片，雖然已經一百歲了，還是。", "hint": "看著應許", "v": "並且仰望神的應許，", "story": "他緊握著寫著應許的卡片，雖然已經一百歲了，還是：並且仰望神的應許，"}, {"n": "診間", "ic": "🧓", "em": [["🧓", "診間"]], "pic": "醫生說機會很小，他卻搖搖頭。", "hint": "一點都不懷疑", "v": "總沒有因不信心裡起疑惑，", "story": "醫生說機會很小，他卻搖搖頭：總沒有因不信心裡起疑惑，"}, {"n": "超音波", "ic": "💓", "em": [["💓", "超音波"]], "pic": "超音波上出現小小的心跳，他笑了。", "hint": "看到心跳", "v": "反倒因信心裡得堅固，", "story": "超音波上出現小小的心跳，他笑了：反倒因信心裡得堅固，"}, {"n": "產房外", "ic": "🙌", "em": [["🙌", "產房外"]], "pic": "寶寶的哭聲一響，他高舉雙手。", "hint": "高舉雙手", "v": "將榮耀歸給神，", "story": "寶寶的哭聲一響，他高舉雙手：將榮耀歸給神，"}, {"n": "抱寶寶", "ic": "👶", "em": [["👶", "抱寶寶"]], "pic": "抱著寶寶，他說，我早就知道。", "hint": "早就知道", "v": "且滿心相信神所應許的必能做成。", "story": "抱著寶寶，他說，我早就知道：且滿心相信神所應許的必能做成。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -768,7 +769,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

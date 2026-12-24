@@ -641,8 +641,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "健身房", "ic": "🏋️", "door": {"text": "腓立比路 4段 13號", "say": "腓立比路，四段，十三號。", "hint": "腓立比路", "story": "醫生叫我多運動，我第一次走進健身房：腓立比路四段十三號，也就是腓立比書四章十三節。"}, "stops": [{"n": "教練", "ic": "🧑‍🏫", "em": [["🧑‍🏫", "教練"]], "pic": "我舉不起槓鈴，教練站在背後幫我加力，我說。", "hint": "教練幫我加力", "v": "我靠著那加給我力量的，", "story": "我舉不起槓鈴，教練站在背後幫我加力，我說：我靠著那加給我力量的，"}, {"n": "舉重區", "ic": "🏋️", "em": [["🏋️", "舉重區"]], "pic": "結果槓鈴、啞鈴，連隔壁的大冰箱都舉起來了，真的是。", "hint": "連冰箱都舉起來", "v": "凡事都能做。", "story": "結果槓鈴、啞鈴，連隔壁的大冰箱都舉起來了，真的是：凡事都能做。"}]};
+const PCFG={"place": "健身房", "ic": "🏋️", "door": {"text": "腓立比路 4段 13號", "say": "腓立比路，四段，十三號。", "hint": "腓立比路", "story": "醫生叫我多運動，我第一次走進健身房：腓立比路四段十三號，也就是腓立比書四章十三節。"}, "stops": [{"n": "教練", "ic": "🧑‍🏫", "em": [["🧑‍🏫", "教練"]], "pic": "槓鈴重得舉不起來，教練站在背後托一把，我說。", "hint": "教練幫我加力", "v": "我靠著那加給我力量的，", "story": "槓鈴重得舉不起來，教練站在背後托一把，我說：我靠著那加給我力量的，"}, {"n": "舉重區", "ic": "🏋️", "em": [["🏋️", "舉重區"]], "pic": "結果槓鈴、啞鈴，連隔壁的大冰箱都被我舉起來了，真的是。", "hint": "連冰箱都舉起來", "v": "凡事都能做。", "story": "結果槓鈴、啞鈴，連隔壁的大冰箱都被我舉起來了，真的是：凡事都能做。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -767,7 +768,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

@@ -643,8 +643,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "公園池塘", "ic": "🪨", "door": {"text": "使徒行傳路 1段 8號", "say": "使徒行傳路，一段，八號。", "hint": "使徒行傳路", "story": "我在公園的池塘邊散步：使徒行傳路一段八號，也就是使徒行傳一章八節。"}, "stops": [{"n": "天上", "ic": "🕊️", "em": [["🕊️", "天上"]], "pic": "一隻白鴿從天上飛下來，停在我的頭上，原來。", "hint": "白鴿飛下來", "v": "但聖靈降臨在你們身上，", "story": "一隻白鴿從天上飛下來，停在我的頭上，原來：但聖靈降臨在你們身上，"}, {"n": "丟石頭", "ic": "💪", "em": [["💪", "丟石頭"]], "pic": "我隨手一丟石頭，竟然丟到對岸，原來。", "hint": "丟到對岸", "v": "你們就必得著能力，", "story": "我隨手一丟石頭，竟然丟到對岸，原來：你們就必得著能力，"}, {"n": "第一圈漣漪", "ic": "🌊", "em": [["🌊", "第一圈漣漪"]], "pic": "水面從我腳下泛起一圈漣漪，叫做。", "hint": "腳下的漣漪", "v": "並要在耶路撒冷、猶太全地，", "story": "水面從我腳下泛起一圈漣漪，叫做：並要在耶路撒冷、猶太全地，"}, {"n": "第二圈漣漪", "ic": "🌊", "em": [["🌊", "第二圈漣漪"]], "pic": "再往外一圈，到了。", "hint": "更遠的一圈", "v": "和撒瑪利亞，", "story": "再往外一圈，到了：和撒瑪利亞，"}, {"n": "最外圈", "ic": "🌏", "em": [["🌏", "最外圈"]], "pic": "最後一圈一直擴散到天邊，就是。", "hint": "擴散到天邊", "v": "直到地極，", "story": "最後一圈一直擴散到天邊，就是：直到地極，"}, {"n": "岸邊", "ic": "🗣️", "em": [["🗣️", "岸邊"]], "pic": "岸邊的人都跑來問我怎麼了，我告訴他們耶穌，這就是。", "hint": "告訴大家耶穌", "v": "作我的見證。", "story": "岸邊的人都跑來問我怎麼了，我告訴他們耶穌，這就是：作我的見證。"}]};
+const PCFG={"place": "公園池塘", "ic": "🪨", "door": {"text": "使徒行傳路 1段 8號", "say": "使徒行傳路，一段，八號。", "hint": "使徒行傳路", "story": "傍晚，我在公園的池塘邊散步：使徒行傳路一段八號，也就是使徒行傳一章八節。"}, "stops": [{"n": "天上", "ic": "🕊️", "em": [["🕊️", "天上"]], "pic": "一隻白鴿從天上飛下來，停在我頭上，原來。", "hint": "白鴿飛下來", "v": "但聖靈降臨在你們身上，", "story": "一隻白鴿從天上飛下來，停在我頭上，原來：但聖靈降臨在你們身上，"}, {"n": "丟石頭", "ic": "💪", "em": [["💪", "丟石頭"]], "pic": "我隨手丟出一顆石頭，竟然飛到對岸，原來。", "hint": "丟到對岸", "v": "你們就必得著能力，", "story": "我隨手丟出一顆石頭，竟然飛到對岸，原來：你們就必得著能力，"}, {"n": "第一圈漣漪", "ic": "🌊", "em": [["🌊", "第一圈漣漪"]], "pic": "水面從我腳下泛起第一圈漣漪，叫做。", "hint": "腳下的漣漪", "v": "並要在耶路撒冷、猶太全地，", "story": "水面從我腳下泛起第一圈漣漪，叫做：並要在耶路撒冷、猶太全地，"}, {"n": "第二圈漣漪", "ic": "🌊", "em": [["🌊", "第二圈漣漪"]], "pic": "漣漪再往外擴散一圈，到了。", "hint": "更遠的一圈", "v": "和撒瑪利亞，", "story": "漣漪再往外擴散一圈，到了：和撒瑪利亞，"}, {"n": "最外圈", "ic": "🌏", "em": [["🌏", "最外圈"]], "pic": "最後一圈一直擴散到天邊，就是。", "hint": "擴散到天邊", "v": "直到地極，", "story": "最後一圈一直擴散到天邊，就是：直到地極，"}, {"n": "岸邊", "ic": "🗣️", "em": [["🗣️", "岸邊"]], "pic": "岸邊的人都跑來問我怎麼了，我告訴他們耶穌，這就是。", "hint": "告訴大家耶穌", "v": "作我的見證。", "story": "岸邊的人都跑來問我怎麼了，我告訴他們耶穌，這就是：作我的見證。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -769,7 +770,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

@@ -643,8 +643,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "遊覽車", "ic": "🚌", "door": {"text": "約翰福音路 13段 34號 35樓", "say": "約翰福音路，十三段，三十四號，三十五樓。", "hint": "約翰福音路", "story": "教會辦一日遊，大家上了遊覽車：約翰福音路十三段三十四號三十五樓，也就是約翰福音十三章三十四到三十五節。"}, "stops": [{"n": "上車", "ic": "📜", "em": [["📜", "上車"]], "pic": "領隊一上車就宣布，今天只有一條新規定。", "hint": "一條新規定", "v": "我賜給你們一條新命令，乃是叫你們彼此相愛；", "story": "領隊一上車就宣布，今天只有一條新規定：我賜給你們一條新命令，乃是叫你們彼此相愛；"}, {"n": "車上", "ic": "🍙", "em": [["🍙", "車上"]], "pic": "領隊把自己的便當分給大家，然後說。", "hint": "分便當", "v": "我怎樣愛你們，你們也要怎樣相愛。", "story": "領隊把自己的便當分給大家，然後說：我怎樣愛你們，你們也要怎樣相愛。"}, {"n": "景點", "ic": "📸", "em": [["📸", "景點"]], "pic": "到了景點，大家互相幫忙拍照、扶長輩，路人都說一看就知道你們是基督徒，因為。", "hint": "路人認出我們", "v": "你們若有彼此相愛的心，眾人因此就認出你們是我的門徒了。", "story": "到了景點，大家互相幫忙拍照、扶長輩，路人都說一看就知道你們是基督徒，因為：你們若有彼此相愛的心，眾人因此就認出你們是我的門徒了。"}]};
+const PCFG={"place": "遊覽車", "ic": "🚌", "door": {"text": "約翰福音路 13段 34號 35樓", "say": "約翰福音路，十三段，三十四號，三十五樓。", "hint": "約翰福音路", "story": "教會一日遊，大家嘻嘻哈哈上了遊覽車：約翰福音路十三段三十四號三十五樓，也就是約翰福音十三章三十四到三十五節。"}, "stops": [{"n": "上車", "ic": "📜", "em": [["📜", "上車"]], "pic": "領隊一上車就宣布，今天只有一條新規定。", "hint": "一條新規定", "v": "我賜給你們一條新命令，乃是叫你們彼此相愛；", "story": "領隊一上車就宣布，今天只有一條新規定：我賜給你們一條新命令，乃是叫你們彼此相愛；"}, {"n": "車上", "ic": "🍙", "em": [["🍙", "車上"]], "pic": "領隊把自己的便當分給大家，然後說。", "hint": "分便當", "v": "我怎樣愛你們，你們也要怎樣相愛。", "story": "領隊把自己的便當分給大家，然後說：我怎樣愛你們，你們也要怎樣相愛。"}, {"n": "景點", "ic": "📸", "em": [["📸", "景點"]], "pic": "到了景點，大家互相拍照、扶長輩，路人都說一看就知道你們是基督徒，因為。", "hint": "路人認出我們", "v": "你們若有彼此相愛的心，眾人因此就認出你們是我的門徒了。", "story": "到了景點，大家互相拍照、扶長輩，路人都說一看就知道你們是基督徒，因為：你們若有彼此相愛的心，眾人因此就認出你們是我的門徒了。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -769,7 +770,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

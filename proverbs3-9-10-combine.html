@@ -641,8 +641,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "農場", "ic": "🌾", "door": {"text": "箴言路 3段 9號 10樓", "say": "箴言路，三段，九號，十樓。", "hint": "箴言路", "story": "我回鄉下老家的農場：箴言路三段九號十樓，也就是箴言三章九到十節。"}, "stops": [{"n": "果園", "ic": "🍎", "em": [["🍎", "果園"]], "pic": "第一批熟的果子，爸爸挑最好的先放在禱告桌上，他說。", "hint": "最好的先給神", "v": "你要以財物和一切初熟的土產尊榮耶和華。", "story": "第一批熟的果子，爸爸挑最好的先放在禱告桌上，他說：你要以財物和一切初熟的土產尊榮耶和華。"}, {"n": "穀倉", "ic": "🏚️", "em": [["🏚️", "穀倉"]], "pic": "到了秋天，穀倉滿到門都關不起來，原來。", "hint": "穀倉關不起來", "v": "這樣，你的倉房必充滿有餘；", "story": "到了秋天，穀倉滿到門都關不起來，原來：這樣，你的倉房必充滿有餘；"}, {"n": "榨汁機", "ic": "🍇", "em": [["🍇", "榨汁機"]], "pic": "連榨汁機都忙不過來，果汁一直溢出來，就像聖經說的。", "hint": "果汁溢出來", "v": "你的酒醡有新酒盈溢。", "story": "連榨汁機都忙不過來，果汁一直溢出來，就像聖經說的：你的酒醡有新酒盈溢。"}]};
+const PCFG={"place": "農場", "ic": "🌾", "door": {"text": "箴言路 3段 9號 10樓", "say": "箴言路，三段，九號，十樓。", "hint": "箴言路", "story": "暑假，我回到鄉下老家的農場：箴言路三段九號十樓，也就是箴言三章九到十節。"}, "stops": [{"n": "果園", "ic": "🍎", "em": [["🍎", "果園"]], "pic": "第一批熟的果子，爸爸挑最好的先擺上禱告桌，他說。", "hint": "最好的先給神", "v": "你要以財物和一切初熟的土產尊榮耶和華。", "story": "第一批熟的果子，爸爸挑最好的先擺上禱告桌，他說：你要以財物和一切初熟的土產尊榮耶和華。"}, {"n": "穀倉", "ic": "🏚️", "em": [["🏚️", "穀倉"]], "pic": "到了秋天，穀倉滿到門都關不上，原來。", "hint": "穀倉關不起來", "v": "這樣，你的倉房必充滿有餘；", "story": "到了秋天，穀倉滿到門都關不上，原來：這樣，你的倉房必充滿有餘；"}, {"n": "榨汁機", "ic": "🍇", "em": [["🍇", "榨汁機"]], "pic": "連榨汁機都忙不過來，果汁一直溢出來，就像聖經說的。", "hint": "果汁溢出來", "v": "你的酒醡有新酒盈溢。", "story": "連榨汁機都忙不過來，果汁一直溢出來，就像聖經說的：你的酒醡有新酒盈溢。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -767,7 +768,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

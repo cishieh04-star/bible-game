@@ -643,8 +643,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "馬拉松", "ic": "🏃", "door": {"text": "路加福音路 9段 23號", "say": "路加福音路，九段，二十三號。", "hint": "路加福音路", "story": "我報名參加馬拉松：路加福音路九段二十三號，也就是路加福音九章二十三節。"}, "stops": [{"n": "起跑線", "ic": "📣", "em": [["📣", "起跑線"]], "pic": "起跑線上，耶穌拿著大聲公宣布。", "hint": "耶穌拿大聲公", "v": "耶穌又對眾人說：若有人要跟從我，", "story": "起跑線上，耶穌拿著大聲公宣布：耶穌又對眾人說：若有人要跟從我，"}, {"n": "寄物處", "ic": "🎒", "em": [["🎒", "寄物處"]], "pic": "起跑前要先到寄物處，把自己最愛的東西都放下，這叫。", "hint": "放下自己", "v": "就當捨己，", "story": "起跑前要先到寄物處，把自己最愛的東西都放下，這叫：就當捨己，"}, {"n": "跑道", "ic": "✝️", "em": [["✝️", "跑道"]], "pic": "每天練跑，都要背著一個十字架，跟在耶穌後面。", "hint": "背十字架跑", "v": "天天背起他的十字架來跟從我。", "story": "每天練跑，都要背著一個十字架，跟在耶穌後面：天天背起他的十字架來跟從我。"}]};
+const PCFG={"place": "馬拉松", "ic": "🏃", "door": {"text": "路加福音路 9段 23號", "say": "路加福音路，九段，二十三號。", "hint": "路加福音路", "story": "我報名了人生第一場馬拉松：路加福音路九段二十三號，也就是路加福音九章二十三節。"}, "stops": [{"n": "起跑線", "ic": "📣", "em": [["📣", "起跑線"]], "pic": "起跑線上，耶穌舉起大聲公宣布。", "hint": "耶穌拿大聲公", "v": "耶穌又對眾人說：若有人要跟從我，", "story": "起跑線上，耶穌舉起大聲公宣布：耶穌又對眾人說：若有人要跟從我，"}, {"n": "寄物處", "ic": "🎒", "em": [["🎒", "寄物處"]], "pic": "起跑前要先到寄物處，把自己最愛的東西都放下，這叫。", "hint": "放下自己", "v": "就當捨己，", "story": "起跑前要先到寄物處，把自己最愛的東西都放下，這叫：就當捨己，"}, {"n": "跑道", "ic": "✝️", "em": [["✝️", "跑道"]], "pic": "每天練跑，都要背著一個十字架，跟在耶穌後面。", "hint": "背十字架跑", "v": "天天背起他的十字架來跟從我。", "story": "每天練跑，都要背著一個十字架，跟在耶穌後面：天天背起他的十字架來跟從我。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -769,7 +770,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

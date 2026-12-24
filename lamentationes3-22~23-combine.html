@@ -645,8 +645,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "早餐店", "ic": "🍳", "door": {"text": "耶利米哀歌路 3段 22號 23樓", "say": "耶利米哀歌路，三段，二十二號，二十三樓。", "hint": "耶利米哀歌路", "story": "天剛亮，我走進巷口的早餐店：耶利米哀歌路三段二十二號二十三樓，也就是耶利米哀歌三章二十二到二十三節。"}, "stops": [{"n": "門口", "ic": "🥛", "em": [["🥛", "門口"]], "pic": "我餓得頭昏眼花，老闆娘趕快端上熱豆漿，我才知道。", "hint": "熱豆漿救命", "v": "我們不致消滅，", "story": "我餓得頭昏眼花，老闆娘趕快端上熱豆漿，我才知道：我們不致消滅，"}, {"n": "點餐台", "ic": "🍳", "em": [["🍳", "點餐台"]], "pic": "點餐台上擺滿各式各樣的早點，每一樣都。", "hint": "各式各樣早點", "v": "是出於耶和華諸般的慈愛，", "story": "點餐台上擺滿各式各樣的早點，每一樣都：是出於耶和華諸般的慈愛，"}, {"n": "豆漿機", "ic": "🫗", "em": [["🫗", "豆漿機"]], "pic": "豆漿機的豆漿一直流，永遠不會斷，就像。", "hint": "豆漿流不停", "v": "是因他的憐憫不致斷絕。", "story": "豆漿機的豆漿一直流，永遠不會斷，就像：是因他的憐憫不致斷絕。"}, {"n": "烤箱", "ic": "🥐", "em": [["🥐", "烤箱"]], "pic": "麵包每天早上都是剛出爐的，老闆娘說。", "hint": "每天新出爐", "v": "每早晨這都是新的，", "story": "麵包每天早上都是剛出爐的，老闆娘說：每早晨這都是新的，"}, {"n": "老闆娘", "ic": "🤝", "em": [["🤝", "老闆娘"]], "pic": "老闆娘每天早上一定開門，從來沒失約，這就是。", "hint": "從不失約", "v": "你的誠實，", "story": "老闆娘每天早上一定開門，從來沒失約，這就是：你的誠實，"}, {"n": "店外", "ic": "🌏", "em": [["🌏", "店外"]], "pic": "回頭一看，排隊的人一路排到天邊，真是。", "hint": "排到天邊", "v": "極其廣大。", "story": "回頭一看，排隊的人一路排到天邊，真是：極其廣大。"}]};
+const PCFG={"place": "早餐店", "ic": "🍳", "door": {"text": "耶利米哀歌路 3段 22號 23樓", "say": "耶利米哀歌路，三段，二十二號，二十三樓。", "hint": "耶利米哀歌路", "story": "天才濛濛亮，我推開巷口早餐店的門：耶利米哀歌路三段二十二號二十三樓，也就是耶利米哀歌三章二十二到二十三節。"}, "stops": [{"n": "門口", "ic": "🥛", "em": [["🥛", "門口"]], "pic": "我餓得頭昏眼花，老闆娘端來一碗熱豆漿，我才知道。", "hint": "熱豆漿救命", "v": "我們不致消滅，", "story": "我餓得頭昏眼花，老闆娘端來一碗熱豆漿，我才知道：我們不致消滅，"}, {"n": "點餐台", "ic": "🍳", "em": [["🍳", "點餐台"]], "pic": "點餐台上擺滿各式各樣熱騰騰的早點，每一樣都。", "hint": "各式各樣早點", "v": "是出於耶和華諸般的慈愛，", "story": "點餐台上擺滿各式各樣熱騰騰的早點，每一樣都：是出於耶和華諸般的慈愛，"}, {"n": "豆漿機", "ic": "🫗", "em": [["🫗", "豆漿機"]], "pic": "豆漿機的豆漿嘩啦啦流個不停，就像。", "hint": "豆漿流不停", "v": "是因他的憐憫不致斷絕。", "story": "豆漿機的豆漿嘩啦啦流個不停，就像：是因他的憐憫不致斷絕。"}, {"n": "烤箱", "ic": "🥐", "em": [["🥐", "烤箱"]], "pic": "麵包每天早上都是剛出爐的，老闆娘說。", "hint": "每天新出爐", "v": "每早晨這都是新的，", "story": "麵包每天早上都是剛出爐的，老闆娘說：每早晨這都是新的，"}, {"n": "老闆娘", "ic": "🤝", "em": [["🤝", "老闆娘"]], "pic": "老闆娘每天天沒亮就開門，從來沒失約過，這就是。", "hint": "從不失約", "v": "你的誠實，", "story": "老闆娘每天天沒亮就開門，從來沒失約過，這就是：你的誠實，"}, {"n": "店外", "ic": "🌏", "em": [["🌏", "店外"]], "pic": "回頭一看，排隊的人一路排到天邊，真是。", "hint": "排到天邊", "v": "極其廣大。", "story": "回頭一看，排隊的人一路排到天邊，真是：極其廣大。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -771,7 +772,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

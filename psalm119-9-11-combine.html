@@ -643,8 +643,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "自助洗衣店", "ic": "🧺", "door": {"text": "詩篇路 119段 9號 11樓", "say": "詩篇路，一百一十九段，九號，十一樓。", "hint": "詩篇路", "story": "孫子的制服髒兮兮，我帶他去自助洗衣店：詩篇路一百一十九段九號十一樓，也就是詩篇一百一十九篇九節和十一節。"}, "stops": [{"n": "洗衣機", "ic": "🧺", "em": [["🧺", "洗衣機"]], "pic": "孫子問，衣服好髒，要怎麼洗乾淨？我反問他。", "hint": "怎麼洗乾淨", "v": "少年人用什麼潔淨他的行為呢？", "story": "孫子問，衣服好髒，要怎麼洗乾淨？我反問他：少年人用什麼潔淨他的行為呢？"}, {"n": "洗衣精", "ic": "📖", "em": [["📖", "洗衣精"]], "pic": "我拿出一瓶貼著聖經標籤的洗衣精說。", "hint": "聖經洗衣精", "v": "是要遵行你的話⋯", "story": "我拿出一瓶貼著聖經標籤的洗衣精說：是要遵行你的話⋯"}, {"n": "收衣服", "ic": "💗", "em": [["💗", "收衣服"]], "pic": "洗好後，我把乾淨的衣服摺好收進衣櫃，就像。", "hint": "收進心裡", "v": "我將你的話藏在心裡，", "story": "洗好後，我把乾淨的衣服摺好收進衣櫃，就像：我將你的話藏在心裡，"}, {"n": "出門", "ic": "😇", "em": [["😇", "出門"]], "pic": "孫子穿上乾淨制服，說今天一定小心，這就是。", "hint": "不再弄髒", "v": "免得我得罪你。", "story": "孫子穿上乾淨制服，說今天一定小心，這就是：免得我得罪你。"}]};
+const PCFG={"place": "自助洗衣店", "ic": "🧺", "door": {"text": "詩篇路 119段 9號 11樓", "say": "詩篇路，一百一十九段，九號，十一樓。", "hint": "詩篇路", "story": "孫子的制服髒兮兮，我牽著他走進自助洗衣店：詩篇路一百一十九段九號十一樓，也就是詩篇一百一十九篇九節和十一節。"}, "stops": [{"n": "洗衣機", "ic": "🧺", "em": [["🧺", "洗衣機"]], "pic": "孫子皺著眉問，衣服這麼髒，要怎麼洗乾淨？我反問他。", "hint": "怎麼洗乾淨", "v": "少年人用什麼潔淨他的行為呢？", "story": "孫子皺著眉問，衣服這麼髒，要怎麼洗乾淨？我反問他：少年人用什麼潔淨他的行為呢？"}, {"n": "洗衣精", "ic": "📖", "em": [["📖", "洗衣精"]], "pic": "我拿出一瓶貼著聖經標籤的洗衣精說。", "hint": "聖經洗衣精", "v": "是要遵行你的話⋯", "story": "我拿出一瓶貼著聖經標籤的洗衣精說：是要遵行你的話⋯"}, {"n": "收衣服", "ic": "💗", "em": [["💗", "收衣服"]], "pic": "洗好後，我把衣服摺得整整齊齊收進衣櫃，就像。", "hint": "收進心裡", "v": "我將你的話藏在心裡，", "story": "洗好後，我把衣服摺得整整齊齊收進衣櫃，就像：我將你的話藏在心裡，"}, {"n": "出門", "ic": "😇", "em": [["😇", "出門"]], "pic": "孫子穿上乾淨的制服，說今天一定小心，這就是。", "hint": "不再弄髒", "v": "免得我得罪你。", "story": "孫子穿上乾淨的制服，說今天一定小心，這就是：免得我得罪你。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -769,7 +770,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

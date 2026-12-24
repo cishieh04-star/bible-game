@@ -642,8 +642,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "大賣場", "ic": "🛒", "door": {"text": "腓立比路 4段 19號", "say": "腓立比路，四段，十九號。", "hint": "腓立比路", "story": "家裡缺很多東西，我推著推車去大賣場：腓立比路四段十九號，也就是腓立比書四章十九節。"}, "stops": [{"n": "入口", "ic": "💳", "em": [["💳", "入口"]], "pic": "爸爸遞給我一張金卡說，儘管買，刷的是。", "hint": "爸爸的金卡", "v": "我的神必照他榮耀的豐富，", "story": "爸爸遞給我一張金卡說，儘管買，刷的是：我的神必照他榮耀的豐富，"}, {"n": "結帳", "ic": "✍️", "em": [["✍️", "結帳"]], "pic": "結帳時，簽名欄要簽的名字是。", "hint": "簽耶穌的名", "v": "在基督耶穌裡，", "story": "結帳時，簽名欄要簽的名字是：在基督耶穌裡，"}, {"n": "推車", "ic": "🛒", "em": [["🛒", "推車"]], "pic": "推車裝得滿滿的，米、油、衛生紙通通有，原來。", "hint": "推車裝滿", "v": "使你們一切所需用的都充足。", "story": "推車裝得滿滿的，米、油、衛生紙通通有，原來：使你們一切所需用的都充足。"}]};
+const PCFG={"place": "大賣場", "ic": "🛒", "door": {"text": "腓立比路 4段 19號", "say": "腓立比路，四段，十九號。", "hint": "腓立比路", "story": "家裡什麼都缺，我推著推車走進大賣場：腓立比路四段十九號，也就是腓立比書四章十九節。"}, "stops": [{"n": "入口", "ic": "💳", "em": [["💳", "入口"]], "pic": "爸爸遞給我一張金卡說，儘管買，刷的是。", "hint": "爸爸的金卡", "v": "我的神必照他榮耀的豐富，", "story": "爸爸遞給我一張金卡說，儘管買，刷的是：我的神必照他榮耀的豐富，"}, {"n": "結帳", "ic": "✍️", "em": [["✍️", "結帳"]], "pic": "結帳時，簽名欄上要簽的名字是。", "hint": "簽耶穌的名", "v": "在基督耶穌裡，", "story": "結帳時，簽名欄上要簽的名字是：在基督耶穌裡，"}, {"n": "推車", "ic": "🛒", "em": [["🛒", "推車"]], "pic": "推車堆得像小山，米、油、衛生紙通通有，原來。", "hint": "推車裝滿", "v": "使你們一切所需用的都充足。", "story": "推車堆得像小山，米、油、衛生紙通通有，原來：使你們一切所需用的都充足。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -768,7 +769,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

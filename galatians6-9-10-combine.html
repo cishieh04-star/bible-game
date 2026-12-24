@@ -644,8 +644,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "稻田", "ic": "🌾", "door": {"text": "加拉太路 6段 9號 10樓", "say": "加拉太路，六段，九號，十樓。", "hint": "加拉太路", "story": "我回南部幫阿公種稻：加拉太路六段九號十樓，也就是加拉太書六章九到十節。"}, "stops": [{"n": "插秧", "ic": "🌱", "em": [["🌱", "插秧"]], "pic": "插秧插到腰都直不起來，阿公說別放棄。", "hint": "腰痠不放棄", "v": "我們行善，不可喪志；", "story": "插秧插到腰都直不起來，阿公說別放棄：我們行善，不可喪志；"}, {"n": "田埂", "ic": "☀️", "em": [["☀️", "田埂"]], "pic": "大太陽曬得我好想回家，阿公說，只要你。", "hint": "撐下去", "v": "若不灰心，到了時候就要收成。", "story": "大太陽曬得我好想回家，阿公說，只要你：若不灰心，到了時候就要收成。"}, {"n": "收割", "ic": "🌾", "em": [["🌾", "收割"]], "pic": "收割那天，阿公把米一包一包分給鄰居，他說。", "hint": "分給大家", "v": "所以，有了機會就當向眾人行善，", "story": "收割那天，阿公把米一包一包分給鄰居，他說：所以，有了機會就當向眾人行善，"}, {"n": "教會", "ic": "⛪", "em": [["⛪", "教會"]], "pic": "他還把最好的米先載去教會，說。", "hint": "先送教會", "v": "向信徒一家的人更當這樣。", "story": "他還把最好的米先載去教會，說：向信徒一家的人更當這樣。"}]};
+const PCFG={"place": "稻田", "ic": "🌾", "door": {"text": "加拉太路 6段 9號 10樓", "say": "加拉太路，六段，九號，十樓。", "hint": "加拉太路", "story": "我回南部，捲起褲管幫阿公種稻：加拉太路六段九號十樓，也就是加拉太書六章九到十節。"}, "stops": [{"n": "插秧", "ic": "🌱", "em": [["🌱", "插秧"]], "pic": "插秧插到腰都直不起來，阿公說別放棄。", "hint": "腰痠不放棄", "v": "我們行善，不可喪志；", "story": "插秧插到腰都直不起來，阿公說別放棄：我們行善，不可喪志；"}, {"n": "田埂", "ic": "☀️", "em": [["☀️", "田埂"]], "pic": "大太陽曬得我好想回家，阿公說，只要你。", "hint": "撐下去", "v": "若不灰心，到了時候就要收成。", "story": "大太陽曬得我好想回家，阿公說，只要你：若不灰心，到了時候就要收成。"}, {"n": "收割", "ic": "🌾", "em": [["🌾", "收割"]], "pic": "收割那天，阿公把米一包包分給鄰居，他說。", "hint": "分給大家", "v": "所以，有了機會就當向眾人行善，", "story": "收割那天，阿公把米一包包分給鄰居，他說：所以，有了機會就當向眾人行善，"}, {"n": "教會", "ic": "⛪", "em": [["⛪", "教會"]], "pic": "他還把最好的米先載去教會，說。", "hint": "先送教會", "v": "向信徒一家的人更當這樣。", "story": "他還把最好的米先載去教會，說：向信徒一家的人更當這樣。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -770,7 +771,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

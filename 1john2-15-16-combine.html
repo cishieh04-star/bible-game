@@ -646,8 +646,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "夜市", "ic": "🏮", "door": {"text": "約翰壹路 2段 15號 16樓", "say": "約翰壹路，二段，十五號，十六樓。", "hint": "約翰壹路", "story": "晚上朋友約我去逛夜市：約翰壹路二段十五號十六樓，也就是約翰壹書二章十五到十六節。"}, "stops": [{"n": "入口", "ic": "🚫", "em": [["🚫", "入口"]], "pic": "一進夜市，到處都是誘惑，媽媽傳訊息提醒我。", "hint": "媽媽傳訊息", "v": "不要愛世界和世界上的事。", "story": "一進夜市，到處都是誘惑，媽媽傳訊息提醒我：不要愛世界和世界上的事。"}, {"n": "娃娃機", "ic": "🧸", "em": [["🧸", "娃娃機"]], "pic": "朋友在娃娃機前一投就是一千塊，眼裡只有娃娃，真的是。", "hint": "眼裡只有娃娃", "v": "人若愛世界，愛父的心就不在他裡面了。", "story": "朋友在娃娃機前一投就是一千塊，眼裡只有娃娃，真的是：人若愛世界，愛父的心就不在他裡面了。"}, {"n": "小吃攤", "ic": "🍢", "em": [["🍢", "小吃攤"]], "pic": "再走過去是一整排香噴噴的小吃，這些。", "hint": "香噴噴的小吃", "v": "因為凡世界上的事，就像肉體的情慾，", "story": "再走過去是一整排香噴噴的小吃，這些：因為凡世界上的事，就像肉體的情慾，"}, {"n": "名牌攤", "ic": "👜", "em": [["👜", "名牌攤"]], "pic": "名牌包閃閃發亮，看了就想買，這是。", "hint": "看了就想買", "v": "眼目的情慾，", "story": "名牌包閃閃發亮，看了就想買，這是：眼目的情慾，"}, {"n": "射氣球", "ic": "🎈", "em": [["🎈", "射氣球"]], "pic": "朋友射氣球得了第一名，到處炫耀，那叫做。", "hint": "到處炫耀", "v": "並今生的驕傲，", "story": "朋友射氣球得了第一名，到處炫耀，那叫做：並今生的驕傲，"}, {"n": "出口", "ic": "🌍", "em": [["🌍", "出口"]], "pic": "走到出口回頭一看，這些東西。", "hint": "從世界來的", "v": "都不是從父來的，乃是從世界來的。", "story": "走到出口回頭一看，這些東西：都不是從父來的，乃是從世界來的。"}]};
+const PCFG={"place": "夜市", "ic": "🏮", "door": {"text": "約翰壹路 2段 15號 16樓", "say": "約翰壹路，二段，十五號，十六樓。", "hint": "約翰壹路", "story": "晚上，朋友約我去逛熱鬧的夜市：約翰壹路二段十五號十六樓，也就是約翰壹書二章十五到十六節。"}, "stops": [{"n": "入口", "ic": "🚫", "em": [["🚫", "入口"]], "pic": "一進夜市，到處都是誘惑，媽媽傳訊息提醒我。", "hint": "媽媽傳訊息", "v": "不要愛世界和世界上的事。", "story": "一進夜市，到處都是誘惑，媽媽傳訊息提醒我：不要愛世界和世界上的事。"}, {"n": "娃娃機", "ic": "🧸", "em": [["🧸", "娃娃機"]], "pic": "朋友蹲在娃娃機前一投就是一千塊，眼裡只剩娃娃，真是。", "hint": "眼裡只有娃娃", "v": "人若愛世界，愛父的心就不在他裡面了。", "story": "朋友蹲在娃娃機前一投就是一千塊，眼裡只剩娃娃，真是：人若愛世界，愛父的心就不在他裡面了。"}, {"n": "小吃攤", "ic": "🍢", "em": [["🍢", "小吃攤"]], "pic": "再往前，一整排小吃香得讓人流口水，這些。", "hint": "香噴噴的小吃", "v": "因為凡世界上的事，就像肉體的情慾，", "story": "再往前，一整排小吃香得讓人流口水，這些：因為凡世界上的事，就像肉體的情慾，"}, {"n": "名牌攤", "ic": "👜", "em": [["👜", "名牌攤"]], "pic": "名牌包閃閃發亮，看一眼就想買，這是。", "hint": "看了就想買", "v": "眼目的情慾，", "story": "名牌包閃閃發亮，看一眼就想買，這是：眼目的情慾，"}, {"n": "射氣球", "ic": "🎈", "em": [["🎈", "射氣球"]], "pic": "朋友射氣球拿了第一名，逢人就炫耀，那叫。", "hint": "到處炫耀", "v": "並今生的驕傲，", "story": "朋友射氣球拿了第一名，逢人就炫耀，那叫：並今生的驕傲，"}, {"n": "出口", "ic": "🌍", "em": [["🌍", "出口"]], "pic": "走到出口回頭一看，這些東西。", "hint": "從世界來的", "v": "都不是從父來的，乃是從世界來的。", "story": "走到出口回頭一看，這些東西：都不是從父來的，乃是從世界來的。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -772,7 +773,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

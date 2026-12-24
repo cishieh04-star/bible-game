@@ -645,8 +645,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "婚禮", "ic": "💒", "door": {"text": "民數記路 23段 19號", "say": "民數記路，二十三段，十九號。", "hint": "民數記路", "story": "我去參加姪女的婚禮：民數記路二十三段十九號，也就是民數記二十三章十九節。"}, "stops": [{"n": "簽到處", "ic": "🙅", "em": [["🙅", "簽到處"]], "pic": "新郎保證絕對不說謊，我心想，你是人耶，只有。", "hint": "只有神不說謊", "v": "神非人，必不致說謊，", "story": "新郎保證絕對不說謊，我心想，你是人耶，只有：神非人，必不致說謊，"}, {"n": "交換戒指", "ic": "💍", "em": [["💍", "交換戒指"]], "pic": "交換戒指時，牧師說神的應許不像人會反悔，因為。", "hint": "不會反悔", "v": "也非人子，必不致後悔，", "story": "交換戒指時，牧師說神的應許不像人會反悔，因為：也非人子，必不致後悔，"}, {"n": "誓言", "ic": "📜", "em": [["📜", "誓言"]], "pic": "宣讀誓言時，牧師問大家。", "hint": "說到做到", "v": "他說話豈不照著行呢？", "story": "宣讀誓言時，牧師問大家：他說話豈不照著行呢？"}, {"n": "切蛋糕", "ic": "🎂", "em": [["🎂", "切蛋糕"]], "pic": "切蛋糕時，牧師又問一次。", "hint": "一定成就", "v": "他發言豈不要成就呢？", "story": "切蛋糕時，牧師又問一次：他發言豈不要成就呢？"}]};
+const PCFG={"place": "婚禮", "ic": "💒", "door": {"text": "民數記路 23段 19號", "say": "民數記路，二十三段，十九號。", "hint": "民數記路", "story": "週末，我穿上西裝去參加姪女的婚禮：民數記路二十三段十九號，也就是民數記二十三章十九節。"}, "stops": [{"n": "簽到處", "ic": "🙅", "em": [["🙅", "簽到處"]], "pic": "新郎拍胸脯保證絕不說謊，我心想，你是人耶，只有。", "hint": "只有神不說謊", "v": "神非人，必不致說謊，", "story": "新郎拍胸脯保證絕不說謊，我心想，你是人耶，只有：神非人，必不致說謊，"}, {"n": "交換戒指", "ic": "💍", "em": [["💍", "交換戒指"]], "pic": "交換戒指時，牧師說神的應許不像人會反悔，因為。", "hint": "不會反悔", "v": "也非人子，必不致後悔，", "story": "交換戒指時，牧師說神的應許不像人會反悔，因為：也非人子，必不致後悔，"}, {"n": "誓言", "ic": "📜", "em": [["📜", "誓言"]], "pic": "宣讀誓言時，牧師環顧大家問。", "hint": "說到做到", "v": "他說話豈不照著行呢？", "story": "宣讀誓言時，牧師環顧大家問：他說話豈不照著行呢？"}, {"n": "切蛋糕", "ic": "🎂", "em": [["🎂", "切蛋糕"]], "pic": "切蛋糕時，牧師又問了一次。", "hint": "一定成就", "v": "他發言豈不要成就呢？", "story": "切蛋糕時，牧師又問了一次：他發言豈不要成就呢？"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -771,7 +772,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

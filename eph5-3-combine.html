@@ -642,8 +642,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "食品工廠", "ic": "🏭", "door": {"text": "以弗所路 5段 3號", "say": "以弗所路，五段，三號。", "hint": "以弗所路", "story": "我去參觀一間食品工廠：以弗所路五段三號，也就是以弗所書五章三節。"}, "stops": [{"n": "更衣室", "ic": "🚫", "em": [["🚫", "更衣室"]], "pic": "進去前，工作人員說外面的髒東西一樣都不能帶，像是。", "hint": "髒東西不能帶", "v": "至於淫亂，並一切污穢，", "story": "進去前，工作人員說外面的髒東西一樣都不能帶，像是：至於淫亂，並一切污穢，"}, {"n": "置物櫃", "ic": "💰", "em": [["💰", "置物櫃"]], "pic": "連想偷拿試吃品的貪心，也要鎖在置物櫃，叫做。", "hint": "鎖住貪心", "v": "或是貪婪，", "story": "連想偷拿試吃品的貪心，也要鎖在置物櫃，叫做：或是貪婪，"}, {"n": "無塵室", "ic": "😷", "em": [["😷", "無塵室"]], "pic": "進了無塵室，大家戴著口罩，連提一下髒東西都不行，因為。", "hint": "提都不能提", "v": "在你們中間連提都不可，", "story": "進了無塵室，大家戴著口罩，連提一下髒東西都不行，因為：在你們中間連提都不可，"}, {"n": "出口", "ic": "✨", "em": [["✨", "出口"]], "pic": "走出來時全身乾乾淨淨，工作人員說，這樣才。", "hint": "乾乾淨淨", "v": "方合聖徒的體統。", "story": "走出來時全身乾乾淨淨，工作人員說，這樣才：方合聖徒的體統。"}]};
+const PCFG={"place": "食品工廠", "ic": "🏭", "door": {"text": "以弗所路 5段 3號", "say": "以弗所路，五段，三號。", "hint": "以弗所路", "story": "我穿上無菌衣，參觀一間食品工廠：以弗所路五段三號，也就是以弗所書五章三節。"}, "stops": [{"n": "更衣室", "ic": "🚫", "em": [["🚫", "更衣室"]], "pic": "進去前，工作人員說外面的髒東西一樣都不能帶，像是。", "hint": "髒東西不能帶", "v": "至於淫亂，並一切污穢，", "story": "進去前，工作人員說外面的髒東西一樣都不能帶，像是：至於淫亂，並一切污穢，"}, {"n": "置物櫃", "ic": "💰", "em": [["💰", "置物櫃"]], "pic": "連想偷拿試吃品的貪心，也要鎖進置物櫃，叫。", "hint": "鎖住貪心", "v": "或是貪婪，", "story": "連想偷拿試吃品的貪心，也要鎖進置物櫃，叫：或是貪婪，"}, {"n": "無塵室", "ic": "😷", "em": [["😷", "無塵室"]], "pic": "無塵室裡，大家戴著口罩，連提一下髒東西都不行，因為。", "hint": "提都不能提", "v": "在你們中間連提都不可，", "story": "無塵室裡，大家戴著口罩，連提一下髒東西都不行，因為：在你們中間連提都不可，"}, {"n": "出口", "ic": "✨", "em": [["✨", "出口"]], "pic": "走出工廠，全身乾乾淨淨，工作人員說，這樣才。", "hint": "乾乾淨淨", "v": "方合聖徒的體統。", "story": "走出工廠，全身乾乾淨淨，工作人員說，這樣才：方合聖徒的體統。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -768,7 +769,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

@@ -647,8 +647,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "團圓飯", "ic": "🍲", "door": {"text": "彼得前路 5段 5號 6樓", "say": "彼得前路，五段，五號，六樓。", "hint": "彼得前路", "story": "過年了，全家族一起吃團圓飯：彼得前路五段五號六樓，也就是彼得前書五章五到六節。"}, "stops": [{"n": "入座", "ic": "👴", "em": [["👴", "入座"]], "pic": "年輕人先請阿公阿嬤坐上位，阿公說，乖。", "hint": "請長輩上座", "v": "你們年幼的，也要順服年長的。", "story": "年輕人先請阿公阿嬤坐上位，阿公說，乖：你們年幼的，也要順服年長的。"}, {"n": "圍裙", "ic": "🧑‍🍳", "em": [["🧑‍🍳", "圍裙"]], "pic": "開飯前，每個人都綁上一條寫著謙卑的圍裙，互相幫忙，因為。", "hint": "謙卑圍裙", "v": "就是你們眾人也都要以謙卑束腰，彼此順服；", "story": "開飯前，每個人都綁上一條寫著謙卑的圍裙，互相幫忙，因為：就是你們眾人也都要以謙卑束腰，彼此順服；"}, {"n": "搶雞腿", "ic": "🍗", "em": [["🍗", "搶雞腿"]], "pic": "表哥驕傲地搶雞腿，筷子卻被擋住，雞腿反而夾給了最安靜的小表妹，阿嬤說，看吧。", "hint": "驕傲被擋住", "v": "因為神阻擋驕傲的人，賜恩給謙卑的人。", "story": "表哥驕傲地搶雞腿，筷子卻被擋住，雞腿反而夾給了最安靜的小表妹，阿嬤說，看吧：因為神阻擋驕傲的人，賜恩給謙卑的人。"}, {"n": "洗碗", "ic": "🙇", "em": [["🙇", "洗碗"]], "pic": "我主動低頭去洗碗，阿公說。", "hint": "低頭洗碗", "v": "所以，你們要自卑，服在神大能的手下，", "story": "我主動低頭去洗碗，阿公說：所以，你們要自卑，服在神大能的手下，"}, {"n": "紅包", "ic": "🧧", "em": [["🧧", "紅包"]], "pic": "發紅包的時候，阿公把最大的紅包給我，說。", "hint": "最大的紅包", "v": "到了時候他必叫你們升高。", "story": "發紅包的時候，阿公把最大的紅包給我，說：到了時候他必叫你們升高。"}]};
+const PCFG={"place": "團圓飯", "ic": "🍲", "door": {"text": "彼得前路 5段 5號 6樓", "say": "彼得前路，五段，五號，六樓。", "hint": "彼得前路", "story": "除夕夜，全家族圍著圓桌吃團圓飯：彼得前路五段五號六樓，也就是彼得前書五章五到六節。"}, "stops": [{"n": "入座", "ic": "👴", "em": [["👴", "入座"]], "pic": "年輕人先請阿公阿嬤坐上位，阿公笑說，乖。", "hint": "請長輩上座", "v": "你們年幼的，也要順服年長的。", "story": "年輕人先請阿公阿嬤坐上位，阿公笑說，乖：你們年幼的，也要順服年長的。"}, {"n": "圍裙", "ic": "🧑‍🍳", "em": [["🧑‍🍳", "圍裙"]], "pic": "開飯前，每個人都綁上一條寫著謙卑的圍裙，互相幫忙，因為。", "hint": "謙卑圍裙", "v": "就是你們眾人也都要以謙卑束腰，彼此順服；", "story": "開飯前，每個人都綁上一條寫著謙卑的圍裙，互相幫忙，因為：就是你們眾人也都要以謙卑束腰，彼此順服；"}, {"n": "搶雞腿", "ic": "🍗", "em": [["🍗", "搶雞腿"]], "pic": "表哥驕傲地伸筷子搶雞腿，卻被擋住，雞腿反而落到最安靜的小表妹碗裡，阿嬤說，看吧。", "hint": "驕傲被擋住", "v": "因為神阻擋驕傲的人，賜恩給謙卑的人。", "story": "表哥驕傲地伸筷子搶雞腿，卻被擋住，雞腿反而落到最安靜的小表妹碗裡，阿嬤說，看吧：因為神阻擋驕傲的人，賜恩給謙卑的人。"}, {"n": "洗碗", "ic": "🙇", "em": [["🙇", "洗碗"]], "pic": "飯後我主動低頭去洗碗，阿公說。", "hint": "低頭洗碗", "v": "所以，你們要自卑，服在神大能的手下，", "story": "飯後我主動低頭去洗碗，阿公說：所以，你們要自卑，服在神大能的手下，"}, {"n": "紅包", "ic": "🧧", "em": [["🧧", "紅包"]], "pic": "發紅包時，阿公把最大的紅包塞給我，說。", "hint": "最大的紅包", "v": "到了時候他必叫你們升高。", "story": "發紅包時，阿公把最大的紅包塞給我，說：到了時候他必叫你們升高。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -773,7 +774,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

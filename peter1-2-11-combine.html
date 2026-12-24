@@ -642,8 +642,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "旅館", "ic": "🏨", "door": {"text": "彼得前路 2段 11號", "say": "彼得前路，二段，十一號。", "hint": "彼得前路", "story": "我們出國旅行，住進一家旅館：彼得前路二段十一號，也就是彼得前書二章十一節。"}, "stops": [{"n": "櫃台", "ic": "🛎️", "em": [["🛎️", "櫃台"]], "pic": "櫃台人員微笑著對我們說。", "hint": "親愛的旅客", "v": "親愛的弟兄啊，你們是客旅，是寄居的。", "story": "櫃台人員微笑著對我們說：親愛的弟兄啊，你們是客旅，是寄居的。"}, {"n": "迷你吧", "ic": "🍫", "em": [["🍫", "迷你吧"]], "pic": "房間裡的迷你吧又貴又誘人，導遊提醒。", "hint": "不碰迷你吧", "v": "我勸你們要禁戒肉體的私慾；", "story": "房間裡的迷你吧又貴又誘人，導遊提醒：我勸你們要禁戒肉體的私慾；"}, {"n": "枕頭邊", "ic": "⚔️", "em": [["⚔️", "枕頭邊"]], "pic": "半夜我一直想偷吃巧克力，心裡像在打仗，因為。", "hint": "心裡在打仗", "v": "這私慾是與靈魂爭戰的。", "story": "半夜我一直想偷吃巧克力，心裡像在打仗，因為：這私慾是與靈魂爭戰的。"}]};
+const PCFG={"place": "旅館", "ic": "🏨", "door": {"text": "彼得前路 2段 11號", "say": "彼得前路，二段，十一號。", "hint": "彼得前路", "story": "出國旅行，我們住進一家小旅館：彼得前路二段十一號，也就是彼得前書二章十一節。"}, "stops": [{"n": "櫃台", "ic": "🛎️", "em": [["🛎️", "櫃台"]], "pic": "櫃台人員微笑著說。", "hint": "親愛的旅客", "v": "親愛的弟兄啊，你們是客旅，是寄居的。", "story": "櫃台人員微笑著說：親愛的弟兄啊，你們是客旅，是寄居的。"}, {"n": "迷你吧", "ic": "🍫", "em": [["🍫", "迷你吧"]], "pic": "房間裡的迷你吧又貴又誘人，導遊提醒。", "hint": "不碰迷你吧", "v": "我勸你們要禁戒肉體的私慾；", "story": "房間裡的迷你吧又貴又誘人，導遊提醒：我勸你們要禁戒肉體的私慾；"}, {"n": "枕頭邊", "ic": "⚔️", "em": [["⚔️", "枕頭邊"]], "pic": "半夜我一直想偷吃巧克力，心裡像在打仗，因為。", "hint": "心裡在打仗", "v": "這私慾是與靈魂爭戰的。", "story": "半夜我一直想偷吃巧克力，心裡像在打仗，因為：這私慾是與靈魂爭戰的。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -768,7 +769,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

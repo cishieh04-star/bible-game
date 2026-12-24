@@ -650,8 +650,9 @@ function recite(){
 
 
 
+
 /* ===PALACE-START=== */
-const PCFG={"place": "教會小組", "ic": "⛪", "door": {"text": "馬太福音路 18段 20號", "say": "馬太福音路，十八段，二十號。", "hint": "馬太福音路", "story": "星期五晚上，我去參加小組聚會：馬太福音路十八段二十號，也就是馬太福音十八章二十節。"}, "stops": [{"n": "教會門口", "ic": "⛪", "em": [["⛪", "教會門口"]], "pic": "雨下得很大，只來了兩三個人，組長卻很開心地說。", "hint": "只來兩三個人", "v": "因為無論在哪裡，有兩三個人奉我的名聚會，", "story": "雨下得很大，只來了兩三個人，組長卻很開心地說：因為無論在哪裡，有兩三個人奉我的名聚會，"}, {"n": "小組房間", "ic": "🪑", "em": [["🪑", "小組房間"]], "pic": "他還在中間多放了一張椅子，說那是耶穌的位子，因為。", "hint": "耶穌的椅子", "v": "那裡就有我在他們中間。", "story": "他還在中間多放了一張椅子，說那是耶穌的位子，因為：那裡就有我在他們中間。"}]};
+const PCFG={"place": "教會小組", "ic": "⛪", "door": {"text": "馬太福音路 18段 20號", "say": "馬太福音路，十八段，二十號。", "hint": "馬太福音路", "story": "星期五晚上下著大雨，我撐傘去小組聚會：馬太福音路十八段二十號，也就是馬太福音十八章二十節。"}, "stops": [{"n": "教會門口", "ic": "⛪", "em": [["⛪", "教會門口"]], "pic": "只來了兩三個人，組長卻笑得合不攏嘴。", "hint": "只來兩三個人", "v": "因為無論在哪裡，有兩三個人奉我的名聚會，", "story": "只來了兩三個人，組長卻笑得合不攏嘴：因為無論在哪裡，有兩三個人奉我的名聚會，"}, {"n": "小組房間", "ic": "🪑", "em": [["🪑", "小組房間"]], "pic": "他在中間多擺了一張空椅子，說那是耶穌的位子，因為。", "hint": "耶穌的椅子", "v": "那裡就有我在他們中間。", "story": "他在中間多擺了一張空椅子，說那是耶穌的位子，因為：那裡就有我在他們中間。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -776,7 +777,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

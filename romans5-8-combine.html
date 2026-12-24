@@ -641,8 +641,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "火災現場", "ic": "🔥", "door": {"text": "羅馬路 5段 8號", "say": "羅馬路，五段，八號。", "hint": "羅馬路", "story": "半夜我被煙嗆醒，原來大樓失火了：羅馬路五段八號，也就是羅馬書五章八節。"}, "stops": [{"n": "屋裡", "ic": "🧑‍🚒", "em": [["🧑‍🚒", "屋裡"]], "pic": "我竟然還在偷吃別人的蛋糕，這時只有一位消防員衝進火場，就是。", "hint": "消防員衝進來", "v": "唯有基督在我們還作罪人的時候", "story": "我竟然還在偷吃別人的蛋糕，這時只有一位消防員衝進火場，就是：唯有基督在我們還作罪人的時候"}, {"n": "樓梯", "ic": "🧱", "em": [["🧱", "樓梯"]], "pic": "下樓時，他用身體替我擋住大火，自己卻倒下了，他甘心。", "hint": "替我擋火", "v": "為我們死，", "story": "下樓時，他用身體替我擋住大火，自己卻倒下了，他甘心：為我們死，"}, {"n": "門外", "ic": "❤️", "em": [["❤️", "門外"]], "pic": "逃到門外，天空出現一顆發光的愛心，大家都看懂了。", "hint": "發光的愛心", "v": "神的愛就在此向我們顯明了。", "story": "逃到門外，天空出現一顆發光的愛心，大家都看懂了：神的愛就在此向我們顯明了。"}]};
+const PCFG={"place": "火災現場", "ic": "🔥", "door": {"text": "羅馬路 5段 8號", "say": "羅馬路，五段，八號。", "hint": "羅馬路", "story": "半夜，我被濃煙嗆醒，大樓失火了：羅馬路五段八號，也就是羅馬書五章八節。"}, "stops": [{"n": "屋裡", "ic": "🧑‍🚒", "em": [["🧑‍🚒", "屋裡"]], "pic": "我竟然還在偷吃別人的蛋糕，這時，只有一位消防員衝進火場，就是。", "hint": "消防員衝進來", "v": "唯有基督在我們還作罪人的時候", "story": "我竟然還在偷吃別人的蛋糕，這時，只有一位消防員衝進火場，就是：唯有基督在我們還作罪人的時候"}, {"n": "樓梯", "ic": "🧱", "em": [["🧱", "樓梯"]], "pic": "下樓時，他用身體替我擋住火舌，自己卻倒下了，他甘心。", "hint": "替我擋火", "v": "為我們死，", "story": "下樓時，他用身體替我擋住火舌，自己卻倒下了，他甘心：為我們死，"}, {"n": "門外", "ic": "❤️", "em": [["❤️", "門外"]], "pic": "逃到門外，夜空浮現一顆發光的愛心，大家都看懂了。", "hint": "發光的愛心", "v": "神的愛就在此向我們顯明了。", "story": "逃到門外，夜空浮現一顆發光的愛心，大家都看懂了：神的愛就在此向我們顯明了。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -767,7 +768,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

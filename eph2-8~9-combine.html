@@ -645,8 +645,9 @@ function recite(){
     tm=setInterval(()=>{if(r!==run){clearInterval(tm);return}k--;if(k<=0){clearInterval(tm);finish()}else el.textContent=k+' 秒後自動完成'},1000)}
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
+
 /* ===PALACE-START=== */
-const PCFG={"place": "百貨公司", "ic": "🛍️", "door": {"text": "以弗所路 2段 8號 9樓", "say": "以弗所路，二段，八號，九樓。", "hint": "以弗所路", "story": "百貨公司週年慶，我去逛街：以弗所路二段八號九樓，也就是以弗所書二章八到九節。"}, "stops": [{"n": "入口", "ic": "🎁", "em": [["🎁", "入口"]], "pic": "一進門，店員就塞給我一份大禮，說完全免費，因為。", "hint": "免費大禮", "v": "你們得救是本乎恩，", "story": "一進門，店員就塞給我一份大禮，說完全免費，因為：你們得救是本乎恩，"}, {"n": "專櫃", "ic": "🤲", "em": [["🤲", "專櫃"]], "pic": "我只要伸出手接過來，就是。", "hint": "伸手接過來", "v": "也因著信；", "story": "我只要伸出手接過來，就是：也因著信；"}, {"n": "收銀台", "ic": "👛", "em": [["👛", "收銀台"]], "pic": "我想付錢，打開錢包竟然空空的，店員笑說，別找了。", "hint": "錢包空空", "v": "這並不是出於自己，", "story": "我想付錢，打開錢包竟然空空的，店員笑說，別找了：這並不是出於自己，"}, {"n": "包裝台", "ic": "💌", "em": [["💌", "包裝台"]], "pic": "包裝台的卡片上寫著，送禮的是神，原來禮物。", "hint": "卡片寫神送的", "v": "乃是神所賜的，", "story": "包裝台的卡片上寫著，送禮的是神，原來禮物：乃是神所賜的，"}, {"n": "集點櫃台", "ic": "🪪", "em": [["🪪", "集點櫃台"]], "pic": "我拿出集點卡想換，店員說點數再多也沒用，因為。", "hint": "集點卡沒用", "v": "也不是出於行為，", "story": "我拿出集點卡想換，店員說點數再多也沒用，因為：也不是出於行為，"}, {"n": "出口", "ic": "🚪", "em": [["🚪", "出口"]], "pic": "走到出口，誰也沒辦法炫耀自己有多厲害，這樣。", "hint": "沒人能炫耀", "v": "免得有人自誇。", "story": "走到出口，誰也沒辦法炫耀自己有多厲害，這樣：免得有人自誇。"}]};
+const PCFG={"place": "百貨公司", "ic": "🛍️", "door": {"text": "以弗所路 2段 8號 9樓", "say": "以弗所路，二段，八號，九樓。", "hint": "以弗所路", "story": "百貨公司週年慶，人潮擠得水洩不通：以弗所路二段八號九樓，也就是以弗所書二章八到九節。"}, "stops": [{"n": "入口", "ic": "🎁", "em": [["🎁", "入口"]], "pic": "一進門，店員就把一份大禮塞進我懷裡，說完全免費，因為。", "hint": "免費大禮", "v": "你們得救是本乎恩，", "story": "一進門，店員就把一份大禮塞進我懷裡，說完全免費，因為：你們得救是本乎恩，"}, {"n": "專櫃", "ic": "🤲", "em": [["🤲", "專櫃"]], "pic": "我只要伸手接過來，就是。", "hint": "伸手接過來", "v": "也因著信；", "story": "我只要伸手接過來，就是：也因著信；"}, {"n": "收銀台", "ic": "👛", "em": [["👛", "收銀台"]], "pic": "我想付錢，打開錢包卻空空如也，店員笑說。", "hint": "錢包空空", "v": "這並不是出於自己，", "story": "我想付錢，打開錢包卻空空如也，店員笑說：這並不是出於自己，"}, {"n": "包裝台", "ic": "💌", "em": [["💌", "包裝台"]], "pic": "包裝台上的卡片寫著，送禮的是神，原來禮物。", "hint": "卡片寫神送的", "v": "乃是神所賜的，", "story": "包裝台上的卡片寫著，送禮的是神，原來禮物：乃是神所賜的，"}, {"n": "集點櫃台", "ic": "🪪", "em": [["🪪", "集點櫃台"]], "pic": "我掏出集點卡想換，店員搖頭說點數再多也沒用，因為。", "hint": "集點卡沒用", "v": "也不是出於行為，", "story": "我掏出集點卡想換，店員搖頭說點數再多也沒用，因為：也不是出於行為，"}, {"n": "出口", "ic": "🚪", "em": [["🚪", "出口"]], "pic": "走到出口，誰也沒什麼好炫耀的，這樣。", "hint": "沒人能炫耀", "v": "免得有人自誇。", "story": "走到出口，誰也沒什麼好炫耀的，這樣：免得有人自誇。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
 const PAL=[{pl:'門牌',ic:'🪧',em:[['🏠',PCFG.place],['🪧','門牌']],pic:'<span class="doorSign">'+PCFG.door.text+'</span>',picSay:PCFG.door.say,hint:PCFG.door.hint,ref:1,story:PCFG.door.story}]
   .concat(PCFG.stops.map(s=>({pl:s.n,ic:s.ic,em:s.em,pic:s.pic,hint:s.hint,v:s.v,story:s.story,go:s.go||s.n})));
@@ -771,7 +772,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
