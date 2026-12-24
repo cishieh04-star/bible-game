@@ -1,6 +1,39 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<script>/* GV-LITE：有錄好的 Google WaveNet 句子就播 mp3，沒有才用手機語音 */
+(function(){
+  if(!window.speechSynthesis||window.speechSynthesis.__gv)return;
+  var DIRS=['../audio-chinese/audio/bible-common/','../audio-chinese/audio/bible-standalone/'],man={},bad={},el=null,cur=null,tm=0;
+  DIRS.forEach(function(d,i){try{fetch(d+'manifest.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.keys)j.keys.forEach(function(k){if(i===1||!man[k])man[k]=d})}).catch(function(){})}catch(e){}});
+  function key(s){var x=0x811c9dc5;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)}
+  function fire(u,t){try{u.dispatchEvent(new Event(t))}catch(e){try{var f=u['on'+t];f&&f.call(u,{})}catch(e2){}}}
+  function stop(){clearTimeout(tm);cur=null;if(el){try{el.onended=el.onerror=el.onplaying=null;el.pause()}catch(e){}}}
+  function unlock(){try{if(!el){el=new Audio();el.preload='auto'}if(cur)return;el.muted=true;el.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';var p=el.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  document.addEventListener('pointerdown',unlock,{capture:true,once:true});
+  document.addEventListener('touchend',unlock,{capture:true,once:true});
+  var ss=window.speechSynthesis,sp=ss.speak.bind(ss),cc=ss.cancel.bind(ss);ss.__gv=true;
+  ss.speak=function(u){
+    var t=String((u&&u.text)||'').trim();
+    if(!t||(u&&u.volume===0)||/^en/i.test((u&&u.lang)||''))return sp(u);
+    var k=key(t),d=man[k];
+    if(!d||bad[k])return sp(u);
+    stop();if(!el)el=new Audio();var a=el,ok=false,tries=0;cur=u;a.muted=false;
+    try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+    function fail(){if(cur!==u)return;if(tries<1){tries++;setTimeout(function(){if(cur!==u)return;try{var p2=a.play();if(p2&&p2.catch)p2.catch(fail)}catch(e){fail()}},350);return}bad[k]=1;stop();sp(u)}
+    a.onplaying=function(){if(cur!==u)return;if(!ok){ok=true;clearTimeout(tm);fire(u,'start')}};
+    a.onended=function(){if(cur!==u)return;cur=null;fire(u,'end')};
+    a.onerror=function(){tries=9;fail()};
+    var r=Math.max(.6,Math.min(1.4,u.rate||1));
+    a.src=d+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
+    tm=setTimeout(function(){if(!ok){tries=9;fail()}},15000);
+    try{var p=a.play();if(p&&p.catch)p.catch(fail)}catch(e){fail()}
+  };
+  ss.cancel=function(){stop();return cc()};
+  try{var pr=Object.getPrototypeOf(ss),dd=Object.getOwnPropertyDescriptor(pr,'speaking');Object.defineProperty(ss,'speaking',{configurable:true,get:function(){return !!cur||(dd&&dd.get?dd.get.call(ss):false)}})}catch(e){}
+})();
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>聖經拼圖 - 以弗所書 3:20-21</title>
