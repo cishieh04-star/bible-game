@@ -418,7 +418,7 @@ const GV={cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audi
   a.onerror=bad;
   const r=Math.max(.6,Math.min(1.5,(u.rate||RATES[2])/RATES[2]));
   a.src=GV.man[k]+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
-  GV.tm=setTimeout(()=>{if(!ok)bad()},8000);
+  GV.tm=setTimeout(()=>{if(!ok)bad()},15000);
   try{const p=a.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}}};
 /* 把一個視窗（首頁或遊戲畫面）的語音接到 GV：有錄好的句子就播 mp3 */
 function gvHook(w){try{const ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=true;

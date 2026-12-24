@@ -429,9 +429,9 @@ function runQ(){
 }
 
 /* ================= Google WaveNet 女聲（錄好的 mp3；沒有錄到的句子才用手機語音） ================= */
-const GV={dir:'../audio-chinese/audio/bible-2cor5-17/',man:null,bad:{},el:null,cur:null,tm:0,
+const GV={cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audio/bible-2cor5-17/',man:null,bad:{},el:null,cur:null,tm:0,
  key(s){let x=0x811c9dc5;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0}return ('0000000'+x.toString(16)).slice(-8)},
- load(){if(GV.man)return;GV.man={};try{fetch(GV.dir+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>GV.man[k]=1)}).catch(()=>{})}catch(e){}},
+ load(){if(GV.man)return;GV.man={};[GV.cdir,GV.dir].forEach(d=>{try{fetch(d+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.keys)j.keys.forEach(k=>{if(d===GV.dir||!GV.man[k])GV.man[k]=d})}).catch(()=>{})}catch(e){}})},
  find(u){try{if(!u||u.volume===0||/^en/i.test(u.lang||''))return null;const t=String(u.text||'').trim();if(!t)return null;const k=GV.key(t);return GV.man&&GV.man[k]&&!GV.bad[k]?k:null}catch(e){return null}},
  unlock(){try{if(!GV.el){GV.el=new Audio();GV.el.preload='auto'}const a=GV.el;if(GV.cur)return;a.muted=true;a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.muted=false}).catch(()=>{a.muted=false});else a.muted=false}catch(e){}},
  stop(){clearTimeout(GV.tm);const a=GV.el;GV.cur=null;if(a){try{a.onended=a.onerror=a.onplaying=null;a.pause()}catch(e){}}},
@@ -443,8 +443,8 @@ const GV={dir:'../audio-chinese/audio/bible-2cor5-17/',man:null,bad:{},el:null,c
   a.onended=()=>{if(GV.cur!==u)return;GV.cur=null;GV.fire(u,'end')};
   a.onerror=bad;
   const r=Math.max(.6,Math.min(1.5,(u.rate||RATES[2])/RATES[2]));
-  a.src=GV.dir+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
-  GV.tm=setTimeout(()=>{if(!ok)bad()},8000);
+  a.src=GV.man[k]+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
+  GV.tm=setTimeout(()=>{if(!ok)bad()},15000);
   try{const p=a.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}}};
 /* 把一個視窗（首頁或遊戲畫面）的語音接到 GV：有錄好的句子就播 mp3 */
 function gvHook(w){try{const ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=true;
@@ -644,6 +644,8 @@ function recite(){
 
 
 
+
+
 /* ===PALACE-START=== */
 const PCFG={"place": "美髮院", "ic": "💇", "door": {"text": "哥林多後路 5巷 17號", "say": "哥林多後路，五巷，十七號。", "hint": "哥林多後路"}, "stops": [{"n": "推門", "ic": "🚪", "em": [["🚪", "美髮院的門"], ["✝️", "在基督裡"]], "pic": "推開門，招牌寫著「在基督裡」。", "hint": "在基督裡的招牌", "v": "若有人在基督裡，"}, {"n": "洗頭", "ic": "🚿", "em": [["🚿", "洗頭"], ["😊", "像換了一個人"]], "pic": "洗完頭，像換了一個人。", "hint": "換了一個人", "v": "他就是新造的人，"}, {"n": "剪髮", "ic": "✂️", "em": [["✂️", "剪刀"], ["💇", "舊頭髮掉滿地"]], "pic": "剪下來的舊頭髮掉滿地。", "hint": "舊頭髮掉滿地", "v": "舊事已過，"}, {"n": "照鏡子", "ic": "🪞", "em": [["🪞", "鏡子"], ["✨", "全新的你"]], "pic": "照鏡子，從頭到腳都是新的。", "hint": "從頭到腳都新", "v": "都變成新的了。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
@@ -656,7 +658,7 @@ function speakOne(t,cb,f){Q.push({t:sayFix(t),f:f||1,cb:cb});if(!busy)runQ()}
 function palV(i){return PAL[i].ref?REF.replace('-','～'):PAL[i].v}
 function palVHtml(i){return palV(i)}
 function palVSay(i){return PAL[i].ref?REF_SAY+'。':PAL[i].v}
-let palPaused=false,palTok=0;
+let palPaused=false,palTok=0;const palPre={};
 function palLen(i){return palV(i).replace(/[^\u4e00-\u9fff]/g,'').length}
 function palWait(i){return Math.round(Math.max(2500,1300+palLen(i)*170*(0.53/rateNow())))}
 function palGap(i){return Math.round((600+palLen(i)*40)*(0.53/rateNow()))}
@@ -727,6 +729,7 @@ function palace(){
   function next(){if(r!==run||palPaused)return;
     if(k>=st.length){finish();return}
     const s=st[k++],t=++palTok;if(s.show)s.show();
+    try{[st[k],st[k+1]].forEach(x=>{if(!x||!x.say)return;const raw=x.say[0]==='@'?[sayFix(x.say.slice(1))]:parts(sayFix(x.say));raw.forEach(q=>{const kk=GV.key(String(q).trim());const d=GV.man&&GV.man[kk];if(d&&!palPre[kk]){palPre[kk]=1;fetch((typeof d==='string'?d:GV.dir)+kk+'.mp3').catch(()=>{})}})})}catch(e){}
     const after=()=>{if(r!==run||t!==palTok||palPaused)return;setTimeout(()=>{if(r===run&&t===palTok&&!palPaused)next()},typeof s.w==='function'?s.w():s.w)};
     if(s.say){if(s.say[0]==='@')speakOne(s.say.slice(1),after,s.f||1);else speak(s.say,after,s.f||1)}else after();
   }
@@ -769,7 +772,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};

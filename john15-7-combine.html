@@ -444,7 +444,7 @@ const GV={cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audi
   a.onerror=bad;
   const r=Math.max(.6,Math.min(1.5,(u.rate||RATES[2])/RATES[2]));
   a.src=GV.man[k]+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
-  GV.tm=setTimeout(()=>{if(!ok)bad()},8000);
+  GV.tm=setTimeout(()=>{if(!ok)bad()},15000);
   try{const p=a.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}}};
 /* 把一個視窗（首頁或遊戲畫面）的語音接到 GV：有錄好的句子就播 mp3 */
 function gvHook(w){try{const ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=true;
@@ -644,6 +644,8 @@ function recite(){
 
 
 
+
+
 /* ===PALACE-START=== */
 const PCFG={"place": "葡萄園", "ic": "🍇", "door": {"text": "約翰福音路 15巷 7號", "say": "約翰福音路，十五巷，七號。", "hint": "約翰福音路"}, "stops": [{"n": "入口", "ic": "🌳", "em": [["🌳", "葡萄樹"], ["🌿", "接上的枝子"]], "pic": "枝子緊緊接在葡萄樹上。", "hint": "枝子接在樹上", "v": "你們若常在我裡面，"}, {"n": "葡萄棚", "ic": "🍃", "em": [["🍃", "葉子"], ["📖", "神的話"]], "pic": "每片葉子上，都寫著神的話。", "hint": "葉子上的話", "v": "我的話也常在你們裡面，"}, {"n": "採收區", "ic": "🧺", "em": [["🧺", "籃子"], ["🍇", "滿滿的葡萄"]], "pic": "你一開口，籃子就裝滿葡萄。", "hint": "籃子裝滿了", "v": "凡你們所願意的，祈求，就給你們成就。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
@@ -656,7 +658,7 @@ function speakOne(t,cb,f){Q.push({t:sayFix(t),f:f||1,cb:cb});if(!busy)runQ()}
 function palV(i){return PAL[i].ref?REF.replace('-','～'):PAL[i].v}
 function palVHtml(i){return palV(i)}
 function palVSay(i){return PAL[i].ref?REF_SAY+'。':PAL[i].v}
-let palPaused=false,palTok=0;
+let palPaused=false,palTok=0;const palPre={};
 function palLen(i){return palV(i).replace(/[^\u4e00-\u9fff]/g,'').length}
 function palWait(i){return Math.round(Math.max(2500,1300+palLen(i)*170*(0.53/rateNow())))}
 function palGap(i){return Math.round((600+palLen(i)*40)*(0.53/rateNow()))}
@@ -727,6 +729,7 @@ function palace(){
   function next(){if(r!==run||palPaused)return;
     if(k>=st.length){finish();return}
     const s=st[k++],t=++palTok;if(s.show)s.show();
+    try{[st[k],st[k+1]].forEach(x=>{if(!x||!x.say)return;const raw=x.say[0]==='@'?[sayFix(x.say.slice(1))]:parts(sayFix(x.say));raw.forEach(q=>{const kk=GV.key(String(q).trim());const d=GV.man&&GV.man[kk];if(d&&!palPre[kk]){palPre[kk]=1;fetch((typeof d==='string'?d:GV.dir)+kk+'.mp3').catch(()=>{})}})})}catch(e){}
     const after=()=>{if(r!==run||t!==palTok||palPaused)return;setTimeout(()=>{if(r===run&&t===palTok&&!palPaused)next()},typeof s.w==='function'?s.w():s.w)};
     if(s.say){if(s.say[0]==='@')speakOne(s.say.slice(1),after,s.f||1);else speak(s.say,after,s.f||1)}else after();
   }
@@ -769,7 +772,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
