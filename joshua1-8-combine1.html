@@ -440,19 +440,24 @@ const GV={cdir:'../audio-chinese/audio/bible-common/',dir:'../audio-chinese/audi
  fire(u,type){try{u.dispatchEvent(new Event(type))}catch(e){try{const f=u['on'+type];f&&f.call(u,{})}catch(e2){}}},
  play(k,u,fallback){GV.stop();if(!GV.el)GV.el=new Audio();const a=GV.el;GV.cur=u;a.muted=false;let ok=false;
   try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
-  const bad=()=>{if(GV.cur!==u)return;GV.bad[k]=1;GV.stop();fallback(u)};
+  let tries=0;
+  const bad=why=>{if(GV.cur!==u)return;
+    if(tries<1&&why!=='error'){tries++;setTimeout(()=>{if(GV.cur!==u)return;try{const p2=a.play();if(p2&&p2.catch)p2.catch(e=>bad('again:'+(e&&e.name||'')))}catch(e){bad('again')}},350);return}
+    GV.bad[k]=1;GV.stop();gvNote(why,u);fallback(u)};
   a.onplaying=()=>{if(GV.cur!==u)return;if(!ok){ok=true;clearTimeout(GV.tm);GV.fire(u,'start')}};
   a.onended=()=>{if(GV.cur!==u)return;GV.cur=null;GV.fire(u,'end')};
-  a.onerror=bad;
+  a.onerror=()=>bad('error');
   const r=Math.max(.6,Math.min(1.5,(u.rate||RATES[2])/RATES[2]));
   a.src=GV.man[k]+k+'.mp3';a.playbackRate=r;try{a.defaultPlaybackRate=r}catch(e){}
-  GV.tm=setTimeout(()=>{if(!ok)bad()},15000);
-  try{const p=a.play();if(p&&p.catch)p.catch(bad)}catch(e){bad()}}};
+  GV.tm=setTimeout(()=>{if(!ok)bad('timeout')},15000);
+  try{const p=a.play();if(p&&p.catch)p.catch(e=>bad('play:'+(e&&e.name||'')))}catch(e){bad('play')}}};
+/* 診斷：如果某一句改用手機聲音，畫面下方會短暫顯示原因（方便找問題） */
+function gvNote(why,u){try{let n=document.getElementById('gvNote');if(!n){n=document.createElement('div');n.id='gvNote';n.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;background:#333;color:#fff;font-size:13px;padding:4px 8px;border-radius:8px;opacity:.85;max-width:90vw';document.body.appendChild(n)}n.textContent='🔈 這句改用手機聲音（'+why+'）：'+String(u.text||'').slice(0,12)+'…';clearTimeout(n._t);n._t=setTimeout(()=>{n.remove()},6000)}catch(e){}}
 /* 把一個視窗（首頁或遊戲畫面）的語音接到 GV：有錄好的句子就播 mp3 */
 function gvHook(w){try{const ss=w.speechSynthesis;if(!ss||ss.__gv)return;ss.__gv=true;
   const sp=ss.speak.bind(ss),cc=ss.cancel.bind(ss),pr=Object.getPrototypeOf(ss);
   const og=n=>{try{const d=Object.getOwnPropertyDescriptor(pr,n);return d&&d.get?d.get.call(ss):false}catch(e){return false}};
-  ss.speak=function(u){try{if(u&&u.volume!==0&&String(u.text||'').trim()&&!/[\u4e00-\u9fffA-Za-z0-9]/.test(String(u.text))){setTimeout(()=>{GV.fire(u,'start');GV.fire(u,'end')},30);return}}catch(e){}const k=GV.find(u);if(!k)return sp(u);GV.play(k,u,x=>{try{sp(x)}catch(e){GV.fire(x,'end')}})};
+  ss.speak=function(u){try{if(u&&u.volume!==0&&String(u.text||'').trim()&&!/[\u4e00-\u9fffA-Za-z0-9]/.test(String(u.text))){setTimeout(()=>{GV.fire(u,'start');GV.fire(u,'end')},30);return}}catch(e){}const k=GV.find(u);if(!k){if(/[\u4e00-\u9fff]/.test(String(u.text||'')))gvNote(GV.man&&Object.keys(GV.man).length?'還沒有錄音':'錄音清單還沒載入',u);return sp(u)}GV.play(k,u,x=>{try{sp(x)}catch(e){GV.fire(x,'end')}})};
   ss.cancel=function(){GV.stop();return cc()};
   try{Object.defineProperty(ss,'speaking',{configurable:true,get(){return !!GV.cur||og('speaking')}})}catch(e){}
   try{Object.defineProperty(ss,'pending',{configurable:true,get(){return og('pending')}})}catch(e){}
