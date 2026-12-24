@@ -684,6 +684,7 @@ function recite(){
 }
 
 
+
 /* ===PALACE-START=== */
 const PCFG={"place": "我的家", "ic": "🏠", "door": {"text": "歌羅西路 4巷 4號 6樓", "say": "歌羅西路，四巷，四號，六樓。", "hint": "歌羅西路", "story": "我們回到自己的家，門牌是歌羅西路四巷四號六樓，也就是歌羅西書四章四到六節。"}, "stops": [{"n": "保險箱", "ic": "🔐", "em": [["🔐", "保險箱"], ["📜", "寫好的話"], ["✨", "發光"]], "pic": "打開保險箱，拿出寫好的紙，照著上面該說的話念出來，藏在裡面的奧秘就亮了起來。", "hint": "照著紙上的話說", "v": "叫我按著所該說的話，將這奧秘發明出來。", "story": "一進門，我打開保險箱，拿出一張寫好的紙，照著上面該說的話念出來，藏在裡面的奧秘就亮了起來：叫我按著所該說的話，將這奧秘發明出來。"}, {"n": "時鐘", "ic": "🕰️", "em": [["🕰️", "金子做的時鐘"], ["🙌", "雙手捧著"]], "pic": "客廳的時鐘是金子做的，捧在手上，一秒都捨不得浪費。", "hint": "金子做的時鐘", "v": "你們要愛惜光陰，", "story": "走進客廳，牆上的時鐘是金子做的，我把它捧在手上，一秒都捨不得浪費：你們要愛惜光陰，"}, {"n": "沙發", "ic": "🛋️", "em": [["🛋️", "沙發"], ["🧑", "鄰居"], ["🎩", "智慧帽子"], ["🤝", "握手"]], "pic": "來訪的鄰居坐在沙發上，戴上智慧帽子，走過去跟這位外人握手交朋友。", "hint": "智慧帽子", "v": "用智慧與外人交往。", "story": "這時候，來訪的鄰居坐在沙發上，我戴上智慧帽子，走過去跟這位外人握手交朋友：用智慧與外人交往。"}, {"n": "廚房", "ic": "🍳", "em": [["🍳", "炒菜"], ["🧂", "鹽"], ["💬", "說話"], ["😊", "和氣"]], "pic": "在廚房一邊炒菜，一邊和和氣氣地說話，每說一句就灑一點鹽，菜和話都有味道。", "hint": "灑一點鹽", "v": "你們的言語要常常帶著和氣，好像用鹽調和，", "story": "接著，我到廚房一邊炒菜，一邊和和氣氣地說話，每說一句就灑一點鹽，讓菜和話都有味道：你們的言語要常常帶著和氣，好像用鹽調和，"}, {"n": "電話旁", "ic": "☎️", "em": [["☎️", "電話"], ["🙋", "每個人問問題"], ["💡", "知道怎麼回答"]], "pic": "電話一通一通響起，每個人問的都不一樣，都知道該怎麼回答。", "hint": "回答每個人", "v": "就可知道該怎樣回答各人。", "story": "最後，電話一通一通響起，每個人問的都不一樣，我都知道該怎麼回答：就可知道該怎樣回答各人。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
@@ -720,7 +721,7 @@ function palace(){
     '<div class="palCard" id="pCard"></div>'+
     '<div class="row"><button class="btn ghost" id="pPause">⏸ 暫停</button><button class="btn ghost" id="pSkip">下一步 ▶</button></div>'+
     '<div class="note">不用點、不用回答。看著畫面，在心裡跟著說就好。</div></div></div>';try{window.scrollTo(0,0);document.querySelector('#daily .scr').scrollTop=0}catch(e){}
-  const rounds=rv?[2,3]:[0,1,2,3],RL=['第一圈：先走一趟','第二圈：帶著聯想','第三圈：自己想','第四圈：看提示'];
+  const rounds=[0,1,2,3],RL=['第一圈：先走一趟','第二圈：帶著聯想','第三圈：自己想','第四圈：看提示'];
   const st=[];
   const map=c=>{document.getElementById('pMap').innerHTML=panoSVG(c)};
   const rd=k=>{document.getElementById('pRd').innerHTML=rounds.map(x=>'<b class="'+(x===k?'c':rounds.indexOf(x)<rounds.indexOf(k)?'d':'')+'">'+RL[x].slice(0,3)+'</b>').join('')};
@@ -777,7 +778,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
