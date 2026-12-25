@@ -212,6 +212,19 @@ button{cursor:pointer}
 @media (max-width:420px){.palCard .ems div{font-size:2.6rem}.palCard .vv{font-size:1.6rem}.palCard .pl{font-size:1.4rem}}
 .palCard .pic.story{font-size:1.25rem;line-height:1.75;text-align:left}.palCard .pic.story b{color:#7a3d00;font-size:1.3rem}
 .palRd b{cursor:pointer;font-size:1.05rem!important;padding:.35rem .8rem!important;border:2px solid transparent}.palRd b:hover{border-color:var(--blue)}
+/* .palAnim 位置記憶法動畫 */
+.pano .walker{transition:transform 1.1s ease-in-out}
+.pano .onbox{animation:palGlow 1.1s ease-in-out infinite alternate}
+@keyframes palGlow{from{filter:drop-shadow(0 0 0 rgba(245,179,1,0))}to{filter:drop-shadow(0 0 9px rgba(245,179,1,.95))}}
+.palCard .ems div{animation:palPop .55s both}
+@keyframes palPop{0%{transform:scale(.2) translateY(24px);opacity:0}70%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+.palCard .pl{animation:palDrop .45s both}
+@keyframes palDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.palCard .vv.kai,.palCard .pic,.palCard .hint{animation:palUp .6s both}
+@keyframes palUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.palCard .vv.q{animation:palBlink 1.2s ease-in-out infinite}
+@keyframes palBlink{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pano .walker{transition:none}.pano .onbox,.palCard *{animation:none!important}}
 </style></head><body>
 
 <!-- ===== 首頁 ===== -->
@@ -644,6 +657,7 @@ function recite(){
   speak('最後，請看著經文，自己大聲念一遍。念完了，請按：我念完了。不按也沒關係，時間到會自動完成。',()=>{if(r===run)count()});
 }
 
+
 /* ===PALACE-START=== */
 const PCFG={"place": "遊覽車", "ic": "🚌", "door": {"text": "約翰福音路 13段 34號 35樓", "say": "約翰福音路，十三段，三十四號，三十五樓。", "hint": "約翰福音路", "story": "教會一日遊，大家嘻嘻哈哈上了遊覽車：約翰福音路十三段三十四號三十五樓，也就是約翰福音十三章三十四到三十五節。"}, "stops": [{"n": "上車", "ic": "📜", "em": [["📜", "上車"]], "pic": "領隊一上車就宣布，今天只有一條新規定。", "hint": "一條新規定", "v": "我賜給你們一條新命令，乃是叫你們彼此相愛；", "story": "領隊一上車就宣布，今天只有一條新規定：我賜給你們一條新命令，乃是叫你們彼此相愛；"}, {"n": "車上", "ic": "🍙", "em": [["🍙", "車上"]], "pic": "領隊把自己的便當分給大家，然後說。", "hint": "分便當", "v": "我怎樣愛你們，你們也要怎樣相愛。", "story": "領隊把自己的便當分給大家，然後說：我怎樣愛你們，你們也要怎樣相愛。"}, {"n": "景點", "ic": "📸", "em": [["📸", "景點"]], "pic": "到了景點，大家互相拍照、扶長輩，路人都說一看就知道你們是基督徒，因為。", "hint": "路人認出我們", "v": "你們若有彼此相愛的心，眾人因此就認出你們是我的門徒了。", "story": "到了景點，大家互相拍照、扶長輩，路人都說一看就知道你們是基督徒，因為：你們若有彼此相愛的心，眾人因此就認出你們是我的門徒了。"}]};
 /* ================= 位置記憶法：照真實的流程走一趟 ================= */
@@ -670,25 +684,30 @@ function panoSVG(cur,click){
    '<polyline points="'+PAL.map((p,i)=>xy(i).join(',')).join(' ')+'" fill="none" stroke="#d9a441" stroke-width="4" stroke-dasharray="7 6"/>';
   PAL.forEach((p,i)=>{const q=xy(i),x=q[0],y=q[1],on=i===cur,dim=cur>=0&&!on;
     h+='<g opacity="'+(dim?0.45:1)+'"'+(click?' data-i="'+i+'" style="cursor:pointer"':'')+'>'+
-     '<rect x="'+(x-55)+'" y="'+(y-45)+'" width="110" height="90" rx="12" fill="'+(on?'#fde9b8':'#ffffff')+'" stroke="'+(on?'#b9832a':'#e6dcc6')+'" stroke-width="'+(on?4:2)+'"/>'+
+     '<rect class="'+(on?'onbox':'')+'" x="'+(x-55)+'" y="'+(y-45)+'" width="110" height="90" rx="12" fill="'+(on?'#fde9b8':'#ffffff')+'" stroke="'+(on?'#b9832a':'#e6dcc6')+'" stroke-width="'+(on?4:2)+'"/>'+
      '<circle cx="'+(x-42)+'" cy="'+(y-32)+'" r="10" fill="'+(on?'#b9832a':'#3d5a80')+'"/><text x="'+(x-42)+'" y="'+(y-27.5)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">'+(i||'牌')+'</text>'+
      '<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" font-size="28">'+p.ic+'</text>'+
      '<text x="'+x+'" y="'+(y+17)+'" text-anchor="middle" font-size="15" font-weight="900" fill="#2c4463">'+p.pl+'</text>'+
      '<text x="'+x+'" y="'+(y+36)+'" text-anchor="middle" font-size="'+(p.hint.length>7?11.5:12.5)+'" font-weight="800" fill="#9a6a12">'+p.hint+'</text></g>'});
+  if(cur>=0&&cur<n){const q=xy(cur),tx=q[0]+30,ty=q[1]-40,f=palLast||[tx,ty];
+    h+='<g class="walker" data-tx="'+tx+'" data-ty="'+ty+'" style="transform:translate('+f[0]+'px,'+f[1]+'px)"><text x="0" y="0" text-anchor="middle" font-size="30">🚶</text></g>';palLast=[tx,ty]}
   return '<div class="panoBox">'+h+'</svg></div>'}
+let palLast=null;
+/* 動畫：小人沿著路線走到下一站 */
+function palWalk(){const w=document.querySelector('#pMap .walker');if(!w)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transform='translate('+w.dataset.tx+'px,'+w.dataset.ty+'px)'}))}
 function palace(){
-  const r=++run,rv=MODE==='review';palPaused=false;
+  const r=++run,rv=MODE==='review';palPaused=false;palLast=null;
   DIN.innerHTML='<div class="palRd" id="pRd"></div><div class="palGrid"><div class="palL"><div id="pMap"></div></div><div class="palR"><div class="say" id="pSay"></div>'+
     '<div class="palCard" id="pCard"></div>'+
     '<div class="row"><button class="btn ghost" id="pPause">⏸ 暫停</button><button class="btn ghost" id="pSkip">下一步 ▶</button></div>'+
     '<div class="note">不用點、不用回答。看著畫面，在心裡跟著說就好。</div></div></div>';try{window.scrollTo(0,0);document.querySelector('#daily .scr').scrollTop=0}catch(e){}
   const rounds=[0,1,2,3],RL=['第一圈：先走一趟','第二圈：帶著聯想','第三圈：自己想','第四圈：看提示'];
   const st=[];
-  const map=c=>{document.getElementById('pMap').innerHTML=panoSVG(c)};
+  const map=c=>{document.getElementById('pMap').innerHTML=panoSVG(c);palWalk()};
   const rd=k=>{document.getElementById('pRd').innerHTML=rounds.map(x=>'<b data-r="'+x+'" class="'+(x===k?'c':rounds.indexOf(x)<rounds.indexOf(k)?'d':'')+'">'+RL[x].slice(0,3)+'</b>').join('')};
   const rStart={};
   const card=(h,big)=>{const c=document.getElementById('pCard');c.className='palCard'+(big?' big':'');c.innerHTML=h};
-  const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
+  const emH=i=>'<div class="ems">'+PAL[i].em.map((e,j)=>'<div style="animation-delay:'+(j*.25)+'s">'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
   const add=(show,say,w,f)=>st.push({show,say,w,f});
   const picSay=p=>p.picSay||p.pic.replace(/<[^>]+>/g,'');
   rounds.forEach(R=>{
@@ -743,8 +762,8 @@ function palFree(){
     '<div class="note">按全景圖上的任何一站，看著圖自己想一想，再按「看經文」對答案。</div></div></div>';
   try{window.scrollTo(0,0);document.querySelector('#daily .scr').scrollTop=0}catch(e){}
   const mapEl=document.getElementById('pMap'),cardEl=document.getElementById('pCard');
-  const emH=i=>'<div class="ems">'+PAL[i].em.map(e=>'<div>'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
-  const draw=()=>{mapEl.innerHTML=panoSVG(cur,1)};
+  const emH=i=>'<div class="ems">'+PAL[i].em.map((e,j)=>'<div style="animation-delay:'+(j*.25)+'s">'+e[0]+'<small>'+e[1]+'</small></div>').join('')+'</div>';
+  const draw=()=>{mapEl.innerHTML=panoSVG(cur,1);palWalk()};
   function show(i){if(r!==run)return;hush();cur=i;draw();const p=PAL[i];
     cardEl.className='palCard';
     cardEl.innerHTML='<div class="pl">'+p.ic+' '+p.pl+'</div>'+emH(i)+'<div class="pic">'+p.pic+'</div><div class="vv q" id="fV">？　想一想…</div>'+
@@ -770,7 +789,7 @@ function finish(){
     '<button class="btn green wide" id="fs">📣 回報小組（LINE 打卡）</button>'+
     '<button class="btn ghost wide" id="fr2">📒 看我的背經紀錄</button>'+
     '<div class="panel"><div class="prog">'+progHTML()+'</div><div class="p2" style="margin-top:.3rem">'+nextText()+'</div></div>'+
-    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
+    '<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="panel"><div class="vref" style="margin:0 0 .3rem">🗺️ 全景：明天在心裡再走一趟</div>'+panoSVG(-1)+'</div>'+'<div class="bless kai">🙏 '+BLESS+'</div></div>';
   document.getElementById('fs').onclick=()=>askNameThen(()=>sendLine(reportText()));
   paintUp();
   document.getElementById('fLoop').onclick=()=>{SET.rep=0;saveSet();D.classList.remove('on');hush();run++;startListen()};
